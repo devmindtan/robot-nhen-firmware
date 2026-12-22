@@ -78,16 +78,16 @@ s = Svg()
 W, H = 1200, 1050
 s.t(40, 34, "Robot nhện — sơ đồ nối dây (chân vẽ đúng thứ tự trên linh kiện thật)", 16, w=600)
 s.t(40, 56, "ESP32 D1 mini · PCA9685 · MPU6050 (GY-521) · 12 × SG90 · pin 2S 18650 — "
-            "servo và ESP32 lấy điện từ 2 mạch hạ áp riêng, chung GND", 12, fill=C["dim"])
+            "servo lấy điện từ UBEC, ESP32 từ MP1584EN, chung GND", 12, fill=C["dim"])
 
 # ---- hàng nguồn: các hộp cao 60, cách đều ----
 PY0 = 90                      # mép trên hàng nguồn
 YL = PY0 + 30                 # đường điện chính
 s.box(40, PY0, 140, 60, "Pin 2S 18650", "6.0–8.4 V")
-s.box(220, PY0, 140, 60, "Mạch BMS 2S", "≥ 8 A liên tục")
-s.box(400, PY0, 120, 60, "Công tắc", "bập bênh ≥ 5 A")
-s.box(620, PY0, 160, 60, "Hạ áp A", "5 A · chỉnh ra 5.5 V")
-s.box(620, PY0 + 100, 160, 60, "Hạ áp B", "≥ 1 A · chỉnh ra 5.1 V")
+s.box(220, PY0, 140, 60, "BMS 2S 8A", "có cân bằng cell")
+s.box(400, PY0, 120, 60, "KCD11 6A", "công tắc bập bênh")
+s.box(620, PY0, 160, 60, "UBEC 5V 5A", "2-5S · ra 5 V cố định")
+s.box(620, PY0 + 100, 160, 60, "MP1584EN", "chỉnh ra 5.1 V")
 s.box(220, PY0 + 100, 140, 70, "Phân áp đo pin", "100 kΩ / 33 kΩ\n+ tụ 100 nF")
 for a, b in [(180, 220), (360, 400), (520, 620)]:
     s.path(f"M{a} {YL}H{b}", C["red"])
@@ -96,7 +96,7 @@ s.dot(560, YL, C["red"]); s.dot(590, YL, C["red"])
 s.path(f"M590 {YL}V{YL + 100}H620", C["red"])                     # → hạ áp B
 s.path(f"M560 {YL}V{PY0 + 80}H345V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
 # mạch sạc: B+ → P+, B− → P− của BMS (sạc qua BMS), trước công tắc → tắt máy vẫn sạc được
-s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "USB-C 5 V\n→ 8.4 V 1.1 A")
+s.box(40, PY0 + 100, 140, 70, "VNBD 2S-2A", "mạch sạc USB-C\n5 V → 8.4 V 1.1 A")
 s.pin(180, PY0 + 115, "B+", C["red"], "l"); s.pin(180, PY0 + 150, "B−", C["gnd"], "l")
 s.pin(250, PY0 + 60, "P+", C["red"], "r"); s.pin(330, PY0 + 60, "P−", C["gnd"], "l")
 s.path(f"M180 {PY0 + 115}H200V{PY0 + 78}H250V{PY0 + 60}", C["red"])
@@ -203,7 +203,7 @@ s.path(f"M{BUS['gnd']} {min(mods + [y0])}V{GY}", C["gnd"])
 to_mod(BUS["gnd"], mods, C["gnd"])
 s.path(f"M60 {PY0 + 60}V{PY0 + 80}H24V{GY}H{BUS['gnd']}", C["gnd"])
 s.dot(BUS["gnd"], GY, C["gnd"])
-s.t(380, GY + 20, "GND chung: pin −, BMS P−, mạch sạc, 2 mạch hạ áp, PCA9685 (chân GND + cầu đấu), MPU6050, ESP32",
+s.t(380, GY + 20, "GND chung: pin −, BMS P−, mạch sạc, UBEC, MP1584EN, PCA9685 (chân GND + cầu đấu), MPU6050, ESP32",
     11, "middle", fill=C["gnd"])
 
 # 3.3V: từ cột trái-trong đi xuống giữa 2 cột bên trái, vòng dưới bo sang phải
@@ -216,15 +216,15 @@ yd = PY0 + 130
 s.path(f"M780 {yd}H792", C["v5"])
 s.o.append(f'<path d="M792 {yd - 8}V{yd + 8}L806 {yd}Z" fill="#fff" stroke="{C["v5"]}" stroke-width="1.5"/>')
 s.path(f"M806 {yd - 8}V{yd + 8}", C["v5"], 1.5)
-s.t(799, yd - 14, "SS34", 10.5, "middle", fill=C["v5"])
+s.t(788, yd - 14, "Diode SS34", 10.5, "start", fill=C["v5"])
 s.path(f"M806 {yd}H{BUS['v5']}V{ry(8) + DY / 2}", C["v5"])
 from_ri(8, BUS["v5"], C["v5"])
 s.t(BUS["v5"] + 8, yd + 50, "≈ 4.7 V", 11, fill=C["v5"])
 s.t(BUS["v5"] + 8, yd + 65, "→ chân VCC", 11, fill=C["v5"])
 
-# 5.5 V servo: hạ áp A → cầu đấu PCA9685
+# 5 V servo: UBEC → cầu đấu PCA9685
 s.path(f"M780 {YL}H1170V{PY - 40}H{PX0 + 166}V{PY - 11}", C["v5"], 2.5)
-s.t(1162, YL + 50, "5.5 V", 11, "end", fill=C["v5"])
+s.t(1162, YL + 50, "5 V", 11, "end", fill=C["v5"])
 s.t(1162, YL + 65, "cho servo", 11, "end", fill=C["v5"])
 
 # đo pin: phân áp → IO36 (trái-trong, hàng 2), đi giữa 2 chân cột trái-ngoài
@@ -237,7 +237,7 @@ s.box(40, 800, 280, 150, "Chú thích")
 s.t(52, 846, "● chân có màu: đang dùng", 11)
 s.t(52, 864, "○ chân xám: để trống", 11, fill=C["dim"])
 s.t(52, 882, "Chấm đặc trên dây: điểm nối", 11)
-s.t(52, 900, "Đỏ đậm: nguồn servo 5.5 V", 11, fill=C["v5"])
+s.t(52, 900, "Đỏ đậm: nguồn servo 5 V (UBEC)", 11, fill=C["v5"])
 s.t(52, 918, "IO6–IO11: nối flash, cấm dùng", 11, fill=C["dim"])
 s.t(52, 936, "IO0/2/5/12/15: chân khởi động, tránh", 11, fill=C["dim"])
 s.save("so-do-mach.svg", W, H)
@@ -250,11 +250,11 @@ KW, KH = 1000, 560
 k.t(40, 34, "Robot nhện — sơ đồ khối", 16, w=600)
 k.t(40, 56, "Đỏ: đường điện · Xanh: đường tín hiệu. Chi tiết từng chân xem so-do-mach.svg", 12, fill=C["dim"])
 k.box(40, 100, 150, 70, "Pin 2S 18650", "7.4 V", center=True)
-k.box(240, 100, 150, 70, "BMS + công tắc", "bảo vệ pin", center=True)
-k.box(240, 196, 150, 50, "Mạch sạc USB-C", "5 V → 8.4 V", center=True)
+k.box(240, 100, 150, 70, "BMS 2S + KCD11", "bảo vệ pin", center=True)
+k.box(240, 196, 150, 50, "Sạc VNBD 2S-2A", "USB-C 5 V → 8.4 V", center=True)
 k.arrow(315, 196, 315, 172, C["red"], "sạc", 18, 4)
-k.box(470, 90, 170, 70, "Hạ áp A · 5.5 V", "chỉ nuôi servo", center=True)
-k.box(470, 200, 170, 70, "Hạ áp B · 5.1 V", "chỉ nuôi ESP32", center=True)
+k.box(470, 90, 170, 70, "UBEC 5V 5A", "chỉ nuôi servo", center=True)
+k.box(470, 200, 170, 70, "MP1584EN · 5.1 V", "chỉ nuôi ESP32", center=True)
 k.box(720, 90, 230, 70, "PCA9685", "người truyền lệnh: 16 kênh xung", center=True, fill=C["fill"])
 k.box(720, 210, 230, 70, "12 servo SG90", "cơ bắp: 3 servo × 4 chân", center=True)
 k.box(400, 360, 230, 80, "ESP32 D1 mini", "bộ não: tính bước đi, Wi-Fi", center=True, fill=C["fill"])
@@ -265,7 +265,7 @@ cols = [C["red"], C["oe"], C["v33"], C["bat"]]
 k.arrow(190, 135, 238, 135, C["red"])
 k.path("M390 135H430V112H468", C["red"]); k.path("M430 135V235H468", C["red"])
 k.arrow(466, 112, 468, 112, C["red"]); k.arrow(466, 235, 468, 235, C["red"])
-k.arrow(640, 112, 718, 112, C["red"], "5.5 V")
+k.arrow(640, 112, 718, 112, C["red"], "5 V")
 k.arrow(555, 270, 555, 358, C["red"], "5 V", 22, 4)
 k.arrow(835, 160, 835, 208, C["oe"], "xung", 24, 4)
 k.arrow(630, 385, 718, 385, C["oe"], "I2C", 22, -8)
@@ -276,7 +276,7 @@ k.path("M190 265H350V375H396", C["bat"]); k.arrow(396, 375, 398, 375, C["bat"])
 k.arrow(115, 170, 115, 228, C["bat"])
 k.t(270, 284, "mức pin", 11, "middle", fill=C["bat"])
 k.box(40, 470, 910, 60)
-k.t(56, 496, "Vì sao 2 mạch hạ áp: servo hút điện mạnh làm sụt áp chốc lát. Tách riêng thì ESP32 không bị khởi động lại.", 12)
+k.t(56, 496, "Vì sao 2 mạch nguồn riêng: servo hút điện mạnh làm sụt áp chốc lát. Tách riêng thì ESP32 không bị khởi động lại.", 12)
 k.t(56, 516, "Vì sao cần PCA9685: ESP32 chỉ cần 2 dây I2C để ra lệnh cho cả 12 servo, PCA9685 tự lo phần tạo xung.", 12)
 k.save("so-do-khoi.svg", KW, KH, cols)
 
@@ -309,7 +309,7 @@ n.box(40, 100, 170, 180, "Hộp pin 2 × 18650", "nối tiếp: 7.4 V\nnằm tr�
 pad(210, 130, "− pin 1", "l", C["gnd"]); pad(210, 190, "giữa", "l", YEL); pad(210, 250, "+ pin 2", "l", C["red"])
 # BMS
 n.box(340, 100, 160, 180, None)
-n.t(420, 210, "BMS 2S", 13, "middle", 600); n.t(420, 228, "≥ 8 A, có cân bằng", 11, "middle", fill=C["dim"])
+n.t(420, 210, "BMS 2S 8A", 13, "middle", 600); n.t(420, 228, "≥ 8 A, có cân bằng", 11, "middle", fill=C["dim"])
 n.t(420, 244, "dán trên nắp hộp pin", 11, "middle", fill=C["dim"])
 pad(340, 130, "B−", "r", C["gnd"]); pad(340, 190, "BM", "r", YEL); pad(340, 250, "B+", "r", C["red"])
 pad(500, 150, "P+", "l", C["red"]); pad(500, 230, "P−", "l", C["gnd"])
@@ -317,31 +317,31 @@ n.path("M210 130H340", C["gnd"]); n.path("M210 190H340", YEL); n.path("M210 250H
 so(275, 130, 1); so(275, 190, 2); so(275, 250, 3)
 # mạch sạc
 n.box(580, 330, 170, 80, None)
-n.t(665, 368, "Mạch sạc 2S", 13, "middle", 600); n.t(665, 386, "trong thân, phía sau", 11, "middle", fill=C["dim"])
+n.t(665, 368, "Sạc VNBD 2S-2A", 13, "middle", 600); n.t(665, 386, "trong thân, phía sau", 11, "middle", fill=C["dim"])
 pad(580, 360, "B−", "r", C["gnd"]); pad(660, 330, "B+", "r", C["red"])
 n.t(665, 432, "▲ cổng USB-C ló qua lỗ thành sau thân", 11, "middle", fill=C["dim"])
 n.path("M500 230H540V360H580", C["gnd"]); n.dot(540, 230, C["gnd"]); so(560, 360, 5)
 n.path("M660 330V150", C["red"]); n.dot(660, 150, C["red"]); so(660, 280, 4)
 gnd(540, 410); n.path("M540 360V410", C["gnd"]); n.t(528, 445, "GND chung", 11, "end", fill=C["gnd"])
 # công tắc
-n.box(720, 120, 100, 60, "Công tắc", "bập bênh 6 A")
+n.box(720, 120, 100, 60, "KCD11 6A", "bập bênh")
 pad(720, 150, "", "l", C["red"]); pad(820, 150, "", "r", C["red"])
 n.path("M500 150H720", C["red"]); so(600, 150, 6)
 # 2 mạch hạ áp
-for y0, ten, sub, k_in, k_out, ra in ((60, "Hạ áp A · XL4015", "chỉnh 5.5 V · trên sàn pin", 8, 10, "→ cầu đấu V+ PCA9685"),
-                                       (220, "Hạ áp B · MP1584", "chỉnh 5.1 V · nắp hộp pin", 9, 11, "→ chân VCC ESP32")):
+for y0, ten, sub, k_in, k_out, ra, nh in ((60, "UBEC 5V 5A (2-5S)", "ra 5 V cố định · sàn pin", 8, 10, "→ cầu đấu V+ PCA9685", ("đỏ vào", "đen vào", "đỏ ra", "đen ra")),
+                                       (220, "MP1584EN", "chỉnh 5.1 V · nắp hộp pin", 9, 11, "→ chân VCC ESP32", ("IN+", "IN−", "OUT+", "OUT−"))):
     yp, ym = y0 + 25, y0 + 75
     n.box(920, y0, 170, 100, None)
     n.t(1005, y0 + 48, ten, 13, "middle", 600); n.t(1005, y0 + 66, sub, 11, "middle", fill=C["dim"])
-    pad(920, yp, "IN+", "r", C["red"]); pad(920, ym, "IN−", "r", C["gnd"])
-    pad(1090, yp, "OUT+", "l", C["red"]); pad(1090, ym, "OUT−", "l", C["gnd"])
+    pad(920, yp, nh[0], "r", C["red"]); pad(920, ym, nh[1], "r", C["gnd"])
+    pad(1090, yp, nh[2], "l", C["red"]); pad(1090, ym, nh[3], "l", C["gnd"])
     n.path(f"M920 {ym}H900", C["gnd"]); gnd(900, ym); n.path(f"M1090 {ym}H1110", C["gnd"]); gnd(1110, ym)
     n.path(f"M1090 {yp}H1300", C["red"]); so(1125, yp, k_out); n.t(1180, yp - 10, ra, 11, fill=C["red"])
     so(895, yp, k_in)
 n.path("M820 150H870V85H920", C["red"]); n.path("M870 150V245H920", C["red"]); n.dot(870, 150, C["red"]); so(845, 150, 7)
 n.o.append('<path d="M1150 238V252L1162 245Z" fill="#fff" stroke="#d63a3a" stroke-width="1.5"/>'
            '<path d="M1162 238V252" stroke="#d63a3a" stroke-width="2"/>')
-n.t(1156, 266, "SS34", 10.5, "middle", fill=C["red"])
+n.t(1156, 266, "Diode SS34", 10.5, "middle", fill=C["red"])
 n.t(920, 352, "⏚ = nối về P− (GND chung)", 11, fill=C["gnd"])
 n.box(40, 460, 1240, 44)
 n.t(56, 487, "Sạc: tắt công tắc, cắm USB-C. Đèn CR = đang sạc, OK = đầy. Dây 4 và 5 nối vào P+/P− (không vào B+/B−); "

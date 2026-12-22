@@ -13,23 +13,23 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 | MPU6050 GY-521 | 1 | | I2C 0x68 khi AD0 nối GND |
 | Servo SG90 | 12 | | 3 servo mỗi chân |
 | Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
-| Mạch BMS 2S | 1 | **≥ 8 A liên tục**, nên có cân bằng cell | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
-| Mạch sạc 2S USB-C ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
-| Công tắc **bập bênh** (KCD11 6 A) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
-| Hạ áp A (servo) | 1 | **5 A thật**, chỉnh được, ra 5.5 V | Ví dụ module XL4015 5 A |
-| Hạ áp B (ESP32) | 1 | ≥ 1 A, ra 5.1 V | Ví dụ module MP1584 (cỡ 22 × 17 mm) |
-| Diode Schottky SS34 (hoặc 1N5822) | 1 | 3 A | Chặn dòng ngược khi cắm USB |
-| Tụ hoá 1000 µF ≥ 10 V | 1 | | Hàn vào lỗ tụ trên PCA9685 |
-| Điện trở 100 kΩ + 33 kΩ, tụ 100 nF | 1 bộ | | Phân áp đo pin |
+| Mạch bảo vệ pin **BMS 2S 8A có cân bằng** (tìm: "mạch bảo vệ pin 2S 8A cân bằng") | 1 | **≥ 8 A liên tục**, có 3 chân B−, BM, B+ phía pin và P+, P− phía tải | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
+| **Mạch sạc 2S Type-C VNBD 2S-2A** ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
+| **Công tắc bập bênh KCD11 6A** (lỗ 13 × 8.7 mm) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
+| **UBEC 5V 5A (2-5S)** hoặc 7A, loại dùng cho máy bay RC — nguồn cho servo | 1 | Vào 2S (6–8.4 V), ra **5 V cố định**, ≥ 5 A | Dây vào đỏ/đen; dây ra là đầu cắm servo 3 chân: cắt bỏ đầu cắm, dùng dây đỏ/đen. **Không dùng XL4015**: chip đó cần điện vào tối thiểu 8 V ([datasheet](https://www.promelec.ru/fs/sources/9c/cc/66/b8/30f0a9c338b6e8bc0a2ae490.pdf)), pin 2S thấp hơn |
+| **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm, có biến trở) — nguồn cho ESP32 | 1 | Vào 4.5–28 V, chỉnh ra **5.1 V**, ≤ 3 A | ESP32 chỉ cần khoảng 0.5 A |
+| **Diode Schottky SS34** (3 A 40 V, dán SMD) hoặc **1N5822** (3 A 40 V, chân cắm) | 1 | | Chặn điện USB chạy ngược vào MP1584 khi cắm USB nạp code |
+| **Tụ hoá 1000 µF 16 V** | 1 | | Hàn vào lỗ tụ trên PCA9685 |
+| **Điện trở 100 kΩ + 33 kΩ** (1/4 W) và **tụ gốm 100 nF (104)** | 1 bộ | | Cầu phân áp đo pin |
 | Dây | | Dây nguồn servo ≥ 20 AWG | Dây tín hiệu thường |
 
 ## Nguồn
 
 ```
 USB-C 5 V → mạch sạc 2S → 8.4 V ─┐
-Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc ─┬→ hạ áp A 5.5 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
-                                                    ├→ hạ áp B 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
-                                                    └→ phân áp 100k/33k → IO36 (đo pin)
+Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc KCD11 ─┬→ UBEC 5V 5A → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
+                                                          ├→ MP1584EN 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
+                                                          └→ điện trở 100k/33k → IO36 (đo pin)
 ```
 
 ### Đi dây nguồn từng sợi
@@ -38,7 +38,7 @@ Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc ─┬→ hạ �
 
 Vị trí linh kiện theo [thiết kế 3D](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen):
 tầng dưới (trong thân) có mạch sạc phía sau và công tắc trên thành thân; tầng 1 (sàn mạch) có ESP32 và PCA9685;
-tầng 2 (sàn pin) có hộp pin, XL4015 phía trước-dưới, BMS và MP1584 dán trên nắp hộp pin. Dây đi giữa các tầng luồn qua
+tầng 2 (sàn pin) có hộp pin, UBEC ở chỗ dành cho mạch nguồn servo phía y−, BMS và MP1584 dán trên nắp hộp pin. Dây đi giữa các tầng luồn qua
 lỗ chữ nhật phía sau của sàn mạch và sàn pin.
 
 | Dây | Từ | Đến | Cỡ dây | Ghi chú |
@@ -50,11 +50,11 @@ lỗ chữ nhật phía sau của sàn mạch và sàn pin.
 | 5 | Mạch sạc **B−** | BMS **P−** (hoặc **C−** nếu BMS có chân này) | 22–24 AWG | |
 | 6 | BMS **P+** | Công tắc, chân 1 | 20 AWG | Từ tầng 2 xuống thân |
 | 7 | Công tắc, chân 2 | Điểm chia (hàn nối hoặc cầu đấu nhỏ) | 20 AWG | |
-| 8 | Điểm chia | XL4015 **IN+** | 20 AWG | |
-| 9 | Điểm chia | MP1584 **IN+** | 22–24 AWG | |
-| 10 | XL4015 **OUT+** | Cầu đấu **V+** PCA9685 | 20 AWG | Xuống tầng 1 |
-| 11 | MP1584 **OUT+** | Diode SS34 → chân **VCC** ESP32 | 24 AWG | Vạch trên diode quay về phía ESP32 |
-| GND | BMS **P−** | XL4015 IN− và OUT−, MP1584 IN− và OUT−, cầu đấu GND PCA9685, GND ESP32 | 20 AWG | Mọi ký hiệu ⏚ trên hình về chung một điểm P− |
+| 8 | Điểm chia | UBEC **dây vào đỏ** | 20 AWG | Dây vào đen của UBEC về P− |
+| 9 | Điểm chia | MP1584EN **IN+** | 22–24 AWG | |
+| 10 | UBEC **dây ra đỏ** (đã cắt đầu cắm servo) | Cầu đấu **V+** PCA9685 | 20 AWG | Xuống tầng 1. Dây ra đen vào cầu đấu GND |
+| 11 | MP1584EN **OUT+** | Diode SS34 → chân **VCC** ESP32 | 24 AWG | Vạch trên diode quay về phía ESP32 |
+| GND | BMS **P−** | UBEC dây đen vào và ra, MP1584EN IN− và OUT−, cầu đấu GND PCA9685, GND ESP32 | 20 AWG | Mọi ký hiệu ⏚ trên hình về chung một điểm P− |
 
 **Mạch sạc:** cắm USB-C 5 V, mạch tăng lên 8.4 V và sạc tối đa 1.1 A. Ngõ ra nối vào **P+/P− của BMS**
 (cùng chỗ với dây đi ra công tắc), không nối thẳng vào pin. Mạch sạc không có bảo vệ pin, nên đi qua BMS để BMS
@@ -62,16 +62,16 @@ cắt khi cell quá đầy hoặc chập. Nối trước công tắc nên tắt 
 servo có thể kéo vài A, mạch sạc chỉ cấp 1.1 A, nên vừa chạy vừa sạc thì pin vẫn tụt. Pin 2 × 2500 mAh sạc từ cạn mất
 khoảng 2.5–3 giờ. Cổng USB-C ló ra ở thành sau thân, cạnh công tắc (xem [thiết kế 3D](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen)).
 
-**Vì sao tách 2 mạch hạ áp:** servo kéo dòng giật làm sụt áp. Nếu ESP32 dùng chung nguồn với servo,
-nó dễ bị khởi động lại giữa chừng (xe tăng từng bị lỗi tương tự với camera). Mỗi bên một mạch hạ áp, chỉ chung GND.
+**Vì sao 2 mạch nguồn riêng (UBEC cho servo, MP1584EN cho ESP32):** servo kéo dòng giật làm sụt áp. Nếu ESP32 dùng chung nguồn với servo,
+nó dễ bị khởi động lại giữa chừng (xe tăng từng bị lỗi tương tự với camera). Mỗi bên một mạch, chỉ chung GND.
 
 **Ước lượng dòng (chưa đo):** mỗi SG90 kéo vài trăm mA khi chạy và nhiều hơn khi kẹt. Khi đi, nhiều servo
-chịu tải cùng lúc, nên dòng đỉnh tổng có thể vượt 3 A. Vì vậy hạ áp A chọn 5 A. Đo dòng thật khi chạy thử rồi ghi lại vào đây.
+chịu tải cùng lúc, nên dòng đỉnh tổng có thể vượt 3 A. Vì vậy UBEC chọn loại 5 A trở lên. Đo dòng thật khi chạy thử rồi ghi lại vào đây.
 
-**Servo 5.5 V:** PCA9685 khuyên cấp servo 5–6 V. Chọn 5.5 V để còn dư so với giới hạn 6 V.
+**Servo 5 V:** SG90 chạy 4.8–6 V. UBEC ra 5 V cố định, và giữ được 5 V cả khi pin gần cạn (6 V); đặt 6 V thì lúc pin yếu không giữ nổi.
 
 **Diode SS34:** chân VCC của bo nối thẳng với nguồn 5 V từ cổng USB. Khi cắm USB để nạp mà pin đang bật,
-diode chặn điện USB chạy ngược vào hạ áp B. Sau diode còn khoảng 4.7 V, vẫn đủ cho bộ ổn áp 3.3 V trên bo.
+diode chặn điện USB chạy ngược vào MP1584EN. Sau diode còn khoảng 4.7 V, vẫn đủ cho bộ ổn áp 3.3 V trên bo.
 
 **Đo pin:** 8.4 V × 33 / (100 + 33) ≈ 2.08 V, nằm trong tầm đo ADC. IO36 (in trên bo là SVP) thuộc ADC1, dùng được khi đang bật Wi-Fi
 (ADC2 thì không: xe tăng ESP32-CAM từng không đo được pin vì lý do này). Cầu phân áp chỉ tốn khoảng 63 µA.
@@ -92,7 +92,7 @@ Hàng 1 là hàng trên cùng, sát ăng-ten.
 | Phải trong, hàng 5 | IO17 | PCA9685 OE |
 | Phải trong, hàng 6 | IO16 | MPU6050 INT |
 | Phải trong, hàng 7 | GND | GND chung |
-| Phải trong, hàng 8 | VCC | 5V từ hạ áp B qua diode SS34 (vạch trên diode quay về phía ESP32) |
+| Phải trong, hàng 8 | VCC | 5V từ MP1584EN qua diode SS34 (vạch trên diode quay về phía ESP32) |
 | Trái trong, hàng 2 | SVP (IO36) | Giữa cầu phân áp 100k/33k, tụ 100 nF xuống GND |
 | Trái trong, hàng 8 | 3.3V | PCA9685 VCC, MPU6050 VCC |
 
@@ -123,7 +123,7 @@ Nhìn từ mặt sau thì hai bên trái/phải đảo nhau. Đối chiếu bằ
 | SDA | ESP32 IO21 |
 | VCC | ESP32 3.3V (**không** nối 5 V) |
 | V+ | Để trống. Nguồn servo vào bằng cầu đấu |
-| Cầu đấu V+ / GND | Hạ áp A 5.5 V (+) / GND chung |
+| Cầu đấu V+ / GND | UBEC 5 V dây ra đỏ / dây ra đen |
 | Kênh 0–11 | Servo: chân 1 = kênh 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay hông, nâng đùi, gập gối) |
 
 Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
@@ -171,19 +171,20 @@ Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
 | MPU6050 cấp 3.3 V | Module nhận 3–5 V |
 | Địa chỉ I2C | PCA9685 0x40 (Adafruit). MPU6050 0x68 khi AD0 = GND: chưa đối chiếu được (trang datasheet InvenSense lỗi 503) → xác nhận bằng bước quét I2C bên dưới |
 | Đo pin | 8.4 V → 2.08 V, trong tầm đo ADC |
-| Thiết kế cũ ghi "hạ áp 5 A loại nhỏ 22 × 17" | **Không ổn:** module cỡ đó (MP1584) thường chỉ khoảng 3 A → tách thành 2 mạch hạ áp như trên |
+| Thiết kế cũ ghi "hạ áp 5 A loại nhỏ 22 × 17" | **Không ổn:** module cỡ đó (MP1584) thường chỉ khoảng 3 A → tách thành 2 mạch như trên |
+| XL4015 cho servo (bản trước) | **Không ổn:** datasheet ghi điện vào 8–36 V, pin 2S chỉ 6–8.4 V → đổi sang UBEC 2-5S |
 | Thiết kế cũ ghi ESP32-S3 DevKit 69 × 26 | Đổi sang ESP32 D1 mini (nhỏ hơn) → bên thiết kế cần sửa sàn mạch |
 
 ## Còn phải xác nhận với đồ thật
 
 1. **Hàng chân PCA9685:** bo clone có thể xếp khác thứ tự GND, OE, SCL, SDA, VCC, V+. Đọc nhãn in trên bo.
 2. **Mạch BMS:** đọc số A trên mạch hoặc trang bán.
-3. **Kích thước bo D1 mini và mạch hạ áp A:** đo thật rồi báo bên thiết kế để sửa sàn mạch và sàn pin.
+3. **Kích thước bo D1 mini và UBEC:** đo thật rồi báo bên thiết kế để sửa sàn mạch và sàn pin.
 4. **Thứ tự đánh số chân 1–4 trên thân** (chân trước trái là chân 1?): cần thống nhất với bên thiết kế trước khi viết firmware.
 
 ## Trước khi cắm servo lần đầu
 
-1. Chưa nối gì vào 2 mạch hạ áp. Bật công tắc, vặn biến trở: A ra 5.5 V, B ra 5.1 V (đo bằng đồng hồ).
+1. Chưa nối gì vào UBEC và MP1584EN. Bật công tắc, đo bằng đồng hồ: UBEC ra 5.0–5.3 V; vặn biến trở MP1584EN cho ra 5.1 V.
 2. Nối ESP32 và PCA9685, MPU6050. **Chưa cắm servo.** Nạp chương trình quét I2C: phải thấy **0x40**, **0x68** (và 0x70 là địa chỉ gọi chung của PCA9685).
 3. Đo IO36: điện áp pin × 0.248.
 4. Cắm từng servo một, cho chạy về 90°, rồi mới lắp vào chân.

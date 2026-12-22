@@ -46,8 +46,8 @@ PCA9685 là **0x40**, MPU6050 là **0x68**. ESP32 gọi đúng số nhà thì ch
    thẳng vào pin, vì bản thân mạch sạc không có bảo vệ. Nằm trước công tắc, nên tắt robot vẫn sạc được (và nên tắt khi sạc).
 4. **Công tắc:** bật/tắt cả robot.
 5. Sau công tắc, điện **chia làm 2 nhánh riêng**:
-   - **Hạ áp A (5.5 V, 5 A):** chỉ nuôi 12 servo.
-   - **Hạ áp B (5.1 V):** chỉ nuôi ESP32. ESP32 lại cấp 3.3 V cho PCA9685 và MPU6050.
+   - **UBEC 5V 5A** (mạch nguồn của máy bay RC): chỉ nuôi 12 servo.
+   - **MP1584EN** (mạch hạ áp nhỏ, chỉnh ra 5.1 V): chỉ nuôi ESP32. ESP32 lại cấp 3.3 V cho PCA9685 và MPU6050.
 
 ### Vì sao phải tách 2 nhánh?
 
@@ -55,15 +55,14 @@ Khi nhiều servo cùng nhấc chân, chúng hút điện mạnh làm điện á
 Nếu ESP32 dùng chung nguồn với servo, lúc tụt áp đó ESP32 sẽ **khởi động lại** và robot đổ sụp.
 Xe tăng từng gặp lỗi do sụt nguồn kiểu này (camera mất hình). Tách 2 nhánh thì servo sụt áp cũng không ảnh hưởng ESP32.
 
-### Vì sao servo dùng 5.5 V?
+### Vì sao servo dùng 5 V?
 
-Servo SG90 chạy được trong khoảng 5–6 V. Điện áp cao hơn thì servo khoẻ hơn, nhưng quá 6 V thì dễ hỏng.
-Chọn 5.5 V để vừa khoẻ vừa còn dư an toàn.
+Servo SG90 chạy được trong khoảng 4.8–6 V. UBEC ra 5 V cố định và giữ được 5 V cả khi pin gần cạn.
 
-### Vì sao cần mạch hạ áp 5 A?
+### Vì sao cần UBEC 5 A, không dùng XL4015 hay MP1584?
 
 Mỗi servo lúc chạy kéo vài trăm mA, lúc bị kẹt còn kéo nhiều hơn. Khi đi, nhiều servo cùng chịu sức nặng thân
-robot, nên tổng dòng lúc cao điểm có thể vượt 3 A. Mạch hạ áp nhỏ loại 3 A sẽ bị quá tải, nên chọn loại 5 A.
+robot, nên tổng dòng lúc cao điểm có thể vượt 3 A. MP1584EN chỉ chịu khoảng 3 A nên sẽ quá tải. XL4015 chịu 5 A nhưng cần điện vào ít nhất 8 V, pin 2S thấp hơn. UBEC 2-5S làm ra cho đúng loại pin này.
 (Đây là ước lượng; khi chạy thử sẽ đo dòng thật và ghi lại.)
 
 ## 5. Mấy linh kiện nhỏ
@@ -71,7 +70,7 @@ robot, nên tổng dòng lúc cao điểm có thể vượt 3 A. Mạch hạ áp
 | Linh kiện | Nằm ở đâu | Để làm gì |
 |---|---|---|
 | **Tụ 1000 µF** | Hàn trên PCA9685 | Như một bình chứa điện nhỏ: servo hút mạnh thì tụ bù vào ngay, đỡ sụt áp |
-| **Diode SS34** | Giữa hạ áp B và chân VCC của ESP32 | Van một chiều. Khi cắm USB để nạp code mà robot đang bật, điện USB không chạy ngược vào mạch hạ áp |
+| **Diode Schottky SS34** | Giữa MP1584EN và chân VCC của ESP32 | Van một chiều. Khi cắm USB để nạp code mà robot đang bật, điện USB không chạy ngược vào MP1584EN |
 | **Điện trở 100 kΩ + 33 kΩ** | Từ pin xuống chân IO36 | Hạ điện áp pin (tới 8.4 V) xuống khoảng 2 V để ESP32 đo được. Nhờ vậy robot biết **pin còn bao nhiêu** |
 | **Tụ 100 nF** | Cạnh chân IO36 | Giữ số đo pin ổn định, không nhảy lung tung |
 
@@ -99,8 +98,8 @@ Xe tăng ESP32-CAM không đo được pin, vì các chân còn trống của n�
 
 ## 8. Thứ tự lắp an toàn
 
-1. Chưa nối gì vào 2 mạch hạ áp. Bật công tắc, vặn biến trở trên mạch hạ áp: A ra **5.5 V**, B ra **5.1 V**
-   (đo bằng đồng hồ). Vặn sai mà cắm luôn là có thể cháy ESP32 hoặc servo.
+1. Chưa nối gì vào UBEC và MP1584EN. Bật công tắc, đo bằng đồng hồ: UBEC phải ra **5.0–5.3 V**; vặn biến trở MP1584EN
+   cho ra **5.1 V**. Vặn sai mà cắm luôn là có thể cháy ESP32.
 2. Nối ESP32 với PCA9685 và MPU6050. **Chưa cắm servo.** Nạp chương trình quét I2C: phải thấy **0x40** và **0x68**.
    Có thêm 0x70 cũng đúng (địa chỉ gọi chung của PCA9685).
 3. Đo chân IO36: phải bằng khoảng **điện áp pin × 0.25**.
@@ -113,7 +112,7 @@ Xe tăng ESP32-CAM không đo được pin, vì các chân còn trống của n�
 |---|---|
 | **I2C** | Cách nhiều linh kiện nói chuyện với nhau qua 2 dây SDA và SCL |
 | **Xung (PWM)** | Tín hiệu bật/tắt rất nhanh; độ dài mỗi lần bật cho servo biết phải quay tới góc nào |
-| **Hạ áp (buck)** | Mạch đổi điện áp cao của pin (7.4 V) xuống thấp hơn (5 V) mà ít hao điện |
+| **Hạ áp (buck), UBEC** | Mạch đổi điện áp cao của pin (7.4 V) xuống thấp hơn (5 V) mà ít hao điện |
 | **ADC** | Bộ đo điện áp bên trong ESP32 |
 | **GND chung** | Mọi linh kiện phải nối chung đường âm (GND), nếu không tín hiệu giữa chúng sẽ sai |
 | **Strapping** | Các chân ESP32 đọc lúc mới bật để quyết định chạy code hay chờ nạp code |
