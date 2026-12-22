@@ -1,0 +1,145 @@
+# Mạch robot nhện
+
+![Sơ đồ mạch](so-do-mach.svg)
+
+Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự trên linh kiện thật (xem mục [Kiểm tra](#đã-kiểm-tra)).
+
+## Linh kiện
+
+| Linh kiện | SL | Yêu cầu | Ghi chú |
+|---|---|---|---|
+| ESP32-S3-DevKitC-1 (bản N8R8 / N16R8) | 1 | Có Wi-Fi để nạp OTA | GPIO35–37 bị PSRAM chiếm, không dùng |
+| PCA9685 16 kênh (bo kiểu Adafruit) | 1 | Có cầu đấu V+/GND và lỗ hàn tụ | I2C 0x40 |
+| MPU6050 GY-521 | 1 | | I2C 0x68 khi AD0 nối GND |
+| Servo SG90 | 12 | | 3 servo mỗi chân |
+| Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
+| Mạch BMS 2S | 1 | **≥ 8 A liên tục** | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt |
+| Công tắc | 1 | ≥ 5 A | |
+| Hạ áp A (servo) | 1 | **5 A thật**, chỉnh được, ra 5.5 V | Ví dụ module XL4015 5 A |
+| Hạ áp B (ESP32) | 1 | ≥ 1 A, ra 5.1 V | Ví dụ module MP1584 (cỡ 22 × 17 mm) |
+| Diode Schottky SS34 (hoặc 1N5822) | 1 | 3 A | Chặn dòng ngược khi cắm USB |
+| Tụ hoá 1000 µF ≥ 10 V | 1 | | Hàn vào lỗ tụ trên PCA9685 |
+| Điện trở 100 kΩ + 33 kΩ, tụ 100 nF | 1 bộ | | Phân áp đo pin |
+| Dây | | Dây nguồn servo ≥ 20 AWG | Dây tín hiệu thường |
+
+## Nguồn
+
+```
+Pin 2S (6.0–8.4 V) → BMS 2S → công tắc ─┬→ hạ áp A 5.5 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
+                                         ├→ hạ áp B 5.1 V → diode SS34 → chân 5V ESP32 → 3V3 → PCA9685 VCC, MPU6050
+                                         └→ phân áp 100k/33k → GPIO4 (đo pin)
+```
+
+**Vì sao tách 2 mạch hạ áp:** servo kéo dòng giật làm sụt áp. Nếu ESP32 dùng chung nguồn với servo,
+nó dễ bị khởi động lại giữa chừng (xe tăng từng bị lỗi tương tự với camera). Mỗi bên một mạch hạ áp, chỉ chung GND.
+
+**Ước lượng dòng (chưa đo):** mỗi SG90 kéo vài trăm mA khi chạy và nhiều hơn khi kẹt. Khi đi, nhiều servo
+chịu tải cùng lúc, nên dòng đỉnh tổng có thể vượt 3 A. Vì vậy hạ áp A chọn 5 A. Đo dòng thật khi chạy thử rồi ghi lại vào đây.
+
+**Servo 5.5 V:** PCA9685 khuyên cấp servo 5–6 V. Chọn 5.5 V để còn dư so với giới hạn 6 V.
+
+**Diode SS34:** Espressif ghi 3 cách cấp nguồn cho DevKitC-1 (USB, chân 5V, chân 3V3) là
+"mutually exclusive" (chỉ dùng một). Khi cắm USB để nạp mà pin đang bật, diode chặn điện USB chạy ngược vào hạ áp B.
+Sau diode còn khoảng 4.7 V, vẫn đủ cho bộ ổn áp 3.3 V trên bo.
+
+**Đo pin:** 8.4 V × 33 / (100 + 33) ≈ 2.08 V, nằm trong tầm đo ADC. GPIO4 thuộc ADC1, dùng được khi đang bật Wi-Fi
+(ADC2 thì không). Cầu phân áp chỉ tốn khoảng 63 µA.
+
+## Nối dây
+
+Chân ghi theo thứ tự trên bo thật.
+
+### ESP32-S3-DevKitC-1, hàng J1 (J3 không dùng)
+
+| Chân J1 | Tên | Nối tới |
+|---|---|---|
+| 1 | 3V3 | PCA9685 VCC, MPU6050 VCC |
+| 4 | GPIO4 (ADC1_CH3) | Giữa cầu phân áp 100k/33k, tụ 100 nF xuống GND |
+| 5 | GPIO5 | PCA9685 OE |
+| 6 | GPIO6 | MPU6050 INT |
+| 12 | GPIO8 | SDA: PCA9685 SDA, MPU6050 SDA |
+| 15 | GPIO9 | SCL: PCA9685 SCL, MPU6050 SCL |
+| 21 | 5V | Từ hạ áp B qua diode SS34 (vạch trên diode quay về phía ESP32) |
+| 22 | G | GND chung |
+
+### PCA9685, hàng chân (thứ tự GND, OE, SCL, SDA, VCC, V+)
+
+| Chân | Nối tới |
+|---|---|
+| GND | GND chung |
+| OE | ESP32 GPIO5 |
+| SCL | ESP32 GPIO9 |
+| SDA | ESP32 GPIO8 |
+| VCC | ESP32 3V3 (**không** nối 5 V) |
+| V+ | Để trống. Nguồn servo vào bằng cầu đấu |
+| Cầu đấu V+ / GND | Hạ áp A 5.5 V (+) / GND chung |
+| Kênh 0–11 | Servo: chân 1 = kênh 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay hông, nâng đùi, gập gối) |
+
+Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
+
+### MPU6050 GY-521 (thứ tự VCC, GND, SCL, SDA, XDA, XCL, AD0, INT)
+
+| Chân | Nối tới |
+|---|---|
+| VCC | ESP32 3V3 |
+| GND | GND chung |
+| SCL | ESP32 GPIO9 |
+| SDA | ESP32 GPIO8 |
+| XDA, XCL | Để trống |
+| AD0 | GND (địa chỉ 0x68) |
+| INT | ESP32 GPIO6 |
+
+## Vì sao chọn các chân này
+
+- Cả 6 chân dùng (3V3, 4, 5, 6, 8, 9) đều nằm trên **hàng J1**, ở đoạn trên, nên dây ngắn và gọn.
+- **GPIO8 / GPIO9** là chân I2C mặc định của Arduino cho ESP32-S3.
+- **Tránh** các chân sau:
+  - strapping GPIO0, 3, 45, 46: ảnh hưởng chế độ khởi động;
+  - GPIO19/20: USB;
+  - GPIO26–32: flash;
+  - GPIO35–37: PSRAM trên bản N8R8/N16R8;
+  - GPIO43/44: cổng nối tiếp.
+- **OE nối GPIO5:** lúc khởi động, firmware kéo OE lên HIGH để tắt hết xung servo. Firmware đặt xong góc tư thế nghỉ
+  rồi mới kéo OE xuống LOW, nên servo không giật lúc bật máy. Trên bo PCA9685, OE có điện trở kéo xuống (mặc định bật xung),
+  nên nếu đứt dây OE thì robot vẫn chạy.
+- **INT nối GPIO6:** MPU6050 báo khi có số liệu mới. Chưa bắt buộc, nhưng nối sẵn để firmware khỏi phải hỏi liên tục.
+
+## Đã kiểm tra
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Thứ tự chân J1/J3 của DevKitC-1 | Khớp bảng trong user guide v1.1 của Espressif |
+| GPIO35–37 với PSRAM octal | Espressif ghi rõ không dùng được trên module WROOM-1 bản octal → không dùng |
+| GPIO4 là ADC1 | Bảng GPIO của ESP-IDF: GPIO1–10 là ADC1 |
+| Chân strapping | Datasheet ESP32-S3: GPIO0, 3, 45, 46 → không dùng |
+| PCA9685 VCC 3.3 V | VCC nhận 3–5 V; điện trở kéo SDA/SCL 10 kΩ nối lên VCC, nên I2C ở mức 3.3 V, an toàn cho ESP32 |
+| PCA9685 V+ | Hướng dẫn: 5–6 V cho servo. Adafruit khuyên cấp nguồn qua cầu đấu xanh vì có chống cắm ngược cực (bo clone có thể không có) |
+| Tụ trên V+ | Hướng dẫn: n × 100 µF với n là số servo → 12 × 100 = 1200 µF, dùng 1000 µF |
+| MPU6050 cấp 3.3 V | Module nhận 3–5 V |
+| Địa chỉ I2C | PCA9685 0x40 (Adafruit). MPU6050 0x68 khi AD0 = GND: chưa đối chiếu được (trang datasheet InvenSense lỗi 503) → xác nhận bằng bước quét I2C bên dưới |
+| Đo pin | 8.4 V → 2.08 V, trong tầm đo ADC |
+| Thiết kế cũ ghi "hạ áp 5 A loại nhỏ 22 × 17" | **Không ổn:** module cỡ đó (MP1584) thường chỉ khoảng 3 A → tách thành 2 mạch hạ áp như trên |
+
+## Còn phải xác nhận với đồ thật
+
+1. **Bo ESP32-S3 của bạn đúng là DevKitC-1 không.** Bo clone hay xếp chân khác, xe tăng từng bị như vậy. So từng nhãn in trên bo với bảng J1 ở trên trước khi hàn.
+2. **Hàng chân PCA9685:** bo clone có thể xếp khác thứ tự GND, OE, SCL, SDA, VCC, V+. Đọc nhãn in trên bo.
+3. **Mạch BMS:** đọc số A trên mạch hoặc trang bán.
+4. **Chỗ đặt mạch hạ áp A:** module 5 A to hơn 22 × 17 mm (XL4015 khoảng 51 × 26 mm). Cần báo bên thiết kế để sửa sàn pin.
+5. **Thứ tự đánh số chân 1–4 trên thân** (chân trước trái là chân 1?): cần thống nhất với bên thiết kế trước khi viết firmware.
+
+## Trước khi cắm servo lần đầu
+
+1. Chưa nối gì vào 2 mạch hạ áp. Bật công tắc, vặn biến trở: A ra 5.5 V, B ra 5.1 V (đo bằng đồng hồ).
+2. Nối ESP32 và PCA9685, MPU6050. **Chưa cắm servo.** Nạp chương trình quét I2C: phải thấy **0x40**, **0x68** (và 0x70 là địa chỉ gọi chung của PCA9685).
+3. Đo GPIO4: điện áp pin × 0.248.
+4. Cắm từng servo một, cho chạy về 90°, rồi mới lắp vào chân.
+
+## Tham khảo
+
+- [ESP32-S3-DevKitC-1 v1.1 — user guide (Espressif)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+- [ESP32-S3 GPIO, ADC1/ADC2, chân flash/PSRAM (ESP-IDF)](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)
+- [ESP32-S3 datasheet, chân strapping (Espressif)](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
+- [PCA9685 16 kênh — các chân (Adafruit)](https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts)
+- [PCA9685 16 kênh — bản PDF đầy đủ, tụ trên V+ (Adafruit)](https://cdn-learn.adafruit.com/downloads/pdf/16-channel-pwm-servo-driver.pdf)
+- [Module MPU6050 GY-521 — các chân (Components101)](https://components101.com/sensors/mpu6050-module)

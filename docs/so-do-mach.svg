@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1000" font-family="system-ui, sans-serif">
+<rect width="1080" height="1000" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" text-anchor="start" font-weight="600" fill="#1f2328">Robot nhện — sơ đồ mạch (chân vẽ đúng thứ tự trên linh kiện thật)</text>
+<text x="24" y="50" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">ESP32-S3-DevKitC-1 · PCA9685 16 kênh · MPU6050 (GY-521) · 12 × SG90 · pin 2S 18650. Servo và vi điều khiển lấy điện từ 2 mạch hạ áp riêng, GND chung.</text>
+<rect x="20" y="80" width="120" height="64" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="30" y="100" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Pin 2S 18650</text>
+<text x="30" y="117" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">6.0–8.4 V</text>
+<rect x="170" y="80" width="120" height="64" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="180" y="100" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Mạch BMS 2S</text>
+<text x="180" y="117" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">≥ 8 A liên tục</text>
+<rect x="320" y="80" width="100" height="64" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="330" y="100" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Công tắc</text>
+<text x="330" y="117" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">≥ 5 A</text>
+<path d="M140 100H170" fill="none" stroke="#d63a3a" stroke-width="2"/>
+<path d="M290 100H320" fill="none" stroke="#d63a3a" stroke-width="2"/>
+<text x="146" y="94" font-size="10" text-anchor="start" font-weight="400" fill="#d63a3a">B+</text>
+<text x="296" y="94" font-size="10" text-anchor="start" font-weight="400" fill="#d63a3a">P+</text>
+<path d="M420 100H470" fill="none" stroke="#d63a3a" stroke-width="2"/>
+<circle cx="450" cy="100" r="3.2" fill="#d63a3a"/>
+<path d="M450 100V200H470" fill="none" stroke="#d63a3a" stroke-width="2"/>
+<text x="444" y="92" font-size="10.5" text-anchor="end" font-weight="400" fill="#d63a3a">7.4 V</text>
+<rect x="470" y="74" width="150" height="56" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="480" y="94" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Hạ áp A · 5 A</text>
+<text x="480" y="111" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chỉnh ra 5.5 V → servo</text>
+<rect x="470" y="176" width="150" height="56" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="480" y="196" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Hạ áp B · ≥ 1 A</text>
+<text x="480" y="213" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chỉnh ra 5.1 V → ESP32</text>
+<path d="M620 100H650V262H200V310" fill="none" stroke="#cf222e" stroke-width="2.5"/>
+<text x="656" y="150" font-size="10.5" text-anchor="start" font-weight="400" fill="#cf222e">5.5 V servo</text>
+<path d="M620 204H660" fill="none" stroke="#cf222e" stroke-width="2"/>
+<path d="M660 196V212L676 204Z" fill="#fff" stroke="#cf222e" stroke-width="1.5"/>
+<path d="M676 196V212" fill="none" stroke="#cf222e" stroke-width="1.5"/>
+<text x="668" y="230" font-size="10.5" text-anchor="middle" font-weight="400" fill="#cf222e">SS34</text>
+<path d="M676 204H740V276H414V860H430" fill="none" stroke="#cf222e" stroke-width="2"/>
+<text x="746" y="240" font-size="10.5" text-anchor="start" font-weight="400" fill="#cf222e">≈ 4.7 V sau diode</text>
+<text x="746" y="255" font-size="10.5" text-anchor="start" font-weight="400" fill="#cf222e">→ chân 5V</text>
+<rect x="330" y="166" width="100" height="66" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="340" y="186" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">Phân áp</text>
+<text x="340" y="203" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">100k / 33k</text>
+<text x="340" y="218" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">+ tụ 100 nF</text>
+<path d="M436 100V152H380V166" fill="none" stroke="#9a6700" stroke-width="1.5"/>
+<circle cx="436" cy="100" r="3.2" fill="#d63a3a"/>
+<path d="M380 232V246H402V418H430" fill="none" stroke="#9a6700" stroke-width="2"/>
+<text x="386" y="243" font-size="10" text-anchor="start" font-weight="400" fill="#9a6700">≤ 2.1 V</text>
+<text x="56" y="166" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">Các khối nguồn: chân − / GND nối về GND chung (đường xám dưới đáy).</text>
+<rect x="430" y="300" width="270" height="622" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="565.0" y="318" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1f2328">ESP32-S3-DevKitC-1 (nhìn từ trên)</text>
+<text x="438" y="334" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">J1</text>
+<text x="692" y="334" font-size="10.5" text-anchor="end" font-weight="400" fill="#59636e">J3</text>
+<circle cx="430" cy="340" r="4" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+<text x="440" y="344" font-size="11.5" text-anchor="start" font-weight="600" fill="#bc4c00">1 · 3V3</text>
+<circle cx="430" cy="366" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="370" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">2 · 3V3</text>
+<circle cx="430" cy="392" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="396" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">3 · RST</text>
+<circle cx="430" cy="418" r="4" fill="#fff" stroke="#9a6700" stroke-width="2"/>
+<text x="440" y="422" font-size="11.5" text-anchor="start" font-weight="600" fill="#9a6700">4 · GPIO4 · đo pin</text>
+<circle cx="430" cy="444" r="4" fill="#fff" stroke="#0969da" stroke-width="2"/>
+<text x="440" y="448" font-size="11.5" text-anchor="start" font-weight="600" fill="#0969da">5 · GPIO5 · OE</text>
+<circle cx="430" cy="470" r="4" fill="#fff" stroke="#bf3989" stroke-width="2"/>
+<text x="440" y="474" font-size="11.5" text-anchor="start" font-weight="600" fill="#bf3989">6 · GPIO6 · INT</text>
+<circle cx="430" cy="496" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="500" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">7 · GPIO7</text>
+<circle cx="430" cy="522" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="526" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">8 · GPIO15</text>
+<circle cx="430" cy="548" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="552" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">9 · GPIO16</text>
+<circle cx="430" cy="574" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="578" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">10 · GPIO17</text>
+<circle cx="430" cy="600" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="604" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">11 · GPIO18</text>
+<circle cx="430" cy="626" r="4" fill="#fff" stroke="#1a7f37" stroke-width="2"/>
+<text x="440" y="630" font-size="11.5" text-anchor="start" font-weight="600" fill="#1a7f37">12 · GPIO8 · SDA</text>
+<circle cx="430" cy="652" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="656" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">13 · GPIO3</text>
+<circle cx="430" cy="678" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="682" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">14 · GPIO46</text>
+<circle cx="430" cy="704" r="4" fill="#fff" stroke="#8250df" stroke-width="2"/>
+<text x="440" y="708" font-size="11.5" text-anchor="start" font-weight="600" fill="#8250df">15 · GPIO9 · SCL</text>
+<circle cx="430" cy="730" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="734" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">16 · GPIO10</text>
+<circle cx="430" cy="756" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="760" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">17 · GPIO11</text>
+<circle cx="430" cy="782" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="786" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">18 · GPIO12</text>
+<circle cx="430" cy="808" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="812" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">19 · GPIO13</text>
+<circle cx="430" cy="834" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="440" y="838" font-size="11.5" text-anchor="start" font-weight="400" fill="#59636e">20 · GPIO14</text>
+<circle cx="430" cy="860" r="4" fill="#fff" stroke="#cf222e" stroke-width="2"/>
+<text x="440" y="864" font-size="11.5" text-anchor="start" font-weight="600" fill="#cf222e">21 · 5V vào</text>
+<circle cx="430" cy="886" r="4" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<text x="440" y="890" font-size="11.5" text-anchor="start" font-weight="600" fill="#57606a">22 · G</text>
+<circle cx="700" cy="340" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="344" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">G · 1</text>
+<circle cx="700" cy="366" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="370" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">TX · 2</text>
+<circle cx="700" cy="392" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="396" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">RX · 3</text>
+<circle cx="700" cy="418" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="422" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO1 · 4</text>
+<circle cx="700" cy="444" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="448" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO2 · 5</text>
+<circle cx="700" cy="470" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="474" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO42 · 6</text>
+<circle cx="700" cy="496" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="500" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO41 · 7</text>
+<circle cx="700" cy="522" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="526" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO40 · 8</text>
+<circle cx="700" cy="548" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="552" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO39 · 9</text>
+<circle cx="700" cy="574" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="578" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO38 · 10</text>
+<circle cx="700" cy="600" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="604" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO37 · PSRAM · 11</text>
+<circle cx="700" cy="626" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="630" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO36 · PSRAM · 12</text>
+<circle cx="700" cy="652" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="656" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO35 · PSRAM · 13</text>
+<circle cx="700" cy="678" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="682" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO0 · 14</text>
+<circle cx="700" cy="704" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="708" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO45 · 15</text>
+<circle cx="700" cy="730" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="734" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO48 · 16</text>
+<circle cx="700" cy="756" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="760" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO47 · 17</text>
+<circle cx="700" cy="782" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="786" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO21 · 18</text>
+<circle cx="700" cy="808" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="812" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO20 · 19</text>
+<circle cx="700" cy="834" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="838" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">GPIO19 · 20</text>
+<circle cx="700" cy="860" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="864" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">G · 21</text>
+<circle cx="700" cy="886" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="690" y="890" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">G · 22</text>
+<text x="565.0" y="916" font-size="10.5" text-anchor="middle" font-weight="400" fill="#59636e">J3 không dùng</text>
+<rect x="60" y="320" width="240" height="250" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="70" y="340" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">PCA9685 16 kênh</text>
+<text x="70" y="357" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">địa chỉ I2C 0x40</text>
+<text x="70" y="372" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">hàng chân bên phải</text>
+<rect x="170" y="310" width="60" height="18" rx="3" fill="#fff" stroke="#cf222e" stroke-width="1.5"/>
+<text x="200" y="323" font-size="10" text-anchor="middle" font-weight="600" fill="#cf222e">V+  GND</text>
+<text x="120" y="316" font-size="10" text-anchor="middle" font-weight="400" fill="#59636e">cầu đấu →</text>
+<text x="70" y="420" font-size="11" text-anchor="start" font-weight="600" fill="#cf222e">Tụ 1000 µF ≥ 10 V</text>
+<text x="70" y="435" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">hàn vào lỗ tụ trên bo</text>
+<text x="70" y="510" font-size="11" text-anchor="start" font-weight="600" fill="#1f2328">Kênh 0–11 → 12 servo</text>
+<text x="70" y="525" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">nâu GND · đỏ V+ · cam xung</text>
+<text x="70" y="540" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">chân 1 = 0–2, chân 2 = 3–5</text>
+<text x="70" y="555" font-size="10.5" text-anchor="start" font-weight="400" fill="#59636e">chân 3 = 6–8, chân 4 = 9–11</text>
+<circle cx="300" cy="350" r="4" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<text x="290" y="354" font-size="11.5" text-anchor="end" font-weight="600" fill="#57606a">GND</text>
+<circle cx="300" cy="376" r="4" fill="#fff" stroke="#0969da" stroke-width="2"/>
+<text x="290" y="380" font-size="11.5" text-anchor="end" font-weight="600" fill="#0969da">OE</text>
+<circle cx="300" cy="402" r="4" fill="#fff" stroke="#8250df" stroke-width="2"/>
+<text x="290" y="406" font-size="11.5" text-anchor="end" font-weight="600" fill="#8250df">SCL</text>
+<circle cx="300" cy="428" r="4" fill="#fff" stroke="#1a7f37" stroke-width="2"/>
+<text x="290" y="432" font-size="11.5" text-anchor="end" font-weight="600" fill="#1a7f37">SDA</text>
+<circle cx="300" cy="454" r="4" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+<text x="290" y="458" font-size="11.5" text-anchor="end" font-weight="600" fill="#bc4c00">VCC</text>
+<circle cx="300" cy="480" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="290" y="484" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">V+ (để trống)</text>
+<rect x="60" y="620" width="240" height="240" rx="8" fill="#fff" stroke="#8c959f" stroke-width="1.25"/>
+<text x="70" y="640" font-size="13" text-anchor="start" font-weight="600" fill="#1f2328">MPU6050 (GY-521)</text>
+<text x="70" y="657" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">địa chỉ 0x68 (AD0 = GND)</text>
+<text x="70" y="672" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">hàng chân bên phải</text>
+<circle cx="300" cy="650" r="4" fill="#fff" stroke="#bc4c00" stroke-width="2"/>
+<text x="290" y="654" font-size="11.5" text-anchor="end" font-weight="600" fill="#bc4c00">VCC</text>
+<circle cx="300" cy="676" r="4" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<text x="290" y="680" font-size="11.5" text-anchor="end" font-weight="600" fill="#57606a">GND</text>
+<circle cx="300" cy="702" r="4" fill="#fff" stroke="#8250df" stroke-width="2"/>
+<text x="290" y="706" font-size="11.5" text-anchor="end" font-weight="600" fill="#8250df">SCL</text>
+<circle cx="300" cy="728" r="4" fill="#fff" stroke="#1a7f37" stroke-width="2"/>
+<text x="290" y="732" font-size="11.5" text-anchor="end" font-weight="600" fill="#1a7f37">SDA</text>
+<circle cx="300" cy="754" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="290" y="758" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">XDA (để trống)</text>
+<circle cx="300" cy="780" r="4" fill="#fff" stroke="#afb8c1" stroke-width="2"/>
+<text x="290" y="784" font-size="11.5" text-anchor="end" font-weight="400" fill="#59636e">XCL (để trống)</text>
+<circle cx="300" cy="806" r="4" fill="#fff" stroke="#57606a" stroke-width="2"/>
+<text x="290" y="810" font-size="11.5" text-anchor="end" font-weight="600" fill="#57606a">AD0</text>
+<circle cx="300" cy="832" r="4" fill="#fff" stroke="#bf3989" stroke-width="2"/>
+<text x="290" y="836" font-size="11.5" text-anchor="end" font-weight="600" fill="#bf3989">INT</text>
+<path d="M342 340V650" fill="none" stroke="#bc4c00" stroke-width="2"/>
+<path d="M300 454H342" fill="none" stroke="#bc4c00" stroke-width="2"/>
+<circle cx="342" cy="454" r="3.2" fill="#bc4c00"/>
+<path d="M300 650H342" fill="none" stroke="#bc4c00" stroke-width="2"/>
+<circle cx="342" cy="650" r="3.2" fill="#bc4c00"/>
+<path d="M342 340H430" fill="none" stroke="#bc4c00" stroke-width="2"/>
+<circle cx="342" cy="340" r="3.2" fill="#bc4c00"/>
+<path d="M354 428V728" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<path d="M300 428H354" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<circle cx="354" cy="428" r="3.2" fill="#1a7f37"/>
+<path d="M300 728H354" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<circle cx="354" cy="728" r="3.2" fill="#1a7f37"/>
+<path d="M354 626H430" fill="none" stroke="#1a7f37" stroke-width="2"/>
+<circle cx="354" cy="626" r="3.2" fill="#1a7f37"/>
+<path d="M366 402V704" fill="none" stroke="#8250df" stroke-width="2"/>
+<path d="M300 402H366" fill="none" stroke="#8250df" stroke-width="2"/>
+<circle cx="366" cy="402" r="3.2" fill="#8250df"/>
+<path d="M300 702H366" fill="none" stroke="#8250df" stroke-width="2"/>
+<circle cx="366" cy="702" r="3.2" fill="#8250df"/>
+<path d="M366 704H430" fill="none" stroke="#8250df" stroke-width="2"/>
+<circle cx="366" cy="704" r="3.2" fill="#8250df"/>
+<path d="M378 376V444" fill="none" stroke="#0969da" stroke-width="2"/>
+<path d="M300 376H378" fill="none" stroke="#0969da" stroke-width="2"/>
+<circle cx="378" cy="376" r="3.2" fill="#0969da"/>
+<path d="M378 444H430" fill="none" stroke="#0969da" stroke-width="2"/>
+<circle cx="378" cy="444" r="3.2" fill="#0969da"/>
+<path d="M390 470V832" fill="none" stroke="#bf3989" stroke-width="2"/>
+<path d="M300 832H390" fill="none" stroke="#bf3989" stroke-width="2"/>
+<circle cx="390" cy="832" r="3.2" fill="#bf3989"/>
+<path d="M390 470H430" fill="none" stroke="#bf3989" stroke-width="2"/>
+<circle cx="390" cy="470" r="3.2" fill="#bf3989"/>
+<path d="M330 350V960" fill="none" stroke="#57606a" stroke-width="2"/>
+<path d="M300 350H330" fill="none" stroke="#57606a" stroke-width="2"/>
+<circle cx="330" cy="350" r="3.2" fill="#57606a"/>
+<path d="M300 676H330" fill="none" stroke="#57606a" stroke-width="2"/>
+<circle cx="330" cy="676" r="3.2" fill="#57606a"/>
+<path d="M300 806H330" fill="none" stroke="#57606a" stroke-width="2"/>
+<circle cx="330" cy="806" r="3.2" fill="#57606a"/>
+<path d="M330 886H430" fill="none" stroke="#57606a" stroke-width="2"/>
+<circle cx="330" cy="886" r="3.2" fill="#57606a"/>
+<path d="M40 960H760" fill="none" stroke="#57606a" stroke-width="2"/>
+<text x="560" y="978" font-size="10.5" text-anchor="middle" font-weight="400" fill="#57606a">GND chung: pin −, BMS P−, 2 hạ áp, PCA9685 (GND + cầu đấu), MPU6050, ESP32</text>
+<path d="M40 960V144" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<circle cx="330" cy="960" r="3.2" fill="#57606a"/>
+</svg>
