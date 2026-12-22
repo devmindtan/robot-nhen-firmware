@@ -85,7 +85,7 @@ PY0 = 90                      # mép trên hàng nguồn
 YL = PY0 + 30                 # đường điện chính
 s.box(40, PY0, 140, 60, "Pin 2S 18650", "6.0–8.4 V")
 s.box(220, PY0, 140, 60, "Mạch BMS 2S", "≥ 8 A liên tục")
-s.box(400, PY0, 120, 60, "Công tắc", "≥ 5 A")
+s.box(400, PY0, 120, 60, "Công tắc", "bập bênh ≥ 5 A")
 s.box(620, PY0, 160, 60, "Hạ áp A", "5 A · chỉnh ra 5.5 V")
 s.box(620, PY0 + 100, 160, 60, "Hạ áp B", "≥ 1 A · chỉnh ra 5.1 V")
 s.box(220, PY0 + 100, 140, 70, "Phân áp đo pin", "100 kΩ / 33 kΩ\n+ tụ 100 nF")
@@ -94,12 +94,13 @@ for a, b in [(180, 220), (360, 400), (520, 620)]:
 s.t(570, YL - 8, "7.4 V", 11, "middle", fill=C["red"])
 s.dot(560, YL, C["red"]); s.dot(590, YL, C["red"])
 s.path(f"M590 {YL}V{YL + 100}H620", C["red"])                     # → hạ áp B
-s.path(f"M560 {YL}V{PY0 + 80}H290V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
-# mạch sạc: ra 8.4 V vào cổng P+/P− của BMS (sạc qua BMS để BMS cắt khi đầy), trước công tắc → sạc được khi tắt máy
-s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "USB-C 5 V → 8.4 V\n1.1 A, không bảo vệ")
-s.path(f"M180 {PY0 + 130}H200V{PY0 + 75}H270V{PY0 + 60}", C["red"])
-s.dot(270, PY0 + 60, C["red"])
-s.t(206, PY0 + 92, "8.4 V", 11, fill=C["red"])
+s.path(f"M560 {YL}V{PY0 + 80}H345V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
+# mạch sạc: B+ → P+, B− → P− của BMS (sạc qua BMS), trước công tắc → tắt máy vẫn sạc được
+s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "USB-C 5 V\n→ 8.4 V 1.1 A")
+s.pin(180, PY0 + 115, "B+", C["red"], "l"); s.pin(180, PY0 + 150, "B−", C["gnd"], "l")
+s.pin(250, PY0 + 60, "P+", C["red"], "r"); s.pin(330, PY0 + 60, "P−", C["gnd"], "l")
+s.path(f"M180 {PY0 + 115}H200V{PY0 + 78}H250V{PY0 + 60}", C["red"])
+s.path(f"M180 {PY0 + 150}H210V{PY0 + 90}H330V{PY0 + 60}", C["gnd"])
 
 # ---- ESP32 D1 mini ----
 BX0, BX1 = 360, 600
@@ -323,7 +324,7 @@ n.path("M500 230H540V360H580", C["gnd"]); n.dot(540, 230, C["gnd"]); so(560, 360
 n.path("M660 330V150", C["red"]); n.dot(660, 150, C["red"]); so(660, 280, 4)
 gnd(540, 410); n.path("M540 360V410", C["gnd"]); n.t(528, 445, "GND chung", 11, "end", fill=C["gnd"])
 # công tắc
-n.box(720, 120, 100, 60, "Công tắc", "thành thân")
+n.box(720, 120, 100, 60, "Công tắc", "bập bênh 6 A")
 pad(720, 150, "", "l", C["red"]); pad(820, 150, "", "r", C["red"])
 n.path("M500 150H720", C["red"]); so(600, 150, 6)
 # 2 mạch hạ áp

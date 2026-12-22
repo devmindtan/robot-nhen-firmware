@@ -15,7 +15,7 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 | Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
 | Mạch BMS 2S | 1 | **≥ 8 A liên tục**, nên có cân bằng cell | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
 | Mạch sạc 2S USB-C ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
-| Công tắc | 1 | ≥ 5 A | Thiết kế 3D dùng KCD11 6 A |
+| Công tắc **bập bênh** (KCD11 6 A) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
 | Hạ áp A (servo) | 1 | **5 A thật**, chỉnh được, ra 5.5 V | Ví dụ module XL4015 5 A |
 | Hạ áp B (ESP32) | 1 | ≥ 1 A, ra 5.1 V | Ví dụ module MP1584 (cỡ 22 × 17 mm) |
 | Diode Schottky SS34 (hoặc 1N5822) | 1 | 3 A | Chặn dòng ngược khi cắm USB |
