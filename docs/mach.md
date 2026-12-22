@@ -2,7 +2,7 @@
 
 ![Sơ đồ mạch](so-do-mach.svg)
 
-Giải thích từng khối cho người mới: [giai-thich.md](giai-thich.md). Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự trên linh kiện thật (xem mục [Đã kiểm tra](#đã-kiểm-tra)).
+Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [forma-designs/products/robot-nhen](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen). Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự trên linh kiện thật (xem mục [Đã kiểm tra](#đã-kiểm-tra)).
 
 ## Linh kiện
 

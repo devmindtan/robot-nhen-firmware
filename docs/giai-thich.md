@@ -1,7 +1,7 @@
 # Giải thích mạch robot nhện
 
-Tài liệu này giải thích **từng khối trong mạch làm gì và vì sao cần nó**, dành cho người chưa quen điện tử.
-Bảng nối dây chi tiết từng chân nằm ở [mach.md](mach.md).
+Tài liệu này giải thích **từng khối trong mạch làm gì và vì sao cần nó**.
+Bảng nối dây chi tiết từng chân nằm ở [mach.md](mach.md). Thiết kế 3D: [forma-designs/products/robot-nhen](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen).
 
 ![Sơ đồ khối](so-do-khoi.svg)
 
