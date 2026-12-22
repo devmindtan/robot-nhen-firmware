@@ -2,7 +2,7 @@
 
 ![Sơ đồ mạch](so-do-mach.svg)
 
-Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự trên linh kiện thật (xem mục [Đã kiểm tra](#đã-kiểm-tra)).
+Giải thích từng khối cho người mới: [giai-thich.md](giai-thich.md). Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự trên linh kiện thật (xem mục [Đã kiểm tra](#đã-kiểm-tra)).
 
 ## Linh kiện
 
@@ -27,7 +27,7 @@ Sơ đồ sinh bằng `python3 tools/ve_so_do.py`. Chân vẽ đúng thứ tự 
 ```
 Pin 2S (6.0–8.4 V) → BMS 2S → công tắc ─┬→ hạ áp A 5.5 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
                                          ├→ hạ áp B 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
-                                         └→ phân áp 100k/33k → IO32 (đo pin)
+                                         └→ phân áp 100k/33k → IO36 (đo pin)
 ```
 
 **Vì sao tách 2 mạch hạ áp:** servo kéo dòng giật làm sụt áp. Nếu ESP32 dùng chung nguồn với servo,
@@ -41,7 +41,7 @@ chịu tải cùng lúc, nên dòng đỉnh tổng có thể vượt 3 A. Vì v�
 **Diode SS34:** chân VCC của bo nối thẳng với nguồn 5 V từ cổng USB. Khi cắm USB để nạp mà pin đang bật,
 diode chặn điện USB chạy ngược vào hạ áp B. Sau diode còn khoảng 4.7 V, vẫn đủ cho bộ ổn áp 3.3 V trên bo.
 
-**Đo pin:** 8.4 V × 33 / (100 + 33) ≈ 2.08 V, nằm trong tầm đo ADC. IO32 thuộc ADC1, dùng được khi đang bật Wi-Fi
+**Đo pin:** 8.4 V × 33 / (100 + 33) ≈ 2.08 V, nằm trong tầm đo ADC. IO36 (in trên bo là SVP) thuộc ADC1, dùng được khi đang bật Wi-Fi
 (ADC2 thì không: xe tăng ESP32-CAM từng không đo được pin vì lý do này). Cầu phân áp chỉ tốn khoảng 63 µA.
 
 ## Nối dây
@@ -61,7 +61,7 @@ Hàng 1 là hàng trên cùng, sát ăng-ten.
 | Phải trong, hàng 6 | IO16 | MPU6050 INT |
 | Phải trong, hàng 7 | GND | GND chung |
 | Phải trong, hàng 8 | VCC | 5V từ hạ áp B qua diode SS34 (vạch trên diode quay về phía ESP32) |
-| Phải ngoài, hàng 4 | IO32 | Giữa cầu phân áp 100k/33k, tụ 100 nF xuống GND |
+| Trái trong, hàng 2 | SVP (IO36) | Giữa cầu phân áp 100k/33k, tụ 100 nF xuống GND |
 | Trái trong, hàng 8 | 3.3V | PCA9685 VCC, MPU6050 VCC |
 
 Toàn bộ cột ở hai bên:
@@ -69,9 +69,9 @@ Toàn bộ cột ở hai bên:
 | Hàng | Trái ngoài | Trái trong | Phải trong | Phải ngoài |
 |---|---|---|---|---|
 | 1 | GND | RST | TXD (IO1) | GND |
-| 2 | NC | SVP (IO36) | RXD (IO3) | IO27 |
+| 2 | NC | **SVP (IO36)** | RXD (IO3) | IO27 |
 | 3 | SVN (IO39) | IO26 | **IO22** | IO25 |
-| 4 | IO35 | IO18 | **IO21** | **IO32** |
+| 4 | IO35 | IO18 | **IO21** | IO32 |
 | 5 | IO33 | IO19 | **IO17** | TDI (IO12) |
 | 6 | IO34 | IO23 | **IO16** | IO4 |
 | 7 | TMS (IO14) | IO5 | **GND** | IO0 |
@@ -110,7 +110,7 @@ Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
 
 ## Vì sao chọn các chân này
 
-- Gần hết dây nằm ở **cột phải trong, hàng 3–8**, liền nhau, chỉ có 3.3V ở bên trái. Dây ngắn và dễ hàn.
+- Gần hết dây nằm ở **cột phải trong, hàng 3–8**, liền nhau. Bên trái chỉ có 3.3V và chân đo pin. Dây ngắn và dễ hàn.
 - **IO21 (SDA) / IO22 (SCL)** là chân I2C mặc định của Arduino cho ESP32.
 - **Tránh** các chân sau:
   - strapping IO0, IO2, IO5, IO12, IO15: ảnh hưởng chế độ khởi động;
@@ -123,7 +123,7 @@ Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
   rồi mới kéo OE xuống LOW, nên servo không giật lúc bật máy. Trên bo PCA9685, OE có điện trở kéo xuống (mặc định bật xung),
   nên nếu đứt dây OE thì robot vẫn chạy.
 - **INT nối IO16:** MPU6050 báo khi có số liệu mới. Chưa bắt buộc, nhưng nối sẵn để firmware khỏi phải hỏi liên tục.
-- Còn trống cho sau này: IO25, IO26, IO27, IO4, IO18, IO19, IO23, IO13, IO33. Ví dụ dùng cho còi hoặc đèn mắt.
+- Còn trống cho sau này: IO25, IO26, IO27, IO32, IO4, IO18, IO19, IO23, IO13, IO33. Ví dụ dùng cho còi hoặc đèn mắt.
 
 ## Đã kiểm tra
 
@@ -131,7 +131,7 @@ Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
 |---|---|
 | Thứ tự 40 chân của bo | Khớp ảnh sơ đồ chân trong tài liệu board RIOT OS, **và** khớp từng nhãn in trên ảnh mặt sau bo thật (2026-12-22) |
 | Module | Bo thật là ESP32-WROOM (cỡ ngắn, không PSRAM) → IO16/17 dùng được |
-| IO32 là ADC1 | Bảng GPIO của ESP-IDF: ADC1 = IO32–39. ADC2 không dùng được khi bật Wi-Fi |
+| IO36 là ADC1 | Bảng GPIO của ESP-IDF: ADC1 = IO32–39 (IO36 = ADC1_CH0, chỉ đọc, hợp để đo). ADC2 không dùng được khi bật Wi-Fi |
 | Chân strapping | Datasheet ESP32: IO0, IO2, IO5, IO12 (MTDI), IO15 (MTDO) → không dùng |
 | PCA9685 VCC 3.3 V | VCC nhận 3–5 V; điện trở kéo SDA/SCL 10 kΩ nối lên VCC, nên I2C ở mức 3.3 V, an toàn cho ESP32 |
 | PCA9685 V+ | Hướng dẫn: 5–6 V cho servo. Adafruit khuyên cấp nguồn qua cầu đấu xanh vì có chống cắm ngược cực (bo clone có thể không có) |
@@ -153,7 +153,7 @@ Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
 
 1. Chưa nối gì vào 2 mạch hạ áp. Bật công tắc, vặn biến trở: A ra 5.5 V, B ra 5.1 V (đo bằng đồng hồ).
 2. Nối ESP32 và PCA9685, MPU6050. **Chưa cắm servo.** Nạp chương trình quét I2C: phải thấy **0x40**, **0x68** (và 0x70 là địa chỉ gọi chung của PCA9685).
-3. Đo IO32: điện áp pin × 0.248.
+3. Đo IO36: điện áp pin × 0.248.
 4. Cắm từng servo một, cho chạy về 90°, rồi mới lắp vào chân.
 
 ## Tham khảo
