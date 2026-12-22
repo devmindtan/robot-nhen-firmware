@@ -96,7 +96,7 @@ s.dot(560, YL, C["red"]); s.dot(590, YL, C["red"])
 s.path(f"M590 {YL}V{YL + 100}H620", C["red"])                     # → hạ áp B
 s.path(f"M560 {YL}V{PY0 + 80}H345V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
 # mạch sạc: B+ → P+, B− → P− của BMS (sạc qua BMS), trước công tắc → tắt máy vẫn sạc được
-s.box(40, PY0 + 100, 140, 70, "VNBD 2S-2A", "mạch sạc USB-C\n5 V → 8.4 V 1.1 A")
+s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "Type-C 5 V\n→ 8.4 V 1.1 A")
 s.pin(180, PY0 + 115, "B+", C["red"], "l"); s.pin(180, PY0 + 150, "B−", C["gnd"], "l")
 s.pin(250, PY0 + 60, "P+", C["red"], "r"); s.pin(330, PY0 + 60, "P−", C["gnd"], "l")
 s.path(f"M180 {PY0 + 115}H200V{PY0 + 78}H250V{PY0 + 60}", C["red"])
@@ -251,7 +251,7 @@ k.t(40, 34, "Robot nhện — sơ đồ khối", 16, w=600)
 k.t(40, 56, "Đỏ: đường điện · Xanh: đường tín hiệu. Chi tiết từng chân xem so-do-mach.svg", 12, fill=C["dim"])
 k.box(40, 100, 150, 70, "Pin 2S 18650", "7.4 V", center=True)
 k.box(240, 100, 150, 70, "BMS 2S + KCD11", "bảo vệ pin", center=True)
-k.box(240, 196, 150, 50, "Sạc VNBD 2S-2A", "USB-C 5 V → 8.4 V", center=True)
+k.box(240, 196, 150, 50, "Mạch sạc 2S Type-C", "5 V → 8.4 V", center=True)
 k.arrow(315, 196, 315, 172, C["red"], "sạc", 18, 4)
 k.box(470, 90, 170, 70, "UBEC 5V 5A", "chỉ nuôi servo", center=True)
 k.box(470, 200, 170, 70, "MP1584EN · 5.1 V", "chỉ nuôi ESP32", center=True)
@@ -317,7 +317,7 @@ n.path("M210 130H340", C["gnd"]); n.path("M210 190H340", YEL); n.path("M210 250H
 so(275, 130, 1); so(275, 190, 2); so(275, 250, 3)
 # mạch sạc
 n.box(580, 330, 170, 80, None)
-n.t(665, 368, "Sạc VNBD 2S-2A", 13, "middle", 600); n.t(665, 386, "trong thân, phía sau", 11, "middle", fill=C["dim"])
+n.t(665, 368, "Mạch sạc 2S Type-C", 13, "middle", 600); n.t(665, 386, "trong thân, phía sau", 11, "middle", fill=C["dim"])
 pad(580, 360, "B−", "r", C["gnd"]); pad(660, 330, "B+", "r", C["red"])
 n.t(665, 432, "▲ cổng USB-C ló qua lỗ thành sau thân", 11, "middle", fill=C["dim"])
 n.path("M500 230H540V360H580", C["gnd"]); n.dot(540, 230, C["gnd"]); so(560, 360, 5)

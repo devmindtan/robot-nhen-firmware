@@ -14,7 +14,7 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 | Servo SG90 | 12 | | 3 servo mỗi chân |
 | Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
 | Mạch bảo vệ pin **BMS 2S 8A có cân bằng** (tìm: "mạch bảo vệ pin 2S 8A cân bằng") | 1 | **≥ 8 A liên tục**, có 3 chân B−, BM, B+ phía pin và P+, P− phía tải | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
-| **Mạch sạc 2S Type-C VNBD 2S-2A** ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
+| **Mạch sạc pin 2S Type-C 8.4V** (trang bán ghi mã VNBD 2S-2A) ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
 | **Công tắc bập bênh KCD11 6A** (lỗ 13 × 8.7 mm) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
 | **UBEC 5V 5A (2-5S)** hoặc 7A, loại dùng cho máy bay RC — nguồn cho servo | 1 | Vào 2S (6–8.4 V), ra **5 V cố định**, ≥ 5 A | Dây vào đỏ/đen; dây ra là đầu cắm servo 3 chân: cắt bỏ đầu cắm, dùng dây đỏ/đen. **Không dùng XL4015**: chip đó cần điện vào tối thiểu 8 V ([datasheet](https://www.promelec.ru/fs/sources/9c/cc/66/b8/30f0a9c338b6e8bc0a2ae490.pdf)), pin 2S thấp hơn |
 | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm, có biến trở) — nguồn cho ESP32 | 1 | Vào 4.5–28 V, chỉnh ra **5.1 V**, ≤ 3 A | ESP32 chỉ cần khoảng 0.5 A |
