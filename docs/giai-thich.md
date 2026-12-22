@@ -46,7 +46,7 @@ PCA9685 là **0x40**, MPU6050 là **0x68**. ESP32 gọi đúng số nhà thì ch
    thẳng vào pin, vì bản thân mạch sạc không có bảo vệ. Nằm trước công tắc, nên tắt robot vẫn sạc được (và nên tắt khi sạc).
 4. **Công tắc:** bật/tắt cả robot.
 5. Sau công tắc, điện **chia làm 2 nhánh riêng**:
-   - **UBEC 5V 5A** (mạch nguồn của máy bay RC): chỉ nuôi 12 servo.
+   - **XL4015 5A** (mạch giảm áp, chỉnh ra 5.0 V): chỉ nuôi 12 servo.
    - **MP1584EN** (mạch hạ áp nhỏ, chỉnh ra 5.1 V): chỉ nuôi ESP32. ESP32 lại cấp 3.3 V cho PCA9685 và MPU6050.
 
 ### Vì sao phải tách 2 nhánh?
@@ -57,12 +57,14 @@ Xe tăng từng gặp lỗi do sụt nguồn kiểu này (camera mất hình). T
 
 ### Vì sao servo dùng 5 V?
 
-Servo SG90 chạy được trong khoảng 4.8–6 V. UBEC ra 5 V cố định và giữ được 5 V cả khi pin gần cạn.
+Servo SG90 chạy được trong khoảng 4.8–6 V. Chỉnh XL4015 ra 5.0 V: vừa đủ khoẻ, và pin xuống thấp hơn mạch vẫn giữ được 5 V.
 
-### Vì sao cần UBEC 5 A, không dùng XL4015 hay MP1584?
+### Vì sao servo dùng XL4015 5 A, không dùng MP1584?
 
 Mỗi servo lúc chạy kéo vài trăm mA, lúc bị kẹt còn kéo nhiều hơn. Khi đi, nhiều servo cùng chịu sức nặng thân
-robot, nên tổng dòng lúc cao điểm có thể vượt 3 A. MP1584EN chỉ chịu khoảng 3 A nên sẽ quá tải. XL4015 chịu 5 A nhưng cần điện vào ít nhất 8 V, pin 2S thấp hơn. UBEC 2-5S làm ra cho đúng loại pin này.
+robot, nên tổng dòng lúc cao điểm có thể vượt 3 A. MP1584EN chỉ chịu khoảng 3 A nên sẽ quá tải. XL4015 chịu 5 A, rẻ và dễ mua.
+Điểm yếu: XL4015 cần điện vào cao hơn điện ra khoảng 1.5–2 V, nên khi pin xuống dưới khoảng 7 V servo sẽ yếu đi.
+Vì vậy robot coi 7.0 V là pin yếu và tự ngồi xuống để sạc.
 (Đây là ước lượng; khi chạy thử sẽ đo dòng thật và ghi lại.)
 
 ## 5. Mấy linh kiện nhỏ
@@ -98,8 +100,8 @@ Xe tăng ESP32-CAM không đo được pin, vì các chân còn trống của n�
 
 ## 8. Thứ tự lắp an toàn
 
-1. Chưa nối gì vào UBEC và MP1584EN. Bật công tắc, đo bằng đồng hồ: UBEC phải ra **5.0–5.3 V**; vặn biến trở MP1584EN
-   cho ra **5.1 V**. Vặn sai mà cắm luôn là có thể cháy ESP32.
+1. Chưa nối gì vào XL4015 và MP1584EN. Bật công tắc, vặn biến trở và đo bằng đồng hồ: XL4015 ra **5.0 V**,
+   MP1584EN ra **5.1 V**. Vặn sai mà cắm luôn là có thể cháy ESP32.
 2. Nối ESP32 với PCA9685 và MPU6050. **Chưa cắm servo.** Nạp chương trình quét I2C: phải thấy **0x40** và **0x68**.
    Có thêm 0x70 cũng đúng (địa chỉ gọi chung của PCA9685).
 3. Đo chân IO36: phải bằng khoảng **điện áp pin × 0.25**.
@@ -112,7 +114,7 @@ Xe tăng ESP32-CAM không đo được pin, vì các chân còn trống của n�
 |---|---|
 | **I2C** | Cách nhiều linh kiện nói chuyện với nhau qua 2 dây SDA và SCL |
 | **Xung (PWM)** | Tín hiệu bật/tắt rất nhanh; độ dài mỗi lần bật cho servo biết phải quay tới góc nào |
-| **Hạ áp (buck), UBEC** | Mạch đổi điện áp cao của pin (7.4 V) xuống thấp hơn (5 V) mà ít hao điện |
+| **Hạ áp (buck)** | Mạch đổi điện áp cao của pin (7.4 V) xuống thấp hơn (5 V) mà ít hao điện |
 | **ADC** | Bộ đo điện áp bên trong ESP32 |
 | **GND chung** | Mọi linh kiện phải nối chung đường âm (GND), nếu không tín hiệu giữa chúng sẽ sai |
 | **Strapping** | Các chân ESP32 đọc lúc mới bật để quyết định chạy code hay chờ nạp code |
