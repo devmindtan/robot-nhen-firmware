@@ -13,8 +13,9 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 | MPU6050 GY-521 | 1 | | I2C 0x68 khi AD0 nối GND |
 | Servo SG90 | 12 | | 3 servo mỗi chân |
 | Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
-| Mạch BMS 2S | 1 | **≥ 8 A liên tục** | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt |
-| Công tắc | 1 | ≥ 5 A | |
+| Mạch BMS 2S | 1 | **≥ 8 A liên tục**, nên có cân bằng cell | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
+| Mạch sạc 2S USB-C ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
+| Công tắc | 1 | ≥ 5 A | Thiết kế 3D dùng KCD11 6 A |
 | Hạ áp A (servo) | 1 | **5 A thật**, chỉnh được, ra 5.5 V | Ví dụ module XL4015 5 A |
 | Hạ áp B (ESP32) | 1 | ≥ 1 A, ra 5.1 V | Ví dụ module MP1584 (cỡ 22 × 17 mm) |
 | Diode Schottky SS34 (hoặc 1N5822) | 1 | 3 A | Chặn dòng ngược khi cắm USB |
@@ -25,10 +26,17 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 ## Nguồn
 
 ```
-Pin 2S (6.0–8.4 V) → BMS 2S → công tắc ─┬→ hạ áp A 5.5 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
-                                         ├→ hạ áp B 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
-                                         └→ phân áp 100k/33k → IO36 (đo pin)
+USB-C 5 V → mạch sạc 2S → 8.4 V ─┐
+Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc ─┬→ hạ áp A 5.5 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
+                                                    ├→ hạ áp B 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
+                                                    └→ phân áp 100k/33k → IO36 (đo pin)
 ```
+
+**Mạch sạc:** cắm USB-C 5 V, mạch tăng lên 8.4 V và sạc tối đa 1.1 A. Ngõ ra nối vào **P+/P− của BMS**
+(cùng chỗ với dây đi ra công tắc), không nối thẳng vào pin. Mạch sạc không có bảo vệ pin, nên đi qua BMS để BMS
+cắt khi cell quá đầy hoặc chập. Nối trước công tắc nên tắt công tắc vẫn sạc được. Nên **tắt công tắc khi sạc**:
+servo có thể kéo vài A, mạch sạc chỉ cấp 1.1 A, nên vừa chạy vừa sạc thì pin vẫn tụt. Pin 2 × 2500 mAh sạc từ cạn mất
+khoảng 2.5–3 giờ. Cổng USB-C ló ra ở thành sau thân, cạnh công tắc (xem [thiết kế 3D](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen)).
 
 **Vì sao tách 2 mạch hạ áp:** servo kéo dòng giật làm sụt áp. Nếu ESP32 dùng chung nguồn với servo,
 nó dễ bị khởi động lại giữa chừng (xe tăng từng bị lỗi tương tự với camera). Mỗi bên một mạch hạ áp, chỉ chung GND.

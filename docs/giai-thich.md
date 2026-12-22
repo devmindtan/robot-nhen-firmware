@@ -42,8 +42,10 @@ PCA9685 là **0x40**, MPU6050 là **0x68**. ESP32 gọi đúng số nhà thì ch
 1. **Pin 2S 18650 (7.4 V):** hai cục pin nối tiếp. Đầy là 8.4 V, cạn là khoảng 6.0 V.
 2. **Mạch BMS:** bảo vệ pin không bị sạc quá đầy, xả quá cạn hay chập mạch.
    Phải chịu được **ít nhất 8 A**, vì 12 servo cùng kéo điện rất mạnh.
-3. **Công tắc:** bật/tắt cả robot.
-4. Sau công tắc, điện **chia làm 2 nhánh riêng**:
+3. **Mạch sạc USB-C:** cắm sạc điện thoại 5 V, mạch nâng lên 8.4 V để sạc 2 cục pin. Nó nối vào BMS chứ không nối
+   thẳng vào pin, vì bản thân mạch sạc không có bảo vệ. Nằm trước công tắc, nên tắt robot vẫn sạc được (và nên tắt khi sạc).
+4. **Công tắc:** bật/tắt cả robot.
+5. Sau công tắc, điện **chia làm 2 nhánh riêng**:
    - **Hạ áp A (5.5 V, 5 A):** chỉ nuôi 12 servo.
    - **Hạ áp B (5.1 V):** chỉ nuôi ESP32. ESP32 lại cấp 3.3 V cho PCA9685 và MPU6050.
 

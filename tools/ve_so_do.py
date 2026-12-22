@@ -95,6 +95,11 @@ s.t(570, YL - 8, "7.4 V", 11, "middle", fill=C["red"])
 s.dot(560, YL, C["red"]); s.dot(590, YL, C["red"])
 s.path(f"M590 {YL}V{YL + 100}H620", C["red"])                     # → hạ áp B
 s.path(f"M560 {YL}V{PY0 + 80}H290V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
+# mạch sạc: ra 8.4 V vào cổng P+/P− của BMS (sạc qua BMS để BMS cắt khi đầy), trước công tắc → sạc được khi tắt máy
+s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "USB-C 5 V → 8.4 V\n1.1 A, không bảo vệ")
+s.path(f"M180 {PY0 + 130}H200V{PY0 + 75}H270V{PY0 + 60}", C["red"])
+s.dot(270, PY0 + 60, C["red"])
+s.t(206, PY0 + 92, "8.4 V", 11, fill=C["red"])
 
 # ---- ESP32 D1 mini ----
 BX0, BX1 = 360, 600
@@ -195,9 +200,9 @@ y0 = from_ri(7, BUS["gnd"], C["gnd"])
 mods = [P["GND"], M["GND"], M["AD0"]]
 s.path(f"M{BUS['gnd']} {min(mods + [y0])}V{GY}", C["gnd"])
 to_mod(BUS["gnd"], mods, C["gnd"])
-s.path(f"M60 {PY0 + 60}V{GY}H{BUS['gnd']}", C["gnd"])
+s.path(f"M60 {PY0 + 60}V{PY0 + 80}H24V{GY}H{BUS['gnd']}", C["gnd"])
 s.dot(BUS["gnd"], GY, C["gnd"])
-s.t(380, GY + 20, "GND chung: pin −, BMS P−, 2 mạch hạ áp, PCA9685 (chân GND + cầu đấu), MPU6050, ESP32",
+s.t(380, GY + 20, "GND chung: pin −, BMS P−, mạch sạc, 2 mạch hạ áp, PCA9685 (chân GND + cầu đấu), MPU6050, ESP32",
     11, "middle", fill=C["gnd"])
 
 # 3.3V: từ cột trái-trong đi xuống giữa 2 cột bên trái, vòng dưới bo sang phải
@@ -245,6 +250,8 @@ k.t(40, 34, "Robot nhện — sơ đồ khối", 16, w=600)
 k.t(40, 56, "Đỏ: đường điện · Xanh: đường tín hiệu. Chi tiết từng chân xem so-do-mach.svg", 12, fill=C["dim"])
 k.box(40, 100, 150, 70, "Pin 2S 18650", "7.4 V", center=True)
 k.box(240, 100, 150, 70, "BMS + công tắc", "bảo vệ pin", center=True)
+k.box(240, 196, 150, 50, "Mạch sạc USB-C", "5 V → 8.4 V", center=True)
+k.arrow(315, 196, 315, 172, C["red"], "sạc", 18, 4)
 k.box(470, 90, 170, 70, "Hạ áp A · 5.5 V", "chỉ nuôi servo", center=True)
 k.box(470, 200, 170, 70, "Hạ áp B · 5.1 V", "chỉ nuôi ESP32", center=True)
 k.box(720, 90, 230, 70, "PCA9685", "người truyền lệnh: 16 kênh xung", center=True, fill=C["fill"])
@@ -265,8 +272,8 @@ k.path("M680 385V145H716", C["oe"]); k.arrow(714, 145, 718, 145, C["oe"]); k.dot
 k.t(688, 300, "I2C", 11, fill=C["oe"])
 k.arrow(400, 400, 272, 400, C["oe"], "Wi-Fi (2 chiều)", 0, -8)
 k.path("M190 265H350V375H396", C["bat"]); k.arrow(396, 375, 398, 375, C["bat"])
-k.path("M415 135V200H115V228", C["bat"], 1.5); k.dot(415, 135, C["red"])
-k.t(270, 258, "mức pin", 11, "middle", fill=C["bat"])
+k.arrow(115, 170, 115, 228, C["bat"])
+k.t(270, 284, "mức pin", 11, "middle", fill=C["bat"])
 k.box(40, 470, 910, 60)
 k.t(56, 496, "Vì sao 2 mạch hạ áp: servo hút điện mạnh làm sụt áp chốc lát. Tách riêng thì ESP32 không bị khởi động lại.", 12)
 k.t(56, 516, "Vì sao cần PCA9685: ESP32 chỉ cần 2 dây I2C để ra lệnh cho cả 12 servo, PCA9685 tự lo phần tạo xung.", 12)
