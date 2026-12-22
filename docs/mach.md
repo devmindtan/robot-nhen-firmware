@@ -32,6 +32,30 @@ Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc ─┬→ hạ �
                                                     └→ phân áp 100k/33k → IO36 (đo pin)
 ```
 
+### Đi dây nguồn từng sợi
+
+![Đi dây nguồn](so-do-nguon.svg)
+
+Vị trí linh kiện theo [thiết kế 3D](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen):
+tầng dưới (trong thân) có mạch sạc phía sau và công tắc trên thành thân; tầng 1 (sàn mạch) có ESP32 và PCA9685;
+tầng 2 (sàn pin) có hộp pin, XL4015 phía trước-dưới, BMS và MP1584 dán trên nắp hộp pin. Dây đi giữa các tầng luồn qua
+lỗ chữ nhật phía sau của sàn mạch và sàn pin.
+
+| Dây | Từ | Đến | Cỡ dây | Ghi chú |
+|---|---|---|---|---|
+| 1 | Cực − của pin 1 | BMS **B−** | 20 AWG | |
+| 2 | Điểm giữa 2 cell (+ pin 1 nối − pin 2) | BMS **BM** | 24–26 AWG | Dây cân bằng: thiếu dây này BMS không biết từng cell đầy chưa |
+| 3 | Cực + của pin 2 | BMS **B+** | 20 AWG | |
+| 4 | Mạch sạc **B+** | BMS **P+** | 22–24 AWG | Từ thân lên tầng 2 |
+| 5 | Mạch sạc **B−** | BMS **P−** (hoặc **C−** nếu BMS có chân này) | 22–24 AWG | |
+| 6 | BMS **P+** | Công tắc, chân 1 | 20 AWG | Từ tầng 2 xuống thân |
+| 7 | Công tắc, chân 2 | Điểm chia (hàn nối hoặc cầu đấu nhỏ) | 20 AWG | |
+| 8 | Điểm chia | XL4015 **IN+** | 20 AWG | |
+| 9 | Điểm chia | MP1584 **IN+** | 22–24 AWG | |
+| 10 | XL4015 **OUT+** | Cầu đấu **V+** PCA9685 | 20 AWG | Xuống tầng 1 |
+| 11 | MP1584 **OUT+** | Diode SS34 → chân **VCC** ESP32 | 24 AWG | Vạch trên diode quay về phía ESP32 |
+| GND | BMS **P−** | XL4015 IN− và OUT−, MP1584 IN− và OUT−, cầu đấu GND PCA9685, GND ESP32 | 20 AWG | Mọi ký hiệu ⏚ trên hình về chung một điểm P− |
+
 **Mạch sạc:** cắm USB-C 5 V, mạch tăng lên 8.4 V và sạc tối đa 1.1 A. Ngõ ra nối vào **P+/P− của BMS**
 (cùng chỗ với dây đi ra công tắc), không nối thẳng vào pin. Mạch sạc không có bảo vệ pin, nên đi qua BMS để BMS
 cắt khi cell quá đầy hoặc chập. Nối trước công tắc nên tắt công tắc vẫn sạc được. Nên **tắt công tắc khi sạc**:

@@ -278,3 +278,71 @@ k.box(40, 470, 910, 60)
 k.t(56, 496, "Vì sao 2 mạch hạ áp: servo hút điện mạnh làm sụt áp chốc lát. Tách riêng thì ESP32 không bị khởi động lại.", 12)
 k.t(56, 516, "Vì sao cần PCA9685: ESP32 chỉ cần 2 dây I2C để ra lệnh cho cả 12 servo, PCA9685 tự lo phần tạo xung.", 12)
 k.save("so-do-khoi.svg", KW, KH, cols)
+
+# =====================================================================================
+# 3. Sơ đồ đi dây nguồn (từng sợi, tên chân in trên bo)
+# =====================================================================================
+n = Svg()
+NW, NH = 1320, 520
+n.t(40, 34, "Robot nhện — đi dây nguồn (số trong vòng tròn = số dây trong bảng ở docs/mach.md)", 16, w=600)
+n.t(40, 56, "Tên chân ghi theo nhãn in trên bo. Đỏ: dương · Xám: âm/GND · Vàng: dây cân bằng giữa 2 cell", 12, fill=C["dim"])
+YEL = "#bf8700"
+
+
+def gnd(x, y):
+    n.path(f"M{x} {y}V{y + 12}M{x - 8} {y + 12}H{x + 8}M{x - 5} {y + 16}H{x + 5}M{x - 2} {y + 20}H{x + 2}", C["gnd"])
+
+
+def so(x, y, k):
+    n.o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="#fff" stroke="{C["txt"]}" stroke-width="1.2"/>')
+    n.t(x, y + 4, str(k), 11, "middle", 700)
+
+
+def pad(x, y, lab, side, col):
+    n.o.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="#fff" stroke="{col}" stroke-width="2"/>')
+    n.t(x + (10 if side == "r" else -10), y + 4, lab, 11.5, "start" if side == "r" else "end", 600, col)
+
+
+# hộp pin 2 × 18650
+n.box(40, 100, 170, 180, "Hộp pin 2 × 18650", "nối tiếp: 7.4 V\nnằm trên sàn pin\n(tầng 2)")
+pad(210, 130, "− pin 1", "l", C["gnd"]); pad(210, 190, "giữa", "l", YEL); pad(210, 250, "+ pin 2", "l", C["red"])
+# BMS
+n.box(340, 100, 160, 180, None)
+n.t(420, 210, "BMS 2S", 13, "middle", 600); n.t(420, 228, "≥ 8 A, có cân bằng", 11, "middle", fill=C["dim"])
+n.t(420, 244, "dán trên nắp hộp pin", 11, "middle", fill=C["dim"])
+pad(340, 130, "B−", "r", C["gnd"]); pad(340, 190, "BM", "r", YEL); pad(340, 250, "B+", "r", C["red"])
+pad(500, 150, "P+", "l", C["red"]); pad(500, 230, "P−", "l", C["gnd"])
+n.path("M210 130H340", C["gnd"]); n.path("M210 190H340", YEL); n.path("M210 250H340", C["red"])
+so(275, 130, 1); so(275, 190, 2); so(275, 250, 3)
+# mạch sạc
+n.box(580, 330, 170, 80, None)
+n.t(665, 368, "Mạch sạc 2S", 13, "middle", 600); n.t(665, 386, "trong thân, phía sau", 11, "middle", fill=C["dim"])
+pad(580, 360, "B−", "r", C["gnd"]); pad(660, 330, "B+", "r", C["red"])
+n.t(665, 432, "▲ cổng USB-C ló qua lỗ thành sau thân", 11, "middle", fill=C["dim"])
+n.path("M500 230H540V360H580", C["gnd"]); n.dot(540, 230, C["gnd"]); so(560, 360, 5)
+n.path("M660 330V150", C["red"]); n.dot(660, 150, C["red"]); so(660, 280, 4)
+gnd(540, 410); n.path("M540 360V410", C["gnd"]); n.t(528, 445, "GND chung", 11, "end", fill=C["gnd"])
+# công tắc
+n.box(720, 120, 100, 60, "Công tắc", "thành thân")
+pad(720, 150, "", "l", C["red"]); pad(820, 150, "", "r", C["red"])
+n.path("M500 150H720", C["red"]); so(600, 150, 6)
+# 2 mạch hạ áp
+for y0, ten, sub, k_in, k_out, ra in ((60, "Hạ áp A · XL4015", "chỉnh 5.5 V · trên sàn pin", 8, 10, "→ cầu đấu V+ PCA9685"),
+                                       (220, "Hạ áp B · MP1584", "chỉnh 5.1 V · nắp hộp pin", 9, 11, "→ chân VCC ESP32")):
+    yp, ym = y0 + 25, y0 + 75
+    n.box(920, y0, 170, 100, None)
+    n.t(1005, y0 + 48, ten, 13, "middle", 600); n.t(1005, y0 + 66, sub, 11, "middle", fill=C["dim"])
+    pad(920, yp, "IN+", "r", C["red"]); pad(920, ym, "IN−", "r", C["gnd"])
+    pad(1090, yp, "OUT+", "l", C["red"]); pad(1090, ym, "OUT−", "l", C["gnd"])
+    n.path(f"M920 {ym}H900", C["gnd"]); gnd(900, ym); n.path(f"M1090 {ym}H1110", C["gnd"]); gnd(1110, ym)
+    n.path(f"M1090 {yp}H1300", C["red"]); so(1125, yp, k_out); n.t(1180, yp - 10, ra, 11, fill=C["red"])
+    so(895, yp, k_in)
+n.path("M820 150H870V85H920", C["red"]); n.path("M870 150V245H920", C["red"]); n.dot(870, 150, C["red"]); so(845, 150, 7)
+n.o.append('<path d="M1150 238V252L1162 245Z" fill="#fff" stroke="#d63a3a" stroke-width="1.5"/>'
+           '<path d="M1162 238V252" stroke="#d63a3a" stroke-width="2"/>')
+n.t(1156, 266, "SS34", 10.5, "middle", fill=C["red"])
+n.t(920, 352, "⏚ = nối về P− (GND chung)", 11, fill=C["gnd"])
+n.box(40, 460, 1240, 44)
+n.t(56, 487, "Sạc: tắt công tắc, cắm USB-C. Đèn CR = đang sạc, OK = đầy. Dây 4 và 5 nối vào P+/P− (không vào B+/B−); "
+             "nếu BMS có chân C− thì dây 5 vào C−.", 12)
+n.save("so-do-nguon.svg", NW, NH)
