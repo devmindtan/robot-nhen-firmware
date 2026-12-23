@@ -6,6 +6,8 @@ Giải thích từng khối: [giai-thich.md](giai-thich.md). Thiết kế 3D: [f
 
 ## Linh kiện
 
+Danh sách mua đầy đủ (cả dây, vít, nhựa): [linh-kien.md](linh-kien.md).
+
 | Linh kiện | SL | Yêu cầu | Ghi chú |
 |---|---|---|---|
 | ESP32 D1 mini (ESP32-WROOM-32, USB-C) | 1 | Có Wi-Fi để nạp OTA | Ảnh bo thật: [mặt trước](anh/esp32-d1-mini-mat-truoc.png), [mặt sau](anh/esp32-d1-mini-mat-sau.png) |
