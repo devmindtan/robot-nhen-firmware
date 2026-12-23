@@ -5,7 +5,7 @@ Cột **Tên khi mua** là chữ để tìm trên Shopee / cửa hàng linh ki�
 
 Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
-**Tiến độ:** đã có 9 / 27 món (không tính nhựa).
+**Tiến độ:** đã có 10 / 27 món (không tính nhựa).
 
 ## Điện tử
 
@@ -24,7 +24,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 11 | ☐ | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm) | [icdayroi](https://icdayroi.com/mach-nguon-giam-ap-dc-mini-3a) | 1 | | Nguồn 5.1 V cho ESP32 |
 | 12 | ☐ | **Diode Schottky SS34** 3A 40V (SMC) | [icdayroi](https://icdayroi.com/diode-ss34-3a-40v-smc-1n5822-ss34c) | 1 (+1) | 3 A | Chặn điện USB chạy ngược |
 | 13 | ☐ | **Tụ hoá 1000 µF 16 V** |  | 1 | ≥ 10 V | Hàn lên PCA9685, đỡ sụt áp servo |
-| 14 | ☐ | **Điện trở 100 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
+| 14 | ✅ | **Điện trở 100 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
 | 15 | ☐ | **Điện trở 33 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
 | 16 | ☐ | **Tụ gốm 100 nF (mã 104)** 50 V | [icdayroi](https://icdayroi.com/tu-multilayer-ceramic-100nf50v) | 1 (+vài) | | Lọc số đo pin |
 
