@@ -10,7 +10,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 ## Điện tử
 
 | # | Có | Tên khi mua | SL | Bắt buộc | Dùng để |
-|---|---|---|---|---|
+|---|:-:|---|---|---|---|
 | 1 | ✅ | **ESP32 D1 mini** (ESP32-WROOM-32, cổng USB-C) | 1 | Bản WROOM-32 | Bộ não: tính dáng đi, Wi-Fi |
 | 2 | ✅ | **Mạch PCA9685 16 kênh** (bo xanh kiểu Adafruit) | 1 | Có cầu đấu xanh V+/GND | Ra xung cho 12 servo |
 | 3 | ☐ | **Cảm biến MPU6050 GY-521** | 1 | | Đo độ nghiêng để giữ thăng bằng |
@@ -31,7 +31,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 ## Dây, vật tư lắp điện
 
 | # | Có | Tên khi mua | SL | Dùng để |
-|---|---|---|---|
+|---|:-:|---|---|---|
 | 17 | ✅ | **Dây điện silicon 20 AWG** đỏ + đen | ~1 m mỗi màu | Dây nguồn: pin, BMS, công tắc, XL4015, PCA9685 |
 | 18 | ✅ | **Dây điện 24 AWG** đỏ + đen | ~1 m mỗi màu | Mạch sạc, MP1584EN |
 | 19 | ✅ | **Dây 26 AWG** nhiều màu (hoặc dây cắm Dupont cái-cái) | ~2 m | Tín hiệu: I2C, OE, INT, dây cân bằng BM |
@@ -43,7 +43,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 ## Vít
 
 | # | Có | Tên khi mua | SL | Dùng để |
-|---|---|---|---|
+|---|:-:|---|---|---|
 | 24 | ☐ | **Vít M2 × 8** (đầu tròn, kèm đai ốc nếu cần) | 52 (+10) | Tai servo 24, vít tâm trục servo 24, cột mạch 4 |
 | 25 | ✅ | **Vít M2.5 × 12** | 16 | Má trước vào cầu nối (2 vít × 8 má) |
 | 26 | ✅ | **Vít M2.5 × 6** | 4 | Sàn pin vào cột |
