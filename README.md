@@ -5,6 +5,7 @@ Firmware cho **robot nhện 4 chân tự cân bằng**: 12 servo SG90, ESP32 D1 
 - **Thiết kế 3D:** [forma-designs/products/robot-nhen](https://github.com/devmindtan/forma-designs/tree/main/products/robot-nhen)
 - **Giải thích mạch:** [docs/giai-thich.md](docs/giai-thich.md)
 - **Mạch:** [docs/mach.md](docs/mach.md) — linh kiện, nguồn, bảng nối dây theo thứ tự chân thật, các mục đã kiểm tra
+- [Huấn luyện tăng cường (RL)](docs/huan-luyen.md): quy trình dạy robot tự học dáng đi
 
 ![Sơ đồ khối](docs/so-do-khoi.svg)
 
@@ -14,6 +15,7 @@ Firmware cho **robot nhện 4 chân tự cân bằng**: 12 servo SG90, ESP32 D1 
 
 - [x] Bảng mạch đầy đủ, đã đối chiếu tài liệu gốc (2026-12-22)
 - [ ] Xác nhận với đồ thật (xem "Còn phải xác nhận" trong docs/mach.md)
+- [Huấn luyện tăng cường (RL)](docs/huan-luyen.md): quy trình dạy robot tự học dáng đi
 - [ ] Firmware: chưa viết
 
 ## Vẽ lại sơ đồ
