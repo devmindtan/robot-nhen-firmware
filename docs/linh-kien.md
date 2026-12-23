@@ -19,7 +19,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 6 | ☐ | **Hộp đế pin 2 × 18650** (loại thường, không phải loại song song) | [icdayroi](https://icdayroi.com/hop-de-pin-18650-loai-2-cell) | 1 | **Nối tiếp** (lắp pin vào, đo 2 dây ra ~7.4 V). Hộp 73.2 × 40.5 × 20 mm | Giữ pin trên sàn pin |
 | 7 | ☐ | **Mạch bảo vệ pin BMS 2S 8A có cân bằng** |  | 1 | **≥ 8 A**, có chân BM (cân bằng) | Chống sạc quá, xả cạn, chập |
 | 8 | ☐ | **Mạch sạc pin 2S Type-C 8.4V** | [icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c) | 1 | Ra 8.4 V | Sạc bằng sạc điện thoại 5 V |
-| 9 | ☐ | **Công tắc bập bênh KCD1-110 6A** (2 chân, mặt 21 mm) | [icdayroi](https://icdayroi.com/cong-tac-kcd1-110-6a250v-21mm) | 1 | **≥ 5 A**. ⚠️ To hơn lỗ 13 × 8.7 mm trong thiết kế (cần lỗ ~19 × 13), báo bên thiết kế | Bật/tắt robot |
+| 9 | ☐ | **Công tắc bập bênh KCD1-110 6A** (2 chân, mặt 21 mm) | [icdayroi](https://icdayroi.com/cong-tac-kcd1-110-6a250v-21mm) | 1 | **≥ 5 A**, lỗ trên thân 19 × 13 mm | Bật/tắt robot |
 | 10 | ✅ | **Mạch giảm áp XL4015 5A** (loại 2 biến trở, có giới hạn dòng) |  | 1 | 5 A | Nguồn 5.0 V cho servo |
 | 11 | ☐ | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm) | [icdayroi](https://icdayroi.com/mach-nguon-giam-ap-dc-mini-3a) | 1 | | Nguồn 5.1 V cho ESP32 |
 | 12 | ☐ | **Diode Schottky SS34** 3A 40V (SMC) | [icdayroi](https://icdayroi.com/diode-ss34-3a-40v-smc-1n5822-ss34c) | 1 (+1) | 3 A | Chặn điện USB chạy ngược |
