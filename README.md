@@ -6,6 +6,7 @@ Firmware cho **robot nhện 4 chân tự cân bằng**: 12 servo SG90, ESP32 D1 
 - **Linh kiện cần mua:** [docs/linh-kien.md](docs/linh-kien.md) — một bảng tổng cho điện tử, dây, vít, nhựa
 - **Giải thích mạch:** [docs/giai-thich.md](docs/giai-thich.md)
 - **Mạch:** [docs/mach.md](docs/mach.md) — linh kiện, nguồn, bảng nối dây theo thứ tự chân thật, các mục đã kiểm tra
+- **Kế hoạch thực hiện:** [docs/ke-hoach.md](docs/ke-hoach.md) — các giai đoạn từ mua linh kiện tới huấn luyện
 - **Huấn luyện tăng cường (RL):** [docs/huan-luyen.md](docs/huan-luyen.md) — quy trình dạy robot tự học dáng đi
 
 ![Sơ đồ khối](docs/so-do-khoi.svg)
