@@ -16,7 +16,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 3 | ☐ | **Cảm biến MPU6050 GY-521** | [icdayroi](https://icdayroi.com/cam-bien-goc-gy-521-mpu6050) | 1 | | Đo độ nghiêng để giữ thăng bằng |
 | 4 | ☐ | **Servo SG90** | [icdayroi](https://icdayroi.com/servo-sg90) | 12 (+1–2 dự phòng) | Bánh răng nhựa 9 g loại thường | 3 servo mỗi chân × 4 chân |
 | 5 | ☐ | **Pin 18650 xả cao 20 A** — Lishen LR1865SZ 2000 mAh | [icdayroi](https://icdayroi.com/pin-cell-18650-4200mah-3-7v) | 2 | **≥ 10 A**, cùng hãng, cùng lô | Nguồn chính 2S (7.4 V) |
-| 6 | ☐ | **Hộp đế pin 2 × 18650** | [icdayroi](https://icdayroi.com/hop-de-pin-18650-loai-2-cell-mac-song-song) | 1 | ⚠️ Link là loại **song song** (3.7 V): phải đấu lại dây thành **nối tiếp** (7.4 V) hoặc tìm loại nối tiếp | Giữ pin trên sàn pin |
+| 6 | ☐ | **Hộp đế pin 2 × 18650** (loại thường, không phải loại song song) | [icdayroi](https://icdayroi.com/hop-de-pin-18650-loai-2-cell) | 1 | **Nối tiếp** (lắp pin vào, đo 2 dây ra ~7.4 V). Hộp 73.2 × 40.5 × 20 mm | Giữ pin trên sàn pin |
 | 7 | ☐ | **Mạch bảo vệ pin BMS 2S 8A có cân bằng** |  | 1 | **≥ 8 A**, có chân BM (cân bằng) | Chống sạc quá, xả cạn, chập |
 | 8 | ☐ | **Mạch sạc pin 2S Type-C 8.4V** | [icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c) | 1 | Ra 8.4 V | Sạc bằng sạc điện thoại 5 V |
 | 9 | ☐ | **Công tắc bập bênh KCD1-110 6A** (2 chân, mặt 21 mm) | [icdayroi](https://icdayroi.com/cong-tac-kcd1-110-6a250v-21mm) | 1 | **≥ 5 A**. ⚠️ To hơn lỗ 13 × 8.7 mm trong thiết kế (cần lỗ ~19 × 13), báo bên thiết kế | Bật/tắt robot |
