@@ -25,7 +25,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 12 | ☐ | **Diode Schottky SS34** 3A 40V (SMC) | [icdayroi](https://icdayroi.com/diode-ss34-3a-40v-smc-1n5822-ss34c) | 1 (+1) | 3 A | Chặn điện USB chạy ngược |
 | 13 | ✅ | **Tụ hoá 1000 µF** (≥ 10 V) |  | 1 | ≥ 10 V | Đỡ sụt áp servo. **Có sẵn trên PCA9685** (1000 µF 10 V, góc trên trái), không cần mua |
 | 14 | ☐ | **Điện trở 100 kΩ** 1/2 W | [icdayroi](https://icdayroi.com/dien-tro-100k-1-2w-5-goi-10-con) | 1 (+vài) | | Cầu phân áp đo pin |
-| 15 | ☐ | **Điện trở 33 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
+| 15 | ☐ | **Điện trở 33 kΩ** 1/4 W | [icdayroi](https://icdayroi.com/dien-tro-33k-1-4w-1-goi-50-con) | 1 (+vài) | | Cầu phân áp đo pin |
 | 16 | ☐ | **Tụ gốm 100 nF (mã 104)** 50 V | [icdayroi](https://icdayroi.com/tu-multilayer-ceramic-100nf50v) | 1 (+vài) | | Lọc số đo pin |
 
 ## Dây, vật tư lắp điện
