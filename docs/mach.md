@@ -21,7 +21,7 @@ Danh sách mua đầy đủ (cả dây, vít, nhựa): [linh-kien.md](linh-kien.
 | **Mạch giảm áp XL4015 5A** (có biến trở, cầu đấu IN+ IN− OUT+ OUT−) — nguồn cho servo | 1 | Chỉnh ra **5.0 V**, ≥ 5 A | Rẻ, dễ mua. **Lưu ý:** datasheet ghi điện vào 8–36 V ([datasheet](https://www.promelec.ru/fs/sources/9c/cc/66/b8/30f0a9c338b6e8bc0a2ae490.pdf)), pin 2S chỉ 6–8.4 V: xem mục "XL4015 với pin 2S" bên dưới |
 | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm, có biến trở) — nguồn cho ESP32 | 1 | Vào 4.5–28 V, chỉnh ra **5.1 V**, ≤ 3 A | ESP32 chỉ cần khoảng 0.5 A |
 | **Diode Schottky SS34** (3 A 40 V, dán SMD) hoặc **1N5822** (3 A 40 V, chân cắm) | 1 | | Chặn điện USB chạy ngược vào MP1584 khi cắm USB nạp code |
-| **Tụ hoá 1000 µF 16 V** | 1 | | Hàn vào lỗ tụ trên PCA9685 |
+| **Tụ hoá 1000 µF** | 1 | | Có sẵn trên PCA9685 (1000 µF 10 V, hàn sẵn ở góc trên trái bo) |
 | **Điện trở 100 kΩ + 33 kΩ** (1/4 W) và **tụ gốm 100 nF (104)** | 1 bộ | | Cầu phân áp đo pin |
 | Dây | | Dây nguồn servo ≥ 20 AWG | Dây tín hiệu thường |
 
