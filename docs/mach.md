@@ -17,7 +17,7 @@ Danh sách mua đầy đủ (cả dây, vít, nhựa): [linh-kien.md](linh-kien.
 | Pin 18650 | 2 | **Loại xả cao ≥ 10 A**, cùng hãng, cùng lô | Pin thường xả yếu, servo kéo là sụt áp |
 | Mạch bảo vệ pin **BMS 2S 8A có cân bằng** (tìm: "mạch bảo vệ pin 2S 8A cân bằng") | 1 | **≥ 8 A liên tục**, có 3 chân B−, BM, B+ phía pin và P+, P− phía tải | Nhiều mạch BMS 2S bán sẵn chỉ chịu 3 A: đi một lúc là ngắt. Mạch sạc không cân bằng 2 cell, nên chọn BMS có cân bằng |
 | **Mạch sạc pin 2S Type-C 8.4V** (trang bán ghi mã VNBD 2S-2A) ([icdayroi](https://icdayroi.com/mach-sac-pin-18650-3-6v-sang-2s-2a-8-4v-type-c)) | 1 | Vào 5 V USB-C, ra 8.4 V 1.1 A | 37 × 18 mm. **Không có bảo vệ pin**: phải sạc qua BMS. Đèn CR: đang sạc, OK: đầy |
-| **Công tắc bập bênh KCD11 6A** (lỗ 13 × 8.7 mm) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
+| **Công tắc bập bênh KCD1-110 6A** (lỗ 13 × 8.7 mm) | 1 | ≥ 5 A | Không dùng nút nhấn tự khóa 12 × 12: loại đó thường chịu dưới 1 A, không đủ cho 12 servo |
 | **Mạch giảm áp XL4015 5A** (có biến trở, cầu đấu IN+ IN− OUT+ OUT−) — nguồn cho servo | 1 | Chỉnh ra **5.0 V**, ≥ 5 A | Rẻ, dễ mua. **Lưu ý:** datasheet ghi điện vào 8–36 V ([datasheet](https://www.promelec.ru/fs/sources/9c/cc/66/b8/30f0a9c338b6e8bc0a2ae490.pdf)), pin 2S chỉ 6–8.4 V: xem mục "XL4015 với pin 2S" bên dưới |
 | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm, có biến trở) — nguồn cho ESP32 | 1 | Vào 4.5–28 V, chỉnh ra **5.1 V**, ≤ 3 A | ESP32 chỉ cần khoảng 0.5 A |
 | **Diode Schottky SS34** (3 A 40 V, dán SMD) hoặc **1N5822** (3 A 40 V, chân cắm) | 1 | | Chặn điện USB chạy ngược vào MP1584 khi cắm USB nạp code |
@@ -29,7 +29,7 @@ Danh sách mua đầy đủ (cả dây, vít, nhựa): [linh-kien.md](linh-kien.
 
 ```
 USB-C 5 V → mạch sạc 2S → 8.4 V ─┐
-Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc KCD11 ─┬→ XL4015 5.0 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
+Pin 2S (6.0–8.4 V) → BMS 2S (P+/P−) ←┘→ công tắc KCD1-110 ─┬→ XL4015 5.0 V → cầu đấu V+ PCA9685 (+ tụ 1000 µF) → 12 servo
                                                           ├→ MP1584EN 5.1 V → diode SS34 → chân VCC (5V) ESP32 → 3.3V → PCA9685 VCC, MPU6050
                                                           └→ điện trở 100k/33k → IO36 (đo pin)
 ```
@@ -46,7 +46,7 @@ lỗ chữ nhật phía sau của sàn mạch và sàn pin.
 | Dây | Từ | Đến | Cỡ dây | Ghi chú |
 |---|---|---|---|---|
 | 1 | Cực − của pin 1 | BMS **B−** | 20 AWG | |
-| 2 | Điểm giữa 2 cell (+ pin 1 nối − pin 2) | BMS **BM** | 24–26 AWG | Dây cân bằng: thiếu dây này BMS không biết từng cell đầy chưa |
+| 2 | Điểm giữa 2 cell (+ pin 1 nối − pin 2) | BMS **BM** | 24–26 AWG | Dây cân bằng: thiếu dây này BMS không biết từng cell đầy chưa. **Hộp pin chỉ có sẵn 2 dây (− và +)**: tự hàn dây này vào lá đồng / lò xo nối 2 pin ở đầu hộp (chỗ + pin 1 gặp − pin 2), luồn ra ngoài. Hàn khi **chưa lắp pin** |
 | 3 | Cực + của pin 2 | BMS **B+** | 20 AWG | |
 | 4 | Mạch sạc **B+** | BMS **P+** | 22–24 AWG | Từ thân lên tầng 2 |
 | 5 | Mạch sạc **B−** | BMS **P−** (hoặc **C−** nếu BMS có chân này) | 22–24 AWG | |

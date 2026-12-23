@@ -82,19 +82,42 @@ s.t(40, 56, "ESP32 D1 mini · PCA9685 · MPU6050 (GY-521) · 12 × SG90 · pin 2
 
 # ---- hàng nguồn: các hộp cao 60, cách đều ----
 PY0 = 90                      # mép trên hàng nguồn
+RX, NODE = 380, PY0 + 150      # cụm đo pin: cột điện trở 100k, điểm giữa
 YL = PY0 + 30                 # đường điện chính
 s.box(40, PY0, 140, 60, "Pin 2S 18650", "6.0–8.4 V")
 s.box(220, PY0, 140, 60, "BMS 2S 8A", "có cân bằng cell")
-s.box(400, PY0, 120, 60, "KCD11 6A", "công tắc bập bênh")
+s.box(400, PY0, 120, 60, "KCD1-110 6A", "công tắc bập bênh")
 s.box(620, PY0, 160, 60, "XL4015 5A", "chỉnh ra 5.0 V")
 s.box(620, PY0 + 100, 160, 60, "MP1584EN", "chỉnh ra 5.1 V")
-s.box(220, PY0 + 100, 140, 70, "Phân áp đo pin", "100 kΩ / 33 kΩ\n+ tụ 100 nF")
 for a, b in [(180, 220), (360, 400), (520, 620)]:
     s.path(f"M{a} {YL}H{b}", C["red"])
 s.t(570, YL - 8, "7.4 V", 11, "middle", fill=C["red"])
 s.dot(560, YL, C["red"]); s.dot(590, YL, C["red"])
 s.path(f"M590 {YL}V{YL + 100}H620", C["red"])                     # → hạ áp B
-s.path(f"M560 {YL}V{PY0 + 80}H345V{PY0 + 100}", C["bat"], 1.5)     # → phân áp
+s.path(f"M560 {YL}V{PY0 + 80}H{RX}V{PY0 + 100}", C["bat"], 1.5)       # → cụm đo pin
+# cụm đo pin vẽ từng linh kiện: 100k nối tiếp 33k xuống GND, điểm giữa → IO36, tụ 100 nF song song 33k
+def dien_tro(x, y1, y2, nhan):
+    s.o.append(f'<rect x="{x - 7}" y="{y1}" width="14" height="{y2 - y1}" fill="#fff" stroke="{C["bat"]}" stroke-width="2"/>')
+    s.t(x + 13, (y1 + y2) / 2 + 4, nhan, 11.5, w=600, fill=C["bat"])
+def dat(x, y):
+    s.path(f"M{x} {y - 8}V{y}", C["gnd"], 1.5)
+    for i, w_ in enumerate((10, 6, 2)):
+        s.path(f"M{x - w_} {y + i * 4}H{x + w_}", C["gnd"], 1.5)
+dien_tro(RX, PY0 + 100, PY0 + 135, "100 kΩ")
+s.path(f"M{RX} {PY0 + 135}V{NODE}", C["bat"], 1.5)
+s.dot(RX, NODE, C["bat"])
+s.path(f"M300 {NODE}H{RX + 120}", C["bat"], 1.5); s.dot(RX + 60, NODE, C["bat"])
+s.path(f"M{RX + 60} {NODE}V{NODE + 10}", C["bat"], 1.5)
+dien_tro(RX + 60, NODE + 10, NODE + 38, "33 kΩ")
+s.path(f"M{RX + 60} {NODE + 38}V{NODE + 48}", C["gnd"], 1.5); dat(RX + 60, NODE + 56)
+cx = RX + 120
+s.path(f"M{cx} {NODE}V{NODE + 24}", C["bat"], 1.5)
+s.path(f"M{cx - 12} {NODE + 24}H{cx + 12}", C["bat"], 2.5); s.path(f"M{cx - 12} {NODE + 31}H{cx + 12}", C["bat"], 2.5)
+s.t(cx + 18, NODE + 32, "tụ 100 nF", 11.5, w=600, fill=C["bat"])
+s.path(f"M{cx} {NODE + 31}V{NODE + 48}", C["gnd"], 1.5); dat(cx, NODE + 56)
+s.t(RX - 12, PY0 + 113, "Cụm đo pin", 12, "end", 600, C["bat"])
+s.t(RX - 12, PY0 + 128, "hàn cạnh ESP32,", 10.5, "end", fill=C["dim"])
+s.t(RX - 12, PY0 + 142, "bọc co nhiệt", 10.5, "end", fill=C["dim"])
 # mạch sạc: B+ → P+, B− → P− của BMS (sạc qua BMS), trước công tắc → tắt máy vẫn sạc được
 s.box(40, PY0 + 100, 140, 70, "Mạch sạc 2S", "Type-C 5 V\n→ 8.4 V 1.1 A")
 s.pin(180, PY0 + 115, "B+", C["red"], "l"); s.pin(180, PY0 + 150, "B−", C["gnd"], "l")
@@ -145,7 +168,7 @@ s.o.append(f'<rect x="{PX0 + 150}" y="{PY - 11}" width="64" height="20" rx="4" f
 s.t(PX0 + 182, PY + 3, "V+  GND", 10.5, "middle", 600, C["v5"])
 s.t(PX0 + 222, PY - 4, "cầu đấu", 10.5, fill=C["dim"])
 s.t(PX0 + 130, PY + 84, "Tụ 1000 µF ≥ 10 V", 11.5, fill=C["v5"], w=600)
-s.t(PX0 + 130, PY + 100, "hàn vào lỗ tụ trên bo", 11, fill=C["dim"])
+s.t(PX0 + 130, PY + 100, "có sẵn trên bo (1000 µF 10 V)", 11, fill=C["dim"])
 s.t(PX0 + 130, PY + 150, "Kênh 0–11 → 12 servo", 11.5, w=600)
 s.t(PX0 + 130, PY + 166, "chân 1: kênh 0–2", 11, fill=C["dim"])
 s.t(PX0 + 130, PY + 181, "chân 2: kênh 3–5", 11, fill=C["dim"])
@@ -229,8 +252,8 @@ s.t(1162, YL + 65, "cho servo", 11, "end", fill=C["v5"])
 
 # đo pin: phân áp → IO36 (trái-trong, hàng 2), đi giữa 2 chân cột trái-ngoài
 yp = ry(2) + DY / 2
-s.path(f"M290 {PY0 + 170}V{yp}H{XLI - 14}V{ry(2)}H{XLI}", C["bat"])
-s.t(298, PY0 + 196, "≤ 2.1 V", 11, fill=C["bat"])
+s.path(f"M300 {NODE}V{yp}H{XLI - 14}V{ry(2)}H{XLI}", C["bat"])
+s.t(292, NODE + 60, "≤ 2.1 V", 11, "end", fill=C["bat"])
 
 # chú thích
 s.box(40, 800, 280, 150, "Chú thích")
@@ -250,7 +273,7 @@ KW, KH = 1000, 560
 k.t(40, 34, "Robot nhện — sơ đồ khối", 16, w=600)
 k.t(40, 56, "Đỏ: đường điện · Xanh: đường tín hiệu. Chi tiết từng chân xem so-do-mach.svg", 12, fill=C["dim"])
 k.box(40, 100, 150, 70, "Pin 2S 18650", "7.4 V", center=True)
-k.box(240, 100, 150, 70, "BMS 2S + KCD11", "bảo vệ pin", center=True)
+k.box(240, 100, 150, 70, "BMS 2S + KCD1-110", "bảo vệ pin", center=True)
 k.box(240, 196, 150, 50, "Mạch sạc 2S Type-C", "5 V → 8.4 V", center=True)
 k.arrow(315, 196, 315, 172, C["red"], "sạc", 18, 4)
 k.box(470, 90, 170, 70, "XL4015 5A · 5.0 V", "chỉ nuôi servo", center=True)
@@ -305,7 +328,8 @@ def pad(x, y, lab, side, col):
 
 
 # hộp pin 2 × 18650
-n.box(40, 100, 170, 180, "Hộp pin 2 × 18650", "nối tiếp: 7.4 V\nnằm trên sàn pin\n(tầng 2)")
+n.box(40, 100, 170, 180, "Hộp pin 2 × 18650", "nối tiếp: 7.4 V\nhộp chỉ có 2 dây;\ndây giữa tự hàn")
+n.t(52, 185, "vào lá đồng nối", 11, fill=C["dim"]); n.t(52, 200, "giữa 2 pin", 11, fill=C["dim"]); n.t(52, 228, "nằm trên sàn pin", 11, fill=C["dim"])
 pad(210, 130, "− pin 1", "l", C["gnd"]); pad(210, 190, "giữa", "l", YEL); pad(210, 250, "+ pin 2", "l", C["red"])
 # BMS
 n.box(340, 100, 160, 180, None)
@@ -324,7 +348,7 @@ n.path("M500 230H540V360H580", C["gnd"]); n.dot(540, 230, C["gnd"]); so(560, 360
 n.path("M660 330V150", C["red"]); n.dot(660, 150, C["red"]); so(660, 280, 4)
 gnd(540, 410); n.path("M540 360V410", C["gnd"]); n.t(528, 445, "GND chung", 11, "end", fill=C["gnd"])
 # công tắc
-n.box(720, 120, 100, 60, "KCD11 6A", "bập bênh")
+n.box(720, 120, 100, 60, "KCD1-110 6A", "bập bênh")
 pad(720, 150, "", "l", C["red"]); pad(820, 150, "", "r", C["red"])
 n.path("M500 150H720", C["red"]); so(600, 150, 6)
 # 2 mạch hạ áp
