@@ -26,7 +26,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 13 | ☐ | **Tụ hoá 1000 µF 16 V** |  | 1 | ≥ 10 V | Hàn lên PCA9685, đỡ sụt áp servo |
 | 14 | ☐ | **Điện trở 100 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
 | 15 | ☐ | **Điện trở 33 kΩ** 1/4 W |  | 1 (+vài) | | Cầu phân áp đo pin |
-| 16 | ☐ | **Tụ gốm 100 nF (mã 104)** — tìm "Tụ Multilayer Ceramic 100nf50v" trên icdayroi |  | 1 (+vài) | | Lọc số đo pin |
+| 16 | ☐ | **Tụ gốm 100 nF (mã 104)** 50 V | [icdayroi](https://icdayroi.com/tu-multilayer-ceramic-100nf50v) | 1 (+vài) | | Lọc số đo pin |
 
 ## Dây, vật tư lắp điện
 
