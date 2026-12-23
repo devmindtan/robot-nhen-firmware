@@ -5,7 +5,7 @@ Cột **Tên khi mua** là chữ để tìm trên Shopee / cửa hàng linh ki�
 
 Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
-**Tiến độ:** đã có 10 / 27 món (không tính nhựa).
+**Tiến độ:** đã có 9 / 27 món (không tính nhựa).
 
 ## Điện tử
 
@@ -13,7 +13,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 |---|:-:|---|---|---|---|---|
 | 1 | ✅ | **ESP32 D1 mini** (ESP32-WROOM-32, cổng USB-C) |  | 1 | Bản WROOM-32 | Bộ não: tính dáng đi, Wi-Fi |
 | 2 | ✅ | **Mạch PCA9685 16 kênh** (bo xanh kiểu Adafruit) |  | 1 | Có cầu đấu xanh V+/GND | Ra xung cho 12 servo |
-| 3 | ✅ | **Cảm biến MPU6050 GY-521** | [icdayroi](https://icdayroi.com/cam-bien-goc-gy-521-mpu6050) | 1 | | Đo độ nghiêng để giữ thăng bằng |
+| 3 | ☐ | **Cảm biến MPU6050 GY-521** | [icdayroi](https://icdayroi.com/cam-bien-goc-gy-521-mpu6050) | 1 | | Đo độ nghiêng để giữ thăng bằng |
 | 4 | ☐ | **Servo SG90** |  | 12 (+1–2 dự phòng) | Bánh răng nhựa 9 g loại thường | 3 servo mỗi chân × 4 chân |
 | 5 | ☐ | **Pin 18650 xả cao 20 A** — Lishen LR1865SZ 2000 mAh | [icdayroi](https://icdayroi.com/pin-cell-18650-4200mah-3-7v) | 2 | **≥ 10 A**, cùng hãng, cùng lô | Nguồn chính 2S (7.4 V) |
 | 6 | ☐ | **Hộp đế pin 2 × 18650** | [icdayroi](https://icdayroi.com/hop-de-pin-18650-loai-2-cell-mac-song-song) | 1 | ⚠️ Link là loại **song song** (3.7 V): phải đấu lại dây thành **nối tiếp** (7.4 V) hoặc tìm loại nối tiếp | Giữ pin trên sàn pin |
