@@ -5,7 +5,7 @@ Cột **Tên khi mua** là chữ để tìm trên Shopee / cửa hàng linh ki�
 
 Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
-**Tiến độ:** đã có 21 / 27 món (không tính nhựa).
+**Tiến độ:** đã có 22 / 27 món (không tính nhựa).
 
 ## Điện tử
 
@@ -35,7 +35,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 17 | ✅ | **Dây điện silicon 20 AWG** đỏ + đen |  | ~1 m mỗi màu | Dây nguồn: pin, BMS, công tắc, XL4015, PCA9685 |
 | 18 | ✅ | **Dây điện 24 AWG** đỏ + đen |  | ~1 m mỗi màu | Mạch sạc, MP1584EN |
 | 19 | ✅ | **Dây 26 AWG** nhiều màu (hoặc dây cắm Dupont cái-cái) |  | ~2 m | Tín hiệu: I2C, OE, INT, dây cân bằng BM |
-| 20 | ☐ | **Ống co nhiệt** cỡ 2 / 3 / 5 mm |  | 1 bộ | Bọc mối hàn; bọc mũi chân cho bám |
+| 20 | ✅ | **Ống co nhiệt** cỡ 2 / 3 / 5 mm |  | 1 bộ | Bọc mối hàn; bọc mũi chân cho bám |
 | 21 | ✅ | **Băng keo 2 mặt** loại dày (xốp) |  | 1 cuộn | Dán BMS, MP1584EN, mạch sạc |
 | 22 | ☐ | **Dây dán velcro** bản 10 mm |  | ~30 cm | Quai giữ hộp pin qua 2 khe sàn pin |
 | 23 | ✅ | Thiếc hàn, nhựa thông |  | | |
