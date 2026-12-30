@@ -27,7 +27,8 @@ Khop khop[SO_SERVO];
 float goc[SO_SERVO];      // góc logic hiện tại
 float dich[SO_SERVO];     // góc đích khi chạy mượt (tư thế đứng)
 bool tha[SO_SERVO];       // đang thả lỏng (không xung)
-uint16_t demLenh[SO_SERVO];   // số lệnh góc nhận từ web chưa ghi nhật ký
+uint16_t demLenh[SO_SERVO], daVe[SO_SERVO];   // số lệnh góc nhận từ web chưa ghi nhật ký
+uint32_t tCuoi[SO_SERVO]; bool dangVe = false;
 uint32_t i2cLoi = 0, i2cLoiDaBao = 0;   // số lần ghi PCA9685 thất bại
 bool coPCA = false, batXung = false;
 float vPin = 0, mvPin = 0;
@@ -143,7 +144,8 @@ void xuLy(uint8_t ai, char *m) {
   sscanf(m + 1, "%d %d %d", &k, &a, &b);
   bool hopLe = k >= 0 && k < SO_SERVO;
   switch (lenh) {
-    case 'g': if (hopLe) { if (!batXung) { datOE(true); nk('i', "Servo bật (OE) vì có lệnh góc"); } datGoc(k, a); demLenh[k]++; } return;   // không gửi lại: giữ nhanh
+    case 'g': if (hopLe) { if (!batXung) { datOE(true); nk('i', "Servo bật (OE) vì có lệnh góc"); } datGoc(k, a); demLenh[k]++; tCuoi[k] = millis();
+                 char b[24]; int n = snprintf(b, sizeof b, "a %d %d %d", k, (int)lround(goc[k]), usCua(k)); ws.sendTXT(ai, b, n); } return;   // báo nhận ngay từng lệnh
     case 't': if (hopLe) { khop[k].trim = constrain(a, -45, 45); xuat(k); luuCauHinh(); nk('i', "Kênh %d trim %+d°", k, khop[k].trim); } break;
     case 'd': if (hopLe) { khop[k].dao = a; xuat(k); luuCauHinh(); } break;
     case 'l': if (hopLe) { khop[k].mn = constrain(a, 0, 180); khop[k].mx = constrain(b, khop[k].mn, 180);
@@ -262,15 +264,23 @@ void loop() {
     }
   }
   static uint32_t tLenh = 0;
-  if (now - tLenh >= 250) {   // gộp lệnh góc: mỗi khớp tối đa 4 dòng nhật ký/giây
+  if (now - tLenh >= 100) {   // lệnh góc: Serial vẽ lại tại chỗ 1 dòng; dừng tay 0.5 s thì ghi 1 dòng kết quả vào nhật ký
     tLenh = now;
     static const char *TEN[] = {"hông", "đùi ", "gối "};
-    for (int k = 0; k < SO_SERVO; k++) if (demLenh[k]) {
-      int g = lround(goc[k]);
-      nk(coPCA && batXung ? 'o' : 'c', "C%d %s k%-2d %s %3d°  %4dµs  ×%-3d%s", k / 3 + 1, TEN[k % 3], k,
-         thanh(g * 100 / 180, 12).substring(0, 3 * 12 + 2).c_str(), g, usCua(k), demLenh[k],
-         !coPCA ? " chưa có PCA" : !batXung ? " OE tắt" : "");
-      demLenh[k] = 0;
+    for (int k = 0; k < SO_SERVO; k++) {
+      if (demLenh[k] != daVe[k]) {
+        daVe[k] = demLenh[k]; int g = lround(goc[k]);
+        Serial.printf("\r          C%d %s k%-2d %s %3d°  %4dµs  ×%-4d   ", k / 3 + 1, TEN[k % 3], k,
+                      thanh(g * 100 / 180, 12).substring(0, 38).c_str(), g, usCua(k), demLenh[k]);
+        dangVe = true;
+      } else if (demLenh[k] && now - tCuoi[k] > 500) {
+        if (dangVe) { Serial.print("\r"); dangVe = false; }
+        int g = lround(goc[k]);
+        nk(coPCA && batXung ? 'o' : 'c', "C%d %s k%-2d %s %3d°  %4dµs  ×%-3d%s", k / 3 + 1, TEN[k % 3], k,
+           thanh(g * 100 / 180, 12).substring(0, 38).c_str(), g, usCua(k), demLenh[k],
+           !coPCA ? " chưa có PCA" : !batXung ? " OE tắt" : "");
+        demLenh[k] = daVe[k] = 0;
+      }
     }
     if (i2cLoi != i2cLoiDaBao) { nk('l', "Ghi PCA9685 lỗi %u lần (dây I2C lỏng?)", i2cLoi - i2cLoiDaBao); i2cLoiDaBao = i2cLoi; }
   }

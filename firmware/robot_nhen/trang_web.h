@@ -41,6 +41,11 @@ input[type=range]{flex:1;min-width:40px;width:100%;height:30px;accent-color:var(
 .bar.g i{background:var(--l)}.bar.v i{background:#d4a72c}.bar.r i{background:var(--d)}
 .bar.hai i{position:absolute;left:50%;border-radius:0}.bar.hai:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8c959f}
 .nhan{display:flex;justify-content:space-between;font-size:13px}.nhan b{font-variant-numeric:tabular-nums}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;background:#0d1117;color:#c9d1d9;border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:12px}
+.bc>b{display:block;color:#8b949e;font-weight:600;margin-bottom:2px}.br{display:flex;align-items:center;gap:6px;height:20px}.br span{width:30px;color:#8b949e}
+.br i{flex:1;height:8px;background:#21262d;border-radius:4px;overflow:hidden}.br u{display:block;height:100%;background:#388bfd;transition:width .08s}
+.br em{width:36px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums;color:#e6edf3}.br small{width:52px;color:#3fb950;font-variant-numeric:tabular-nums}
+.br.moi u{background:#3fb950}.br.lech small{color:#d29922}
 #nk{max-width:1200px;margin:0 auto;padding:0 12px 12px}body.tsv .log pre{height:200px}.log pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:10px;height:320px;overflow:auto;margin:0;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
 .log .lo{color:#3fb950}.log .lc{color:#d29922}.log .ll{color:#f85149}.log .lb{color:#58a6ff;font-weight:600}
 .hang{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -67,19 +72,19 @@ label.sw{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
 </div>
 <main id=m></main>
 <div id=nk><section class="o log" id=khunglog><h3 style="display:flex;justify-content:space-between">Nhật ký <span><label class=sw style="display:inline-flex;font-weight:400;font-size:13px"><input type=checkbox id=tu checked>tự cuộn</label>
-<button class=nho style=width:auto;padding:3px 8px onclick="$('#lg').innerHTML=''">Xóa</button> <button class=nho style=width:auto;padding:3px 8px onclick="taiLog()">Tải về</button></span></h3><pre id=lg></pre></section></div>
+<button class=nho style=width:auto;padding:3px 8px onclick="$('#lg').innerHTML=''">Xóa</button> <button class=nho style=width:auto;padding:3px 8px onclick="taiLog()">Tải về</button></span></h3><div class=nhan style="margin:-2px 0 4px;color:var(--m)"><span>Góc bo đã nhận · ✔ số lệnh bo nhận đủ (vàng = còn thiếu)</span></div><div class=bg id=bg></div><pre id=lg></pre></section></div>
 <script>
 const TENK=["Hông","Đùi","Gối"],VT=["Trước trái","Trước phải","Sau phải","Sau trái"],O=["c1","c2","c3","c4"];
 let s={k:[]},so=null,chon=0,cho={},keo={};const $=q=>document.querySelector(q);
 // ---- WebSocket: gửi góc gộp theo khung hình, không chờ trả lời ----
 function mo(){so=new WebSocket('ws://'+location.hostname+':81/');
  so.onopen=()=>{$('#den').className='den ok'};so.onclose=()=>{$('#den').className='den loi';$('#tt').textContent='Mất kết nối, đang nối lại…';setTimeout(mo,800)};
- so.onmessage=e=>{if(e.data[0]=='L')return themLog(e.data.slice(1));const d=JSON.parse(e.data),moi=!s.k.length;
-  d.k.forEach((v,i)=>{if(keo[i]&&performance.now()-keo[i]<1500)v[0]=s.k[i][0]});s=d;moi?ve():capNhatHet();kiemTra()}}
+ so.onmessage=e=>{if(e.data[0]=='L')return themLog(e.data.slice(1));if(e.data[0]=='a'){const[_,k,g,u]=e.data.split(' ');nhanK[k]=(nhanK[k]||0)+1;gocNhan[k]=+g;usK[k]=+u;return bang(+k)}const d=JSON.parse(e.data),moi=!s.k.length;
+  d.k.forEach((v,i)=>{if(keo[i]&&performance.now()-keo[i]<1500)v[0]=s.k[i][0]});s=d;moi?ve():capNhatHet();kiemTra();for(let i=0;i<12;i++)bang(i)}}
 function gui(t){if(so&&so.readyState==1)so.send(t)}
-function datGoc(k,g){const c=s.k[k];g=Math.max(c[3],Math.min(c[4],Math.round(g)));c[0]=g;c[6]=0;keo[k]=performance.now();cho[k]=g;capNhat(k)}
-let daGui=0;(function vong(){if(so&&so.readyState==1&&so.bufferedAmount<256)for(const k in cho){so.send('g '+k+' '+cho[k]);daGui++;delete cho[k]}requestAnimationFrame(vong)})();
-setInterval(()=>{if(daGui){themLog('i'+new Date().toLocaleTimeString('vi')+'  ⇢ web gửi ×'+daGui);daGui=0}},1000);
+function datGoc(k,g){const c=s.k[k];g=Math.max(c[3],Math.min(c[4],Math.round(g)));if(g===c[0]&&!c[6])return;c[0]=g;c[6]=0;keo[k]=performance.now();if(so&&so.readyState==1){so.send('g '+k+' '+g);daGui++;guiK[k]=(guiK[k]||0)+1}capNhat(k);bang(k)}
+let daGui=0,guiK={},nhanK={},usK={},gocNhan={};
+
 // ---- vẽ ----
 function ve(){let h=`<section class=than>
  <div class=nhan><b>Nhìn từ trên (hông)</b></div>
@@ -88,10 +93,11 @@ function ve(){let h=`<section class=than>
  ${[[65,45,-1,-1],[135,45,1,-1],[135,125,1,1],[65,125,-1,1]].map((p,i)=>`<line x1=${p[0]} y1=${p[1]} stroke=#0969da stroke-width=6 stroke-linecap=round id=sv${i} />
   <g onclick="chonK(${i*3}+chon%3)" style=cursor:pointer><circle id=sc${i} r=12 fill=#fff stroke=#0969da stroke-width=2 /><text id=st${i} text-anchor=middle font-size=11 font-weight=700 dy=4>${i+1}</text></g>`).join('')}</svg>
  <div class=nhan><b id=tnn>Chân 1 nhìn ngang (đùi, gối)</b></div>
- <svg viewBox="0 0 200 130" id=ngang><line x1=0 y1=118 x2=200 y2=118 stroke=#d0d7de stroke-width=2 />
-  <rect x=8 y=22 width=46 height=26 rx=6 fill=#eaeef2 stroke=#8c959f /><text x=31 y=39 text-anchor=middle font-size=10 fill=#57606a>thân</text>
-  <line id=nd x1=54 y1=35 stroke=#0969da stroke-width=7 stroke-linecap=round /><line id=ng stroke=#8250df stroke-width=6 stroke-linecap=round />
-  <circle cx=54 cy=35 r=5 fill=#0969da /><circle id=nk r=5 fill=#8250df /><text id=tnd font-size=10 fill=#0969da></text><text id=tng font-size=10 fill=#8250df></text></svg>
+ <svg viewBox="0 0 200 180" id=ngang><circle cx=100 cy=90 r=86 fill=none stroke=#eaeef2 stroke-dasharray="3 4" />
+  <line x1=10 y1=90 x2=190 y2=90 stroke=#eaeef2 /><rect x=46 y=76 width=50 height=28 rx=6 fill=#eaeef2 stroke=#8c959f /><text x=71 y=94 text-anchor=middle font-size=10 fill=#57606a>thân</text>
+  <line id=nd x1=100 y1=90 stroke=#0969da stroke-width=7 stroke-linecap=round /><line id=ng stroke=#8250df stroke-width=6 stroke-linecap=round />
+  <circle cx=100 cy=90 r=5 fill=#0969da /><circle id=nkh r=5 fill=#8250df /><circle id=nmu r=4 fill=#fff stroke=#8250df stroke-width=2 /></svg>
+ <div class=nhan style="justify-content:center;gap:16px"><span style=color:#0969da>■ đùi <b id=tnd></b></span><span style=color:#8250df>■ gối <b id=tng></b></span></div>
  <div class=o2 id=chinh></div>
  <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng (12 khớp)</button>
  <p class=meo>Bấm một khớp để chọn · <kbd>←</kbd><kbd>→</kbd> 1° (<kbd>Shift</kbd> 5°) · <kbd>↑</kbd><kbd>↓</kbd> đổi khớp · <kbd>1</kbd>–<kbd>4</kbd> chọn chân · <kbd>Space</kbd> đứng · <kbd>Esc</kbd> thả lỏng.<br>Hình là minh họa, chiều quay thật tùy cách lắp.</p></section>`;
@@ -116,13 +122,11 @@ function capNhat(k){const v=s.k[k],tr=$('#tr'+k);if(!tr)return;tr.min=v[3];tr.ma
   l.setAttribute('x2',x);l.setAttribute('y2',y);$('#sc'+c).setAttribute('cx',x);$('#sc'+c).setAttribute('cy',y);$('#st'+c).setAttribute('x',x);$('#st'+c).setAttribute('y',y);
   $('#sc'+c).setAttribute('fill',c==Math.floor(chon/3)?'#ddf4ff':'#fff')}
  if(Math.floor(k/3)==Math.floor(chon/3))veNgang();if(k==chon)veChinh()}
-function veNgang(){const c=Math.floor(chon/3),d=s.k[c*3+1][0],g=s.k[c*3+2][0],r=Math.PI/180;
- const a1=(d-90)*r,a2=a1-(180-g)*r,x1=54+62*Math.cos(a1),y1=35-62*Math.sin(a1),x2=x1+72*Math.cos(a2),y2=y1-72*Math.sin(a2);
- $('#nd').setAttribute('x2',x1);$('#nd').setAttribute('y2',y1);$('#ng').setAttribute('x1',x1);$('#ng').setAttribute('y1',y1);$('#ng').setAttribute('x2',x2);$('#ng').setAttribute('y2',y2);
- $('#nk').setAttribute('cx',x1);$('#nk').setAttribute('cy',y1);
- $('#tnd').setAttribute('x',(54+x1)/2);$('#tnd').setAttribute('y',(35+y1)/2-8);$('#tnd').textContent='đùi '+d+'°';
- $('#tng').setAttribute('x',Math.min(x1+6,150));$('#tng').setAttribute('y',(y1+y2)/2);$('#tng').textContent='gối '+g+'°';
- $('#tnn').textContent='Chân '+(c+1)+' nhìn ngang (đùi, gối)'}
+function veNgang(){const c=Math.floor(chon/3),d=s.k[c*3+1][0],g=s.k[c*3+2][0],r=Math.PI/180,L1=38,L2=46;
+ const a1=(d-90)*r,a2=a1-(180-g)*r,x1=100+L1*Math.cos(a1),y1=90-L1*Math.sin(a1),x2=x1+L2*Math.cos(a2),y2=y1-L2*Math.sin(a2);
+ const A=(id,o)=>{const e=$(id);for(const n in o)e.setAttribute(n,o[n])};
+ A('#nd',{x2:x1,y2:y1});A('#ng',{x1:x1,y1:y1,x2:x2,y2:y2});A('#nkh',{cx:x1,cy:y1});A('#nmu',{cx:x2,cy:y2});
+ $('#tnd').textContent=d+'°';$('#tng').textContent=g+'°';$('#tnn').textContent='Chân '+(c+1)+' nhìn ngang (đùi, gối)'}
 function capNhatHet(){if(!$('#tr0'))return ve();s.k.forEach((v,k)=>capNhat(k));
  $('#tt').textContent=s.pca?(s.oe?'Servo đang bật':'Servo đang tắt (OE)'):'KHÔNG thấy PCA9685';
  $('#pin').textContent=s.pin>1?s.pin.toFixed(2)+' V':'chưa nối';$('#pin').style.color=s.pin>1&&s.pin<6.6?'#cf222e':'';
@@ -133,6 +137,12 @@ addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='ran
  if(e.key=='ArrowRight'||e.key=='ArrowLeft'){datGoc(chon,s.k[chon][0]+(e.key=='ArrowRight'?b:-b));e.preventDefault()}
  else if(e.key=='ArrowUp'){chonK((chon+11)%12);e.preventDefault()}else if(e.key=='ArrowDown'){chonK((chon+1)%12);e.preventDefault()}
  else if(e.key>='1'&&e.key<='4')chonK((e.key-1)*3+chon%3);else if(e.key==' '){gui('s');e.preventDefault()}else if(e.key=='Escape')thaHet()});
+function bang(k){const e=$('#bg');if(!e)return;const T=['Hông','Đùi','Gối'];
+ if(!e.children.length)e.innerHTML=[0,1,2,3].map(c=>`<div class=bc><b>Chân ${c+1}</b>${[0,1,2].map(j=>{const i=c*3+j;return `<div class=br id=bg${i}><span>${T[j]}</span><i><u></u></i><em></em><small></small></div>`}).join('')}</div>`).join('');
+ const v=s.k[k],d=$('#bg'+k);if(!v||!d)return;const g=gocNhan[k]??v[0],gu=guiK[k]||0,nh=nhanK[k]||0;
+ d.querySelector('u').style.width=g/180*100+'%';d.querySelector('em').textContent=g+'°';
+ d.querySelector('small').textContent=gu?(nh==gu?'✔ '+nh:nh+'/'+gu):'';d.className='br'+(gu&&nh<gu?' lech':'')+(gu?' moi':'');
+ clearTimeout(d.t);d.t=setTimeout(()=>d.classList.remove('moi'),400)}
 function tab(i){document.body.classList.toggle('tsv',i==1);$('#t1').classList.toggle('on',i==0);$('#t2').classList.toggle('on',i==1);location.hash=i?'servo':''}
 if(location.hash=='#servo')tab(1);
 function themLog(t){const m=t[0],pre=$('#lg'),sp=document.createElement('div');sp.className='l'+m;sp.textContent=t.slice(1);pre.appendChild(sp);
