@@ -85,7 +85,7 @@ PY0 = 90                      # mép trên hàng nguồn
 RX, NODE = 380, PY0 + 150      # cụm đo pin: cột điện trở 100k, điểm giữa
 YL = PY0 + 30                 # đường điện chính
 s.box(40, PY0, 140, 60, "Pin 2S 18650", "6.0–8.4 V")
-s.box(220, PY0, 140, 60, "BMS 2S 8A", "có cân bằng cell")
+s.box(220, PY0, 140, 60, "BMS 2S 20A", "HX-2S-JH20, cân bằng")
 s.box(400, PY0, 120, 60, "KCD1-110 6A", "công tắc bập bênh")
 s.box(620, PY0, 160, 60, "XL4015 5A", "chỉnh ra 5.0 V")
 s.box(620, PY0 + 100, 160, 60, "MP1584EN", "chỉnh ra 5.1 V")
@@ -249,6 +249,9 @@ s.t(BUS["v5"] + 8, yd + 65, "→ chân VCC", 11, fill=C["v5"])
 s.path(f"M780 {YL}H1170V{PY - 40}H{PX0 + 166}V{PY - 11}", C["v5"], 2.5)
 s.t(1162, YL + 50, "5 V", 11, "end", fill=C["v5"])
 s.t(1162, YL + 65, "cho servo", 11, "end", fill=C["v5"])
+# cực − cầu đấu (GND servo, từ XL4015 OUT−) → GND chung
+s.path(f"M{PX0 + 198} {PY - 11}V{PY - 26}H1190V{GY}H{BUS['gnd']}", C["gnd"], 2.5)
+s.t(1184, PY + 276, "GND servo (XL4015 OUT−)", 10.5, "end", fill=C["gnd"])
 
 # đo pin: phân áp → IO36 (trái-trong, hàng 2), đi giữa 2 chân cột trái-ngoài
 yp = ry(2) + DY / 2
@@ -333,7 +336,7 @@ n.t(52, 185, "vào lá đồng nối", 11, fill=C["dim"]); n.t(52, 200, "giữa 
 pad(210, 130, "− pin 1", "l", C["gnd"]); pad(210, 190, "giữa", "l", YEL); pad(210, 250, "+ pin 2", "l", C["red"])
 # BMS
 n.box(340, 100, 160, 180, None)
-n.t(420, 210, "BMS 2S 8A", 13, "middle", 600); n.t(420, 228, "≥ 8 A, có cân bằng", 11, "middle", fill=C["dim"])
+n.t(420, 210, "BMS 2S 20A", 13, "middle", 600); n.t(420, 228, "HX-2S-JH20", 11, "middle", fill=C["dim"])
 n.t(420, 244, "dán trên nắp hộp pin", 11, "middle", fill=C["dim"])
 pad(340, 130, "B−", "r", C["gnd"]); pad(340, 190, "BM", "r", YEL); pad(340, 250, "B+", "r", C["red"])
 pad(500, 150, "P+", "l", C["red"]); pad(500, 230, "P−", "l", C["gnd"])
