@@ -18,6 +18,7 @@ Firmware cho **robot nhện 4 chân tự cân bằng**: 12 servo SG90, ESP32 D1 
 - [x] Bảng mạch đầy đủ, đã đối chiếu tài liệu gốc (2026-12-22)
 - [ ] Xác nhận với đồ thật (xem "Còn phải xác nhận" trong docs/mach.md)
 - [ ] Firmware: chưa viết
+- Firmware: [firmware/](firmware/) — bước 1: kiểm tra mạch + thử 12 servo qua web
 - [ ] Huấn luyện RL: kế hoạch (docs/huan-luyen.md), làm sau firmware đi cổ điển
 
 ## Vẽ lại sơ đồ

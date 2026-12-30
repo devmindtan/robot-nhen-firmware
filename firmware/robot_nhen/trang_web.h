@@ -1,0 +1,144 @@
+// Trang web thử 12 servo. Gửi lệnh qua WebSocket cổng 81 (xem xuLy() trong robot_nhen.ino).
+#pragma once
+const char TRANG[] PROGMEM = R"HTML(<!doctype html><html lang=vi><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Robot nhện</title>
+<style>
+:root{--n:#f6f8fa;--b:#d0d7de;--x:#0969da;--c:#1f2328;--m:#57606a;--d:#cf222e;--l:#1a7f37}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--n);color:var(--c)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--b);padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:17px;margin:0 8px 0 0}.den{width:10px;height:10px;border-radius:50%;background:#bbb;display:inline-block}.ok{background:var(--l)}.loi{background:var(--d)}
+.tt{font-size:13px;color:var(--m);display:flex;gap:6px;align-items:center}.pin{font-weight:600}
+.cum{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+button{padding:8px 12px;border:1px solid var(--b);border-radius:8px;background:var(--n);font-size:14px;cursor:pointer;color:var(--c)}
+button:active{background:#ddf4ff}.chinh{background:var(--x);border-color:var(--x);color:#fff}.nguy{background:var(--d);border-color:var(--d);color:#fff;font-weight:600}
+.bat{background:var(--l);border-color:var(--l);color:#fff}
+main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);grid-template-areas:"c1 than c2" "c4 than c3"}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"than" "c1" "c2" "c3" "c4";padding:8px}.than{position:static}}
+@media(max-width:480px){.nho{width:32px;font-size:13px}.ten{width:34px}.so{width:40px;font-size:15px}.cum button{padding:7px 9px}.n5{display:none}}
+.than{grid-area:than;background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:64px}
+.than svg{width:100%;max-width:200px;margin:auto;display:block}
+.chan{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 12px}
+.chan h2{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.chan h2 small{font-weight:400;color:var(--m);font-size:12px}
+.khop{border-radius:8px;padding:6px 8px;margin:0 -8px;cursor:pointer}.khop.chon{background:#ddf4ff;outline:2px solid var(--x)}
+.dong{display:flex;align-items:center;gap:6px}.ten{width:46px;font-size:13px;color:var(--m)}
+.so{width:48px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+input[type=range]{flex:1;min-width:40px;width:100%;height:30px;accent-color:var(--x)}
+.nho{padding:6px 0;width:38px;font-size:14px}
+.tha .so{color:#8c959f}.tha input{accent-color:#8c959f}
+.cd{display:none;margin-top:6px;font-size:12px;color:var(--m);gap:6px;flex-wrap:wrap;align-items:center}
+body.chinhsua .cd{display:flex}.cd b{color:var(--c)}.cd button{padding:4px 8px;font-size:12px}
+.meo{font-size:12px;color:var(--m);line-height:1.5}kbd{border:1px solid var(--b);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;font-size:11px}
+.tabs{display:flex;gap:4px;width:100%;order:9}.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 10px;font-weight:600;color:var(--m)}
+.tab.on{color:var(--x);border-color:var(--x)}body:not(.tsv) #m,body:not(.tsv) .cum{display:none}body.tsv #kt{display:none}
+#kt{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.o{background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px}.o h3{margin:0 0 8px;font-size:15px}
+.ds{list-style:none;margin:0;padding:0}.ds li{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #eaeef2;font-size:14px;align-items:baseline}.ds li:last-child{border:0}
+.ds .i{width:18px;text-align:center;font-weight:700}.ds .c1{flex:1}.ds .c2{color:var(--m);font-size:12px;text-align:right}
+.xanh{color:var(--l)}.vang{color:#9a6700}.dod{color:var(--d)}
+.bar{height:12px;background:#eaeef2;border-radius:6px;overflow:hidden;margin:4px 0 10px;position:relative}.bar i{display:block;height:100%;background:var(--x);border-radius:6px;transition:width .3s}
+.bar.g i{background:var(--l)}.bar.v i{background:#d4a72c}.bar.r i{background:var(--d)}
+.bar.hai i{position:absolute;left:50%;border-radius:0}.bar.hai:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8c959f}
+.nhan{display:flex;justify-content:space-between;font-size:13px}.nhan b{font-variant-numeric:tabular-nums}
+.log{grid-column:1/-1}.log pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:10px;height:320px;overflow:auto;margin:0;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+.log .lo{color:#3fb950}.log .lc{color:#d29922}.log .ll{color:#f85149}.log .lb{color:#58a6ff;font-weight:600}
+.hang{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+label.sw{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+</style>
+<header><h1>Robot nhện</h1>
+<span class=tt><span class=den id=den></span><span id=tt>Đang kết nối…</span> · Pin <span class=pin id=pin>–</span></span>
+<nav class=tabs><button class="tab on" id=t1 onclick="tab(0)">Kiểm tra mạch</button><button class=tab id=t2 onclick="tab(1)">Servo (12 khớp)</button></nav><div class=cum><button id=nutOE class=bat onclick="gui('o '+(s.oe?0:1))">Bật servo</button>
+<button class=chinh onclick="gui('s')">Tư thế đứng</button><button onclick="gui('c')">Tất cả 90°</button>
+<button class=nguy onclick="thaHet()">Thả lỏng hết (Esc)</button></div></header>
+<div id=kt>
+<section class=o><h3>Kiểm tra mạch</h3><ul class=ds id=ds></ul>
+<div class=hang><button onclick="gui('r')">Quét lại I2C</button><button onclick="if(confirm('Khởi động lại ESP32?'))gui('R')">Khởi động lại</button></div></section>
+<section class=o><h3>Nguồn &amp; Wi-Fi</h3>
+<div class=nhan><span>Pin (sau cầu chia × 4.03)</span><b id=vp>–</b></div><div class=bar id=bp><i></i></div>
+<div class=nhan><span>Điện áp tại IO36 (SVP), an toàn ≤ 2.2 V</span><b id=vm>–</b></div><div class=bar id=bm><i></i></div>
+<div class=nhan><span>Sóng Wi-Fi</span><b id=vr>–</b></div><div class=bar id=br><i></i></div>
+<div class=nhan><span>RAM trống</span><b id=vh>–</b></div><div class=bar id=bh><i></i></div>
+<div class=nhan><span>Chạy được</span><b id=vu>–</b></div></section>
+<section class=o><h3>MPU6050 (cảm biến nghiêng)</h3><div id=mp>Chưa thấy MPU6050.</div></section>
+<section class=o><h3>Thử chân OE (IO17)</h3><p class=meo>Đo bằng đồng hồ giữa IO17 và GND: bấm "Tắt xung" phải ra ≈ 3.3 V, "Bật xung" ra ≈ 0 V. Chưa cắm servo thì an toàn.</p>
+<div class=hang><button onclick="gui('e 0')">Tắt xung (HIGH)</button><button onclick="gui('e 1')">Bật xung (LOW)</button></div><p class=meo id=oe></p></section>
+<section class="o log"><h3 style="display:flex;justify-content:space-between">Nhật ký <span><label class=sw style="display:inline-flex;font-weight:400;font-size:13px"><input type=checkbox id=tu checked>tự cuộn</label>
+<button class=nho style=width:auto;padding:3px 8px onclick="$('#lg').innerHTML=''">Xóa</button> <button class=nho style=width:auto;padding:3px 8px onclick="taiLog()">Tải về</button></span></h3><pre id=lg></pre></section>
+</div>
+<main id=m></main>
+<script>
+const TENK=["Hông","Đùi","Gối"],VT=["Trước trái","Trước phải","Sau phải","Sau trái"],O=["c1","c2","c3","c4"];
+let s={k:[]},so=null,chon=0,cho={},keo={};const $=q=>document.querySelector(q);
+// ---- WebSocket: gửi góc gộp theo khung hình, không chờ trả lời ----
+function mo(){so=new WebSocket('ws://'+location.hostname+':81/');
+ so.onopen=()=>{$('#den').className='den ok'};so.onclose=()=>{$('#den').className='den loi';$('#tt').textContent='Mất kết nối, đang nối lại…';setTimeout(mo,800)};
+ so.onmessage=e=>{if(e.data[0]=='L')return themLog(e.data.slice(1));const d=JSON.parse(e.data),moi=!s.k.length;
+  d.k.forEach((v,i)=>{if(keo[i]&&performance.now()-keo[i]<1500)v[0]=s.k[i][0]});s=d;moi?ve():capNhatHet();kiemTra()}}
+function gui(t){if(so&&so.readyState==1)so.send(t)}
+function datGoc(k,g){const c=s.k[k];g=Math.max(c[3],Math.min(c[4],Math.round(g)));c[0]=g;c[6]=0;keo[k]=performance.now();cho[k]=g;capNhat(k)}
+(function vong(){if(so&&so.readyState==1&&so.bufferedAmount<256)for(const k in cho){so.send('g '+k+' '+cho[k]);delete cho[k]}requestAnimationFrame(vong)})();
+// ---- vẽ ----
+function ve(){let h=`<section class=than><svg viewBox="0 0 200 200"><rect x=60 y=50 width=80 height=100 rx=16 fill=#eaeef2 stroke=#8c959f />
+ <text x=100 y=40 text-anchor=middle font-size=12 fill=#57606a>▲ đầu</text>
+ ${[[60,50,20,20],[140,50,180,20],[140,150,180,180],[60,150,20,180]].map((p,i)=>`<line x1=${p[0]} y1=${p[1]} x2=${p[2]} y2=${p[3]} stroke=#0969da stroke-width=6 stroke-linecap=round id=sv${i} /><circle cx=${p[2]} cy=${p[3]} r=13 fill=#fff stroke=#0969da stroke-width=2 onclick="chonK(${i*3})" style=cursor:pointer /><text x=${p[2]} y=${p[3]+4} text-anchor=middle font-size=12 font-weight=700 pointer-events=none>${i+1}</text>`).join('')}</svg>
+ <label class=sw><input type=checkbox onchange="document.body.classList.toggle('chinhsua',this.checked)"> Chỉnh trim / giới hạn</label>
+ <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng</button>
+ <p class=meo>Bấm vào một khớp để chọn, rồi <kbd>←</kbd><kbd>→</kbd> chỉnh 1° (<kbd>Shift</kbd> 5°), <kbd>↑</kbd><kbd>↓</kbd> đổi khớp, <kbd>1</kbd>–<kbd>4</kbd> chọn chân, <kbd>Space</kbd> tư thế đứng, <kbd>Esc</kbd> thả lỏng hết.<br>
+ Servo nhận lệnh ngay khi kéo. Nghe rè hoặc chạm khung thì lùi lại, rồi bật "Chỉnh" để đặt giới hạn.</p></section>`;
+ for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c*3}–${c*3+2} <button class=nho style=width:auto;padding:2px 8px onclick="gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
+  for(let j=0;j<3;j++){const k=c*3+j;h+=`<div class=khop id=kh${k} onclick="chonK(${k})"><div class=dong><span class=ten>${TENK[j]}</span><span class=so id=so${k}></span>
+   <button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]-5)">−5</button><button class=nho onclick="datGoc(${k},s.k[${k}][0]-1)">−1</button>
+   <input type=range id=tr${k} oninput="datGoc(${k},+this.value)"><button class=nho onclick="datGoc(${k},s.k[${k}][0]+1)">+1</button><button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]+5)">+5</button></div>
+   <div class=cd>Trim <b id=tm${k}></b><button onclick="gui('t ${k} '+(s.k[${k}][1]-1))">−</button><button onclick="gui('t ${k} '+(s.k[${k}][1]+1))">+</button>
+   · Giới hạn <b id=gh${k}></b><button onclick="gui('l ${k} '+s.k[${k}][0]+' '+s.k[${k}][4])">min = đây</button><button onclick="gui('l ${k} '+s.k[${k}][3]+' '+s.k[${k}][0])">max = đây</button><button onclick="gui('l ${k} 0 180')">bỏ</button>
+   · <label class=sw style=font-size:12px><input type=checkbox id=dc${k} onchange="gui('d ${k} '+(this.checked?1:0))">đảo chiều</label> · đứng <b id=du${k}></b></div></div>`}
+  h+='</section>'}
+ $('#m').innerHTML=h;capNhatHet();chonK(chon)}
+function capNhat(k){const v=s.k[k],tr=$('#tr'+k);if(!tr)return;tr.min=v[3];tr.max=v[4];tr.value=v[0];
+ $('#so'+k).textContent=v[6]?'thả':v[0]+'°';$('#kh'+k).classList.toggle('tha',!!v[6]);
+ $('#tm'+k).textContent=(v[1]>0?'+':'')+v[1]+'°';$('#gh'+k).textContent=v[3]+'–'+v[4]+'°';$('#dc'+k).checked=!!v[2];$('#du'+k).textContent=v[5]+'°';
+ const c=Math.floor(k/3),hong=s.k[c*3][0],l=$('#sv'+c);if(l){const g=[[-1,-1],[1,-1],[1,1],[-1,1]][c],a=(hong-90)*Math.PI/180*(c%2?-1:1)*(c<2?1:-1);
+  const x0=+l.getAttribute('x1'),y0=+l.getAttribute('y1'),dx=40*g[0],dy=40*g[1];
+  l.setAttribute('x2',x0+dx*Math.cos(a)-dy*Math.sin(a));l.setAttribute('y2',y0+dx*Math.sin(a)+dy*Math.cos(a))}}
+function capNhatHet(){if(!$('#tr0'))return ve();s.k.forEach((v,k)=>capNhat(k));
+ $('#tt').textContent=s.pca?(s.oe?'Servo đang bật':'Servo đang tắt (OE)'):'KHÔNG thấy PCA9685';
+ $('#pin').textContent=s.pin>1?s.pin.toFixed(2)+' V':'chưa nối';$('#pin').style.color=s.pin>1&&s.pin<6.6?'#cf222e':'';
+ const n=$('#nutOE');n.textContent=s.oe?'Tắt servo':'Bật servo';n.className=s.oe?'':'bat'}
+function chonK(k){chon=k;document.querySelectorAll('.khop').forEach(e=>e.classList.remove('chon'));const e=$('#kh'+k);if(e)e.classList.add('chon')}
+function thaHet(){cho={};gui('x -1')}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='range')return;const b=e.shiftKey?5:1;
+ if(e.key=='ArrowRight'||e.key=='ArrowLeft'){datGoc(chon,s.k[chon][0]+(e.key=='ArrowRight'?b:-b));e.preventDefault()}
+ else if(e.key=='ArrowUp'){chonK((chon+11)%12);e.preventDefault()}else if(e.key=='ArrowDown'){chonK((chon+1)%12);e.preventDefault()}
+ else if(e.key>='1'&&e.key<='4')chonK((e.key-1)*3+chon%3);else if(e.key==' '){gui('s');e.preventDefault()}else if(e.key=='Escape')thaHet()});
+function tab(i){document.body.classList.toggle('tsv',i==1);$('#t1').classList.toggle('on',i==0);$('#t2').classList.toggle('on',i==1);location.hash=i?'servo':''}
+if(location.hash=='#servo')tab(1);
+function themLog(t){const m=t[0],pre=$('#lg'),sp=document.createElement('div');sp.className='l'+m;sp.textContent=t.slice(1);pre.appendChild(sp);
+ while(pre.childNodes.length>400)pre.removeChild(pre.firstChild);if($('#tu').checked)pre.scrollTop=pre.scrollHeight}
+function taiLog(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#lg').innerText]));a.download='nhat-ky-robot-nhen.txt';a.click()}
+function thanhBar(id,pt,mau){const b=$(id);b.className='bar '+(mau||'');b.firstChild.style.width=Math.max(0,Math.min(100,pt))+'%'}
+function hai(id,v,max){const b=$(id),p=Math.max(-1,Math.min(1,v/max))*50;b.firstChild.style.left=(p<0?50+p:50)+'%';b.firstChild.style.width=Math.abs(p)+'%'}
+function kiemTra(){const k=s.kt;if(!k)return;const hx=a=>'0x'+a.toString(16).toUpperCase().padStart(2,'0');
+ const muc=(ok,t,ct,canh)=>`<li><span class="i ${ok?'xanh':canh?'vang':'dod'}">${ok?'✔':canh?'⚠':'✘'}</span><span class=c1>${t}</span><span class=c2>${ct}</span></li>`;
+ $('#ds').innerHTML=muc(1,'ESP32 chạy','RAM trống '+(k.heap/1024).toFixed(0)+' KB')+
+  muc(k.rssi<0,'Wi-Fi',k.ip+' · '+k.rssi+' dBm')+
+  muc(k.i2c.length,'I2C (IO21 SDA, IO22 SCL)',k.i2c.length?k.i2c.map(hx).join(', '):'không thấy thiết bị')+
+  muc(s.pca,'PCA9685 0x40',s.pca?'sẵn sàng':'chưa nối',1)+
+  muc(k.mpu,'MPU6050 0x68',k.mpu?'WHO_AM_I '+hx(k.id):'chưa nối',1)+
+  muc(s.pin>6.6,'Pin qua IO36',s.pin>1?s.pin.toFixed(2)+' V':'chưa nối',s.pin<=1);
+ $('#vp').textContent=s.pin>1?s.pin.toFixed(2)+' V · '+Math.round((s.pin-6)/2.4*100)+'%':'chưa nối';
+ thanhBar('#bp',(s.pin-6)/2.4*100,s.pin<6.6?'r':s.pin<7.2?'v':'g');
+ $('#vm').textContent=(k.mv/1000).toFixed(3)+' V';thanhBar('#bm',k.mv/3300*100,k.mv>2200?'r':'g');
+ const r=Math.round((k.rssi+90)/60*100);$('#vr').textContent=k.rssi+' dBm · '+(k.rssi>-60?'mạnh':k.rssi>-75?'được':'yếu');thanhBar('#br',r,k.rssi>-60?'g':k.rssi>-75?'v':'r');
+ $('#vh').textContent=(k.heap/1024).toFixed(0)+' KB';thanhBar('#bh',k.heap/320000*100);
+ const u=k.up;$('#vu').textContent=Math.floor(u/3600)+' giờ '+Math.floor(u%3600/60)+' phút '+u%60+' giây';
+ $('#oe').textContent='Hiện tại: '+(s.oe?'LOW (bật xung)':'HIGH (tắt xung)');
+ if(k.mpu){const m=k.m,g=m.slice(0,3).map(v=>v/16384),w=m.slice(4).map(v=>v/131),t=m[3]/340+36.53;
+  const roll=Math.atan2(g[1],g[2])*57.3,pitch=Math.atan2(-g[0],Math.hypot(g[1],g[2]))*57.3;
+  if(!$('#ax'))$('#mp').innerHTML=['ax','ay','az'].map((n,i)=>`<div class=nhan><span>Gia tốc ${'XYZ'[i]}</span><b id=v${n}></b></div><div class="bar hai" id=${n}><i></i></div>`).join('')+
+   ['gx','gy','gz'].map((n,i)=>`<div class=nhan><span>Quay ${'XYZ'[i]}</span><b id=v${n}></b></div><div class="bar hai" id=${n}><i></i></div>`).join('')+
+   '<div class=nhan><span>Nghiêng (roll / pitch)</span><b id=vng></b></div><div class=nhan><span>Nhiệt độ chip</span><b id=vt></b></div><p class=meo>Đặt nằm phẳng: Z ≈ +1 g, X/Y ≈ 0. Nghiêng mạch để thấy thanh chạy.</p>';
+  ['ax','ay','az'].forEach((n,i)=>{$('#v'+n).textContent=g[i].toFixed(2)+' g';hai('#'+n,g[i],2)});
+  ['gx','gy','gz'].forEach((n,i)=>{$('#v'+n).textContent=w[i].toFixed(0)+' °/s';hai('#'+n,w[i],250)});
+  $('#vng').textContent=roll.toFixed(1)+'° / '+pitch.toFixed(1)+'°';$('#vt').textContent=t.toFixed(1)+' °C'}else $('#mp').textContent='Chưa thấy MPU6050 (nối xong bấm "Quét lại I2C").'}
+mo();
+</script>)HTML";
