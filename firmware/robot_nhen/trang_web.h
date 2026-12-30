@@ -12,8 +12,8 @@ h1{font-size:17px;margin:0 8px 0 0}.den{width:10px;height:10px;border-radius:50%
 button{padding:8px 12px;border:1px solid var(--b);border-radius:8px;background:var(--n);font-size:14px;cursor:pointer;color:var(--c)}
 button:active{background:#ddf4ff}.chinh{background:var(--x);border-color:var(--x);color:#fff}.nguy{background:var(--d);border-color:var(--d);color:#fff;font-weight:600}
 .bat{background:var(--l);border-color:var(--l);color:#fff}
-main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);grid-template-areas:"c1 than c2" "c4 than c3"}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"than" "c1" "c2" "c3" "c4";padding:8px}.than{position:static}}
+main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);grid-template-areas:"c1 than c2" "c4 than c3" "ch than ch"}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"than" "ch" "c1" "c2" "c3" "c4";padding:8px}.than{position:static}}
 @media(max-width:480px){.nho{width:32px;font-size:13px}.ten{width:34px}.so{width:40px;font-size:15px}.cum button{padding:7px 9px}.n5{display:none}}
 .than{grid-area:than;background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:64px}
 .than svg{width:100%;max-width:200px;margin:auto;display:block}
@@ -54,8 +54,8 @@ label.sw{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
 body{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,32vw);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 header{grid-column:1/-1;position:static}
 #kt,main{grid-column:1;grid-row:2;max-width:none;margin:0;overflow:auto;min-height:0;align-content:start}
-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 270px;grid-template-rows:min-content 1fr;grid-template-areas:"c1 c2 than" "c4 c3 than"}.n5{display:none}
-.than{position:static;max-height:100%;overflow:auto;padding:10px;gap:6px}.than>*{flex-shrink:0}.than svg{height:130px;max-height:none}#ngang{height:120px}
+main{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 250px;grid-template-rows:min-content min-content 1fr;grid-template-areas:"c1 c2 than" "c4 c3 than" "ch ch than";gap:10px;padding:10px}#chinh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;align-content:start}#chinh>.nhan,#chinh>p{grid-column:1/-1}.chan{padding:8px 12px}.khop{padding:3px 8px}.chan h2{margin-bottom:2px}.n5{display:none}
+.than{position:static;max-height:100%;overflow:auto;padding:10px;gap:6px}.than>*{flex-shrink:0}.than svg{height:120px;max-height:none}#ngang{height:115px}
 #nk{grid-column:2;grid-row:2;max-width:none;margin:0;padding:12px 12px 12px 0;min-height:0;display:flex}
 #khunglog{flex:1;display:flex;flex-direction:column;min-height:0}
 .log pre,body.tsv .log pre{flex:1;height:auto;min-height:0}
@@ -109,23 +109,24 @@ function ve(){let h=`<section class=than>
   <line id=nd x1=100 y1=90 stroke=#0969da stroke-width=7 stroke-linecap=round /><line id=ng stroke=#8250df stroke-width=6 stroke-linecap=round />
   <circle cx=100 cy=90 r=5 fill=#0969da /><circle id=nkh r=5 fill=#8250df /><circle id=nmu r=4 fill=#fff stroke=#8250df stroke-width=2 /></svg>
  <div class=nhan style="justify-content:center;gap:16px"><span style=color:#0969da>■ đùi <b id=tnd></b></span><span style=color:#8250df>■ gối <b id=tng></b></span></div>
- <div class=o2 id=chinh></div>
  <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng (12 khớp)</button>
- <p class=meo>Bấm một khớp để chọn · <kbd>←</kbd><kbd>→</kbd> 1° (<kbd>Shift</kbd> 5°) · <kbd>↑</kbd><kbd>↓</kbd> đổi khớp · <kbd>1</kbd>–<kbd>4</kbd> chọn chân · <kbd>Space</kbd> đứng · <kbd>Esc</kbd> thả lỏng.<br>Hình là minh họa, chiều quay thật tùy cách lắp.</p></section>`;
+ <p class=meo><kbd>←</kbd><kbd>→</kbd> 1° · <kbd>Shift</kbd> 5° · <kbd>↑</kbd><kbd>↓</kbd> khớp · <kbd>1</kbd>–<kbd>4</kbd> chân · <kbd>Space</kbd> đứng · <kbd>Esc</kbd> thả</p></section>`;
  for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c*3}–${c*3+2} <button class=nho style=width:auto;padding:2px 8px onclick="event.stopPropagation();gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
   for(let j=0;j<3;j++){const k=c*3+j;h+=`<div class=khop id=kh${k} onclick="chonK(${k})"><div class=dong><span class=ten>${TENK[j]}</span><span class=so id=so${k}></span>
    <button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]-5)">−5</button><button class=nho onclick="datGoc(${k},s.k[${k}][0]-1)">−1</button>
    <input type=range id=tr${k} oninput="datGoc(${k},+this.value)"><button class=nho onclick="datGoc(${k},s.k[${k}][0]+1)">+1</button><button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]+5)">+5</button></div></div>`}
   h+='</section>'}
+ h+='<section class="chan o2" id=chinh style="grid-area:ch"></section>';
  $('#m').innerHTML=h;capNhatHet();chonK(chon)}
 function cd(t,v){return `<span>${t}</span>`}
 function veChinh(){const k=chon,v=s.k[k],e=$('#chinh');if(!v||!e)return;const c=Math.floor(k/3);
- if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${k}</span></div>
+ if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${k} · gõ số rồi <kbd>Enter</kbd> để lưu vào bo <b id=cluu style=color:#1a7f37></b></span></div>
  <div class=hc><span>Bù lệch (trim)</span><button onclick="buoc('tm',-1)">−</button><input type=number id=ctm min=-45 max=45 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('tm',1)">+</button><i class=dv>°</i></div>
+ <div class=hc><label class=sw><input type=checkbox id=cdc onchange="gui('d '+chon+' '+(this.checked?1:0))"> Đảo chiều quay</label><button class=dat onclick="gui('l '+chon+' 0 180')">Bỏ giới hạn</button></div>
  <div class=hc><span>Nhỏ nhất</span><button onclick="buoc('mn',-1)">−</button><input type=number id=cmn min=0 max=180 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('mn',1)">+</button><button class=dat onclick="$('#cmn').value=s.k[chon][0];luuO()">đặt ở đây</button></div>
  <div class=hc><span>Lớn nhất</span><button onclick="buoc('mx',-1)">−</button><input type=number id=cmx min=0 max=180 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('mx',1)">+</button><button class=dat onclick="$('#cmx').value=s.k[chon][0];luuO()">đặt ở đây</button></div>
- <div class=hc><label class=sw><input type=checkbox id=cdc onchange="gui('d '+chon+' '+(this.checked?1:0))"> Đảo chiều quay</label><button class=dat onclick="gui('l '+chon+' 0 180')">Bỏ giới hạn</button></div>
- <p class=meo style=margin:4px 0 0>Gõ số rồi <kbd>Enter</kbd> (hoặc bấm ra ngoài) để lưu vào bo. <span id=cluu></span></p>`}
+
+`}
  const dat=(id,x)=>{const i=$(id);if(document.activeElement!==i)i.value=x};
  dat('#ctm',v[1]);dat('#cmn',v[3]);dat('#cmx',v[4]);$('#cdc').checked=!!v[2]}
 function buoc(o,d){const i=$('#c'+o);i.value=(+i.value||0)+d;luuO()}
