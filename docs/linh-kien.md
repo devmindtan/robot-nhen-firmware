@@ -5,7 +5,7 @@ Cột **Tên khi mua** là chữ để tìm trên Shopee / cửa hàng linh ki�
 
 Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
-**Tiến độ:** đã có 17 / 27 món (không tính nhựa).
+**Tiến độ:** đã có 18 / 27 món (không tính nhựa).
 
 ## Điện tử
 
@@ -22,7 +22,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 | 9 | ✅ | **Công tắc bập bênh KCD1-110 6A** (2 chân, mặt 21 mm) | [icdayroi](https://icdayroi.com/cong-tac-kcd1-110-6a250v-21mm) | 1 | **≥ 5 A**, lỗ trên thân 19 × 13 mm | Bật/tắt robot |
 | 10 | ✅ | **Mạch giảm áp XL4015 5A** (loại 2 biến trở, có giới hạn dòng) |  | 1 | 5 A | Nguồn 5.0 V cho servo |
 | 11 | ✅ | **Mạch hạ áp MP1584EN** (mạch nhỏ 22 × 17 mm) | [icdayroi](https://icdayroi.com/mach-nguon-giam-ap-dc-mini-3a) | 1 | | Nguồn 5.1 V cho ESP32 |
-| 12 | ☐ | **Diode Schottky SS34** 3A 40V (SMC) | [icdayroi](https://icdayroi.com/diode-ss34-3a-40v-smc-1n5822-ss34c) | 1 (+1) | 3 A | Chặn điện USB chạy ngược |
+| 12 | ✅ | **Diode Schottky SS34** 3A 40V (SMC) | [icdayroi](https://icdayroi.com/diode-ss34-3a-40v-smc-1n5822-ss34c) | 1 (+1) | 3 A | Chặn điện USB chạy ngược |
 | 13 | ✅ | **Tụ hoá 1000 µF** (≥ 10 V) |  | 1 | ≥ 10 V | Đỡ sụt áp servo. **Có sẵn trên PCA9685** (1000 µF 10 V, góc trên trái), không cần mua |
 | 14 | ☐ | **Điện trở 100 kΩ** 1/2 W | [icdayroi](https://icdayroi.com/dien-tro-100k-1-2w-5-goi-10-con) | 1 (+vài) | | Cầu phân áp đo pin |
 | 15 | ☐ | **Điện trở 33 kΩ** 1/4 W | [icdayroi](https://icdayroi.com/dien-tro-33k-1-4w-1-goi-50-con) | 1 (+vài) | | Cầu phân áp đo pin |
