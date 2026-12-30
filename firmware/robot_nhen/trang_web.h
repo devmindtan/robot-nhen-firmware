@@ -111,8 +111,8 @@ function ve(){let h=`<section class=than>
  <div class=nhan style="justify-content:center;gap:16px"><span style=color:#0969da>■ đùi <b id=tnd></b></span><span style=color:#8250df>■ gối <b id=tng></b></span></div>
  <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng (12 khớp)</button>
  <p class=meo><kbd>←</kbd><kbd>→</kbd> 1° · <kbd>Shift</kbd> 5° · <kbd>↑</kbd><kbd>↓</kbd> khớp · <kbd>1</kbd>–<kbd>4</kbd> chân · <kbd>Space</kbd> đứng · <kbd>Esc</kbd> thả</p></section>`;
- for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c*3}–${c*3+2} <button class=nho style=width:auto;padding:2px 8px onclick="event.stopPropagation();gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
-  for(let j=0;j<3;j++){const k=c*3+j;h+=`<div class=khop id=kh${k} onclick="chonK(${k})"><div class=dong><span class=ten>${TENK[j]}</span><span class=so id=so${k}></span>
+ for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c}, ${c+4}, ${c+8} <button class=nho style=width:auto;padding:2px 8px onclick="event.stopPropagation();gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
+  for(let j=0;j<3;j++){const k=c*3+j;h+=`<div class=khop id=kh${k} onclick="chonK(${k})"><div class=dong><span class=ten title="kênh ${j*4+c}">${TENK[j]}</span><span class=so id=so${k}></span>
    <button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]-5)">−5</button><button class=nho onclick="datGoc(${k},s.k[${k}][0]-1)">−1</button>
    <input type=range id=tr${k} oninput="datGoc(${k},+this.value)"><button class=nho onclick="datGoc(${k},s.k[${k}][0]+1)">+1</button><button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]+5)">+5</button></div></div>`}
   h+='</section>'}
@@ -120,7 +120,7 @@ function ve(){let h=`<section class=than>
  $('#m').innerHTML=h;capNhatHet();chonK(chon)}
 function cd(t,v){return `<span>${t}</span>`}
 function veChinh(){const k=chon,v=s.k[k],e=$('#chinh');if(!v||!e)return;const c=Math.floor(k/3);
- if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${k} · gõ số rồi <kbd>Enter</kbd> để lưu vào bo <b id=cluu style=color:#1a7f37></b></span></div>
+ if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${(k%3)*4+Math.floor(k/3)} · gõ số rồi <kbd>Enter</kbd> để lưu vào bo <b id=cluu style=color:#1a7f37></b></span></div>
  <div class=hc><span>Bù lệch (trim)</span><button onclick="buoc('tm',-1)">−</button><input type=number id=ctm min=-45 max=45 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('tm',1)">+</button><i class=dv>°</i></div>
  <div class=hc><label class=sw><input type=checkbox id=cdc onchange="gui('d '+chon+' '+(this.checked?1:0))"> Đảo chiều quay</label><button class=dat onclick="gui('l '+chon+' 0 180')">Bỏ giới hạn</button></div>
  <div class=hc><span>Nhỏ nhất</span><button onclick="buoc('mn',-1)">−</button><input type=number id=cmn min=0 max=180 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('mn',1)">+</button><button class=dat onclick="$('#cmn').value=s.k[chon][0];luuO()">đặt ở đây</button></div>

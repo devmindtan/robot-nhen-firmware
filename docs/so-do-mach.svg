@@ -163,10 +163,10 @@
 <text x="990" y="484" font-size="11.5" text-anchor="start" font-weight="600" fill="#cf222e">Tụ 1000 µF ≥ 10 V</text>
 <text x="990" y="500" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">có sẵn trên bo (1000 µF 10 V)</text>
 <text x="990" y="550" font-size="11.5" text-anchor="start" font-weight="600" fill="#1f2328">Kênh 0–11 → 12 servo</text>
-<text x="990" y="566" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chân 1: kênh 0–2</text>
-<text x="990" y="581" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chân 2: kênh 3–5</text>
-<text x="990" y="596" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chân 3: kênh 6–8</text>
-<text x="990" y="611" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">chân 4: kênh 9–11</text>
+<text x="990" y="566" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">kênh 0–3: hông chân 1–4</text>
+<text x="990" y="581" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">kênh 4–7: đùi chân 1–4</text>
+<text x="990" y="596" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">kênh 8–11: gối chân 1–4</text>
+<text x="990" y="611" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">(chân 1 = kênh 0, 4, 8)</text>
 <text x="990" y="630" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">dây servo: nâu GND, đỏ V+,</text>
 <text x="990" y="645" font-size="11" text-anchor="start" font-weight="400" fill="#59636e">cam là dây xung</text>
 <circle cx="860" cy="450" r="4.5" fill="#fff" stroke="#57606a" stroke-width="2"/>

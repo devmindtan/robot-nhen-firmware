@@ -65,8 +65,8 @@ int usCua(int k) {   // xung µs của khớp k theo góc logic, trim, chiều
 }
 void xuat(int k) {
   if (!coPCA) return;
-  if (tha[k]) { xung(k, 0, 0x1000); return; }
-  xung(k, 0, (long)usCua(k) * 4096 / 20000);
+  if (tha[k]) { xung(KENH(k), 0, 0x1000); return; }
+  xung(KENH(k), 0, (long)usCua(k) * 4096 / 20000);
 }
 void datGoc(int k, float g) {
   goc[k] = dich[k] = constrain(g, khop[k].mn, khop[k].mx);
@@ -146,10 +146,10 @@ void xuLy(uint8_t ai, char *m) {
   switch (lenh) {
     case 'g': if (hopLe) { if (!batXung) { datOE(true); nk('i', "Servo bật (OE) vì có lệnh góc"); } datGoc(k, a); demLenh[k]++; tCuoi[k] = millis();
                  char b[24]; int n = snprintf(b, sizeof b, "a %d %d %d", k, (int)lround(goc[k]), usCua(k)); ws.sendTXT(ai, b, n); } return;   // báo nhận ngay từng lệnh
-    case 't': if (hopLe) { khop[k].trim = constrain(a, -45, 45); xuat(k); luuCauHinh(); nk('i', "Kênh %d trim %+d°", k, khop[k].trim); } break;
+    case 't': if (hopLe) { khop[k].trim = constrain(a, -45, 45); xuat(k); luuCauHinh(); nk('i', "Kênh %d trim %+d°", KENH(k), khop[k].trim); } break;
     case 'd': if (hopLe) { khop[k].dao = a; xuat(k); luuCauHinh(); } break;
     case 'l': if (hopLe) { khop[k].mn = constrain(a, 0, 180); khop[k].mx = constrain(b, khop[k].mn, 180);
-                datGoc(k, goc[k]); luuCauHinh(); nk('i', "Kênh %d giới hạn %d–%d°", k, khop[k].mn, khop[k].mx); } break;
+                datGoc(k, goc[k]); luuCauHinh(); nk('i', "Kênh %d giới hạn %d–%d°", KENH(k), khop[k].mn, khop[k].mx); } break;
     case 'x': if (k < 0) nk('i', "Thả lỏng tất cả servo");
               for (int i = 0; i < SO_SERVO; i++) if (k < 0 || i == k) { tha[i] = true; xuat(i); } break;
     case 'o': datOE(k); nk('i', "Servo %s (OE)", k ? "bật" : "tắt"); break;
@@ -270,13 +270,13 @@ void loop() {
     for (int k = 0; k < SO_SERVO; k++) {
       if (demLenh[k] != daVe[k]) {
         daVe[k] = demLenh[k]; int g = lround(goc[k]);
-        Serial.printf("\r          C%d %s k%-2d %s %3d°  %4dµs  ×%-4d   ", k / 3 + 1, TEN[k % 3], k,
+        Serial.printf("\r          C%d %s k%-2d %s %3d°  %4dµs  ×%-4d   ", k / 3 + 1, TEN[k % 3], KENH(k),
                       thanh(g * 100 / 180, 12).substring(0, 38).c_str(), g, usCua(k), demLenh[k]);
         dangVe = true;
       } else if (demLenh[k] && now - tCuoi[k] > 500) {
         if (dangVe) { Serial.print("\r"); dangVe = false; }
         int g = lround(goc[k]);
-        nk(coPCA && batXung ? 'o' : 'c', "C%d %s k%-2d %s %3d°  %4dµs  ×%-3d%s", k / 3 + 1, TEN[k % 3], k,
+        nk(coPCA && batXung ? 'o' : 'c', "C%d %s k%-2d %s %3d°  %4dµs  ×%-3d%s", k / 3 + 1, TEN[k % 3], KENH(k),
            thanh(g * 100 / 180, 12).substring(0, 38).c_str(), g, usCua(k), demLenh[k],
            !coPCA ? " chưa có PCA" : !batXung ? " OE tắt" : "");
         demLenh[k] = daVe[k] = 0;

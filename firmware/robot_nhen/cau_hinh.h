@@ -16,7 +16,10 @@
 
 #define SO_CHAN 4
 #define SO_KHOP 3           // hông (xoay), đùi (nâng), gối (gập)
-#define SO_SERVO (SO_CHAN * SO_KHOP)   // kênh 0–11: chân 1 = 0–2, chân 2 = 3–5, …
+#define SO_SERVO (SO_CHAN * SO_KHOP)
+// Khớp k (logic) = chân k/3, khớp k%3. Kênh PCA9685 xếp theo loại khớp:
+// kênh 0–3 = hông chân 1–4, 4–7 = đùi chân 1–4, 8–11 = gối chân 1–4.
+#define KENH(k) (((k) % SO_KHOP) * SO_CHAN + (k) / SO_KHOP)
 
 #define TEN_MAY "robot-nhen"         // http://robot-nhen.local, OTA hostname
 #define MAT_KHAU_OTA "nhen123"

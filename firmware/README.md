@@ -27,7 +27,7 @@ nối dây theo [docs/mach.md](../docs/mach.md) (I2C IO21/IO22, OE IO17, đo pin
 - Lúc bật máy servo **chưa có xung** (OE tắt), không giật. Bấm **Bật servo**: các khớp về tư thế đứng đã lưu (mặc định 90°).
   Kéo một khớp bất kỳ cũng tự bật.
 - 4 chân xếp đúng vị trí nhìn từ trên xuống (chân 1 trước trái, 2 trước phải, 3 sau phải, 4 sau trái — **chưa chốt với thiết kế**).
-  Mỗi chân 3 khớp: hông (xoay), đùi (nâng), gối (gập). Kênh: chân 1 = 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11.
+  Mỗi chân 3 khớp: hông (xoay), đùi (nâng), gối (gập). Kênh: **0–3 = hông** chân 1–4, **4–7 = đùi**, **8–11 = gối** (chân 1 = kênh 0, 4, 8).
 - Kéo thanh trượt hoặc bấm −5 / −1 / +1 / +5. Phím: bấm chọn khớp rồi ← → (Shift = 5°), ↑ ↓ đổi khớp, 1–4 chọn chân,
   Space = tư thế đứng, Esc = thả lỏng hết.
 - **Chỉnh trim / giới hạn** (ô tích giữa trang): trim bù lệch lắp ráp, "min/max = đây" đặt giới hạn bằng góc đang đứng,

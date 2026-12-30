@@ -134,7 +134,7 @@ Nhìn từ mặt sau thì hai bên trái/phải đảo nhau. Đối chiếu bằ
 | VCC | ESP32 3.3V (**không** nối 5 V) |
 | V+ | Để trống. Nguồn servo vào bằng cầu đấu |
 | Cầu đấu V+ / GND | XL4015 OUT+ / OUT− |
-| Kênh 0–11 | Servo: chân 1 = kênh 0–2, chân 2 = 3–5, chân 3 = 6–8, chân 4 = 9–11 (xoay hông, nâng đùi, gập gối) |
+| Kênh 0–11 | Servo xếp theo loại khớp: kênh 0–3 = hông chân 1–4, 4–7 = đùi chân 1–4, 8–11 = gối chân 1–4 |
 
 Servo cắm dây nâu (GND) về phía mép bo, dây cam (xung) vào chân PWM.
 
