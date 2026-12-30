@@ -5,7 +5,7 @@ Cột **Tên khi mua** là chữ để tìm trên Shopee / cửa hàng linh ki�
 
 Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
-**Tiến độ:** đã có 20 / 27 món (không tính nhựa).
+**Tiến độ:** đã có 21 / 27 món (không tính nhựa).
 
 ## Điện tử
 
@@ -44,7 +44,7 @@ Cột **Có**: ✅ đã có sẵn, ☐ còn phải mua.
 
 | # | Có | Tên khi mua | Mua | SL | Dùng để |
 |---|:-:|---|---|---|---|
-| 24 | ☐ | **Vít M2 × 8** (đầu tròn, kèm đai ốc nếu cần) |  | 52 (+10) | Tai servo 24, vít tâm trục servo 24, cột mạch 4 |
+| 24 | ✅ | **Vít M2 × 8** (đầu tròn, kèm đai ốc nếu cần) |  | 52 (+10) | Tai servo 24, vít tâm trục servo 24, cột mạch 4 |
 | 25 | ✅ | **Vít M2.5 × 12** |  | 16 | Má trước vào cầu nối (2 vít × 8 má) |
 | 26 | ✅ | **Vít M2.5 × 6** |  | 4 | Sàn pin vào cột |
 | 27 | ✅ | **Vít M3 + đai ốc khóa (nylon)** |  | 8 bộ | Trục xoay càng U (chịu lực nhất); chiều dài đo theo chi tiết in |
