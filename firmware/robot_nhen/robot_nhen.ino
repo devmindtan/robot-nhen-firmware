@@ -84,8 +84,11 @@ void quetI2C(bool coThanh) {
   else nk('l', "I2C: không thấy thiết bị nào — kiểm tra SDA=IO%d, SCL=IO%d, VCC 3.3V, GND", CHAN_SDA, CHAN_SCL);
 }
 bool khoiTaoMPU() {
-  Wire.beginTransmission(0x68); Wire.write(0x75); if (Wire.endTransmission(false) != 0) return false;
-  Wire.requestFrom(0x68, 1); mpuId = Wire.available() ? Wire.read() : 0;
+  mpuId = 0;
+  Wire.beginTransmission(0x68); if (Wire.endTransmission() != 0) return false;   // không trả lời địa chỉ: chưa nối
+  Wire.beginTransmission(0x68); Wire.write(0x75); Wire.endTransmission(false);
+  if (Wire.requestFrom(0x68, 1) != 1) return false;
+  mpuId = Wire.read();
   Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();   // đánh thức
   return true;
 }
@@ -172,7 +175,7 @@ void setup() {
   Serial.println("\n══════════════════════════════════════════════════════════════");
   Serial.println("  ROBOT NHỆN · khởi động · ESP32 D1 mini");
   Serial.println("══════════════════════════════════════════════════════════════");
-  nk('i', "Chip %s rev %d, %d MHz, flash %u KB, RAM trống %u B", ESP.getChipModel(), ESP.getChipRevision(),
+  nk('i', "Chip %s rev v%d.%d, %d MHz, flash %u KB, RAM trống %u B", ESP.getChipModel(), ESP.getChipRevision() / 100, ESP.getChipRevision() % 100,
      ESP.getCpuFreqMHz(), ESP.getFlashChipSize() / 1024, ESP.getFreeHeap());
   int buoc = 0; const int TONG = 6;
   #define BUOC(ten) nk('b', "[%d/%d] %s   %s", ++buoc, TONG, ten, thanh(buoc * 100 / TONG, 12).c_str())
