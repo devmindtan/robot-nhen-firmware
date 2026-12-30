@@ -28,7 +28,7 @@ input[type=range]{flex:1;min-width:40px;width:100%;height:30px;accent-color:var(
 .tha .so{color:#8c959f}.tha input{accent-color:#8c959f}
 .o2{border:1px solid var(--b);border-radius:10px;padding:10px;background:var(--n)}
 .hc{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px}.hc>span{flex:1;color:var(--m)}.hc b{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
-.hc button{padding:4px 10px;background:#fff}.hc .dat{font-size:12px;padding:4px 8px}.hc input[type=number]{width:56px;padding:4px;font-size:14px;text-align:center;border:1px solid var(--b);border-radius:6px}.hc .dv{font-style:normal;color:var(--m);width:62px}
+.hc button{padding:4px 10px;background:#fff}.hc .dat{font-size:12px;padding:4px 8px}.hc button:disabled{opacity:.45}#cluu{font-size:12px;color:var(--m)}.hc .chinh{background:var(--x);color:#fff;padding:6px 16px;font-weight:600}.hc input[type=number]{width:56px;padding:4px;font-size:14px;text-align:center;border:1px solid var(--b);border-radius:6px}.hc .dv{font-style:normal;color:var(--m);width:62px}
 .meo{font-size:12px;color:var(--m);line-height:1.5}kbd{border:1px solid var(--b);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;font-size:11px}
 .tabs{display:flex;gap:4px;width:100%;order:9}.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 10px;font-weight:600;color:var(--m)}
 .tab.on{color:var(--x);border-color:var(--x)}body:not(.tsv) #m,body:not(.tsv) .cum{display:none}body.tsv #kt{display:none}
@@ -120,22 +120,25 @@ function ve(){let h=`<section class=than>
  $('#m').innerHTML=h;capNhatHet();chonK(chon)}
 function cd(t,v){return `<span>${t}</span>`}
 function veChinh(){const k=chon,v=s.k[k],e=$('#chinh');if(!v||!e)return;const c=Math.floor(k/3);
- if(e.dataset.k!=k){e.dataset.k=k;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${(k%3)*4+Math.floor(k/3)} · gõ số rồi <kbd>Enter</kbd> để lưu vào bo <b id=cluu style=color:#1a7f37></b></span></div>
- <div class=hc><span>Bù lệch (trim)</span><button onclick="buoc('tm',-1)">−</button><input type=number id=ctm min=-45 max=45 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('tm',1)">+</button><i class=dv>°</i></div>
+ if(e.dataset.k!=k){e.dataset.k=k;sua=false;e.innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${(k%3)*4+Math.floor(k/3)}</span></div>
+ <div class=hc><span>Bù lệch (trim)</span><button onclick="buoc('tm',-1)">−</button><input type=number id=ctm min=-45 max=45 oninput="doi()" onkeydown="phim(event)"><button onclick="buoc('tm',1)">+</button><i class=dv>°</i></div>
  <div class=hc><label class=sw><input type=checkbox id=cdc onchange="gui('d '+chon+' '+(this.checked?1:0))"> Đảo chiều quay</label><button class=dat onclick="gui('l '+chon+' 0 180')">Bỏ giới hạn</button></div>
- <div class=hc><span>Nhỏ nhất</span><button onclick="buoc('mn',-1)">−</button><input type=number id=cmn min=0 max=180 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('mn',1)">+</button><button class=dat onclick="$('#cmn').value=s.k[chon][0];luuO()">đặt ở đây</button></div>
- <div class=hc><span>Lớn nhất</span><button onclick="buoc('mx',-1)">−</button><input type=number id=cmx min=0 max=180 onchange="luuO()" onkeydown="phim(event)"><button onclick="buoc('mx',1)">+</button><button class=dat onclick="$('#cmx').value=s.k[chon][0];luuO()">đặt ở đây</button></div>
+ <div class=hc><span>Nhỏ nhất</span><button onclick="buoc('mn',-1)">−</button><input type=number id=cmn min=0 max=180 oninput="doi()" onkeydown="phim(event)"><button onclick="buoc('mn',1)">+</button><button class=dat onclick="$('#cmn').value=s.k[chon][0];doi()">lấy góc <b class=gh></b></button></div>
+ <div class=hc><span>Lớn nhất</span><button onclick="buoc('mx',-1)">−</button><input type=number id=cmx min=0 max=180 oninput="doi()" onkeydown="phim(event)"><button onclick="buoc('mx',1)">+</button><button class=dat onclick="$('#cmx').value=s.k[chon][0];doi()">lấy góc <b class=gh></b></button></div>
+ <div class=hc style="grid-column:1/-1"><button class=chinh id=nluu onclick="luuO()" disabled>Lưu vào bo</button><button id=nhuy onclick="huy()" disabled>Hủy</button><span id=cluu>Sửa số (gõ, −/+, "lấy góc") rồi bấm Lưu hoặc Enter.</span></div>
 
 `}
- const dat=(id,x)=>{const i=$(id);if(document.activeElement!==i)i.value=x};
+ document.querySelectorAll('#chinh .gh').forEach(e=>e.textContent=v[0]+'°');const dat=(id,x)=>{if(!sua)$(id).value=x};
  dat('#ctm',v[1]);dat('#cmn',v[3]);dat('#cmx',v[4]);$('#cdc').checked=!!v[2]}
-function buoc(o,d){const i=$('#c'+o);i.value=(+i.value||0)+d;luuO()}
-function phim(e){e.stopPropagation();if(e.key=='Enter'){e.target.blur()}else if(e.key=='Escape'){e.target.blur();veChinh()}}
+function buoc(o,d){const i=$('#c'+o);i.value=(+i.value||0)+d;doi()}
+let sua=false;function doi(){sua=true;$('#nluu').disabled=$('#nhuy').disabled=false;$('#cluu').innerHTML='<b style=color:#9a6700>● Chưa lưu</b>'}
+function huy(){sua=false;$('#nluu').disabled=$('#nhuy').disabled=true;$('#cluu').textContent='Đã hủy.';veChinh()}
+function phim(e){e.stopPropagation();if(e.key=='Enter')luuO();else if(e.key=='Escape')huy()}
 function luuO(){const k=chon,v=s.k[k],tm=Math.max(-45,Math.min(45,Math.round(+$('#ctm').value||0)));
  let mn=Math.max(0,Math.min(180,Math.round(+$('#cmn').value))),mx=Math.max(0,Math.min(180,Math.round(+$('#cmx').value)));
  if(isNaN(mn))mn=v[3];if(isNaN(mx))mx=v[4];if(mn>mx)[mn,mx]=[mx,mn];
  const L=window.daLuu||(window.daLuu={}),gl=(t)=>{if(L[k+t[0]]!==t){L[k+t[0]]=t;gui(t)}};if(tm!=v[1])gl('t '+k+' '+tm);if(mn!=v[3]||mx!=v[4])gl('l '+k+' '+mn+' '+mx);
- $('#cluu').textContent='✔ Đã lưu vào bo';setTimeout(()=>{const c=$('#cluu');if(c)c.textContent=''},1500)}
+ sua=false;$('#nluu').disabled=$('#nhuy').disabled=true;$('#cluu').innerHTML='<b style=color:#1a7f37>✔ Đã lưu: '+mn+'–'+mx+'°, trim '+tm+'°</b>'}
 function capNhat(k){const v=s.k[k],tr=$('#tr'+k);if(!tr)return;tr.min=v[3];tr.max=v[4];tr.value=v[0];
  $('#so'+k).textContent=v[6]?'thả':v[0]+'°';$('#kh'+k).classList.toggle('tha',!!v[6]);
  const c=Math.floor(k/3),l=$('#sv'+c);if(l){const g=[[-1,-1],[1,-1],[1,1],[-1,1]][c],a=(s.k[c*3][0]-90)*Math.PI/180*(c%2?-1:1)*(c<2?1:-1);
