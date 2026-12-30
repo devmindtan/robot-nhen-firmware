@@ -27,6 +27,8 @@ Khop khop[SO_SERVO];
 float goc[SO_SERVO];      // góc logic hiện tại
 float dich[SO_SERVO];     // góc đích khi chạy mượt (tư thế đứng)
 bool tha[SO_SERVO];       // đang thả lỏng (không xung)
+uint16_t demLenh[SO_SERVO];   // số lệnh góc nhận từ web chưa ghi nhật ký
+uint32_t i2cLoi = 0, i2cLoiDaBao = 0;   // số lần ghi PCA9685 thất bại
 bool coPCA = false, batXung = false;
 float vPin = 0, mvPin = 0;
 // kiểm tra mạch
@@ -54,15 +56,16 @@ void xung(int k, int on, int off) {
   Wire.beginTransmission(DIA_CHI_PCA);
   Wire.write(0x06 + 4 * k);
   Wire.write(on & 0xFF); Wire.write(on >> 8); Wire.write(off & 0xFF); Wire.write(off >> 8);
-  Wire.endTransmission();
+  i2cLoi += Wire.endTransmission() != 0;
+}
+int usCua(int k) {   // xung µs của khớp k theo góc logic, trim, chiều
+  float g = constrain(90 + (khop[k].dao ? -1 : 1) * (goc[k] - 90) + khop[k].trim, 0, 180);
+  return US_MIN + (US_MAX - US_MIN) * g / 180;
 }
 void xuat(int k) {
   if (!coPCA) return;
   if (tha[k]) { xung(k, 0, 0x1000); return; }
-  float g = 90 + (khop[k].dao ? -1 : 1) * (goc[k] - 90) + khop[k].trim;
-  g = constrain(g, 0, 180);
-  int us = US_MIN + (US_MAX - US_MIN) * g / 180;
-  xung(k, 0, (long)us * 4096 / 20000);
+  xung(k, 0, (long)usCua(k) * 4096 / 20000);
 }
 void datGoc(int k, float g) {
   goc[k] = dich[k] = constrain(g, khop[k].mn, khop[k].mx);
@@ -140,7 +143,7 @@ void xuLy(uint8_t ai, char *m) {
   sscanf(m + 1, "%d %d %d", &k, &a, &b);
   bool hopLe = k >= 0 && k < SO_SERVO;
   switch (lenh) {
-    case 'g': if (hopLe) { datGoc(k, a); if (!batXung) datOE(true); } return;   // không gửi lại: giữ nhanh
+    case 'g': if (hopLe) { if (!batXung) { datOE(true); nk('i', "Servo bật (OE) vì có lệnh góc"); } datGoc(k, a); demLenh[k]++; } return;   // không gửi lại: giữ nhanh
     case 't': if (hopLe) { khop[k].trim = constrain(a, -45, 45); xuat(k); luuCauHinh(); nk('i', "Kênh %d trim %+d°", k, khop[k].trim); } break;
     case 'd': if (hopLe) { khop[k].dao = a; xuat(k); luuCauHinh(); } break;
     case 'l': if (hopLe) { khop[k].mn = constrain(a, 0, 180); khop[k].mx = constrain(b, khop[k].mn, 180);
@@ -258,13 +261,32 @@ void loop() {
       if (fabsf(dich[k] - goc[k]) < 0.01f) tPin = 0;   // xong: gửi trạng thái sớm
     }
   }
+  static uint32_t tLenh = 0;
+  if (now - tLenh >= 250) {   // gộp lệnh góc: mỗi khớp tối đa 4 dòng nhật ký/giây
+    tLenh = now;
+    static const char *TEN[] = {"hông", "đùi ", "gối "};
+    for (int k = 0; k < SO_SERVO; k++) if (demLenh[k]) {
+      int g = lround(goc[k]);
+      nk(coPCA && batXung ? 'o' : 'c', "C%d %s k%-2d %s %3d°  %4dµs  ×%-3d%s", k / 3 + 1, TEN[k % 3], k,
+         thanh(g * 100 / 180, 12).substring(0, 3 * 12 + 2).c_str(), g, usCua(k), demLenh[k],
+         !coPCA ? " chưa có PCA" : !batXung ? " OE tắt" : "");
+      demLenh[k] = 0;
+    }
+    if (i2cLoi != i2cLoiDaBao) { nk('l', "Ghi PCA9685 lỗi %u lần (dây I2C lỏng?)", i2cLoi - i2cLoiDaBao); i2cLoiDaBao = i2cLoi; }
+  }
   if (now - tPin >= 500) {   // số liệu kiểm tra 2 lần/giây
     tPin = now;
     docPin(); docMPU();
     guiTatCa();
     static bool coWifi = true, pinYeu = false;
     if (WiFi.isConnected() != coWifi) { coWifi = WiFi.isConnected(); nk(coWifi ? 'o' : 'l', coWifi ? "Wi-Fi nối lại" : "Wi-Fi mất kết nối"); }
-    if (vPin > 1 && (vPin < 6.6) != pinYeu) { pinYeu = vPin < 6.6; nk(pinYeu ? 'c' : 'o', "Pin %.2f V %s", vPin, pinYeu ? "— yếu" : "— ổn"); }
+    // pin: chỉ báo khi số đo ổn định 2 s (chân để hở thì nhảy lung tung, không báo), có trễ 6.6 / 6.8 V
+    static float vTruoc = 0; static int on = 0;
+    on = fabsf(vPin - vTruoc) < 0.15f ? on + 1 : 0; vTruoc = vPin;
+    if (on >= 4 && vPin > 5) {
+      bool yeu = pinYeu ? vPin < 6.8 : vPin < 6.6;
+      if (yeu != pinYeu) { pinYeu = yeu; nk(yeu ? 'c' : 'o', "Pin %s %.2f V %s", thanh((vPin - 6) * 100 / 2.4, 10).c_str(), vPin, yeu ? "yếu, cần sạc" : "ổn"); }
+    }
   }
   if (!coPCA && now - tPCA > 2000) { tPCA = now; if ((coPCA = khoiTaoPCA())) { nk('o', "Đã thấy PCA9685"); for (int k = 0; k < SO_SERVO; k++) xuat(k); } }
 }

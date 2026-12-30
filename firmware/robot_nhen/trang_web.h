@@ -12,12 +12,12 @@ h1{font-size:17px;margin:0 8px 0 0}.den{width:10px;height:10px;border-radius:50%
 button{padding:8px 12px;border:1px solid var(--b);border-radius:8px;background:var(--n);font-size:14px;cursor:pointer;color:var(--c)}
 button:active{background:#ddf4ff}.chinh{background:var(--x);border-color:var(--x);color:#fff}.nguy{background:var(--d);border-color:var(--d);color:#fff;font-weight:600}
 .bat{background:var(--l);border-color:var(--l);color:#fff}
-main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);grid-template-areas:"c1 than c2" "c4 than c3"}
+main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);grid-template-areas:"c1 than c2" "c4 than c3"}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"than" "c1" "c2" "c3" "c4";padding:8px}.than{position:static}}
 @media(max-width:480px){.nho{width:32px;font-size:13px}.ten{width:34px}.so{width:40px;font-size:15px}.cum button{padding:7px 9px}.n5{display:none}}
 .than{grid-area:than;background:#fff;border:1px solid var(--b);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:64px}
 .than svg{width:100%;max-width:200px;margin:auto;display:block}
-.chan{background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 12px}
+.chan{align-self:start;background:#fff;border:1px solid var(--b);border-radius:12px;padding:10px 12px}
 .chan h2{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
 .chan h2 small{font-weight:400;color:var(--m);font-size:12px}
 .khop{border-radius:8px;padding:6px 8px;margin:0 -8px;cursor:pointer}.khop.chon{background:#ddf4ff;outline:2px solid var(--x)}
@@ -26,8 +26,9 @@ main{max-width:1200px;margin:auto;padding:12px;display:grid;gap:12px;grid-templa
 input[type=range]{flex:1;min-width:40px;width:100%;height:30px;accent-color:var(--x)}
 .nho{padding:6px 0;width:38px;font-size:14px}
 .tha .so{color:#8c959f}.tha input{accent-color:#8c959f}
-.cd{display:none;margin-top:6px;font-size:12px;color:var(--m);gap:6px;flex-wrap:wrap;align-items:center}
-body.chinhsua .cd{display:flex}.cd b{color:var(--c)}.cd button{padding:4px 8px;font-size:12px}
+.o2{border:1px solid var(--b);border-radius:10px;padding:10px;background:var(--n)}
+.hc{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px}.hc>span{flex:1;color:var(--m)}.hc b{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.hc button{padding:4px 10px;background:#fff}.hc .dat{font-size:12px;padding:4px 8px}
 .meo{font-size:12px;color:var(--m);line-height:1.5}kbd{border:1px solid var(--b);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff;font-size:11px}
 .tabs{display:flex;gap:4px;width:100%;order:9}.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 10px;font-weight:600;color:var(--m)}
 .tab.on{color:var(--x);border-color:var(--x)}body:not(.tsv) #m,body:not(.tsv) .cum{display:none}body.tsv #kt{display:none}
@@ -40,7 +41,7 @@ body.chinhsua .cd{display:flex}.cd b{color:var(--c)}.cd button{padding:4px 8px;f
 .bar.g i{background:var(--l)}.bar.v i{background:#d4a72c}.bar.r i{background:var(--d)}
 .bar.hai i{position:absolute;left:50%;border-radius:0}.bar.hai:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8c959f}
 .nhan{display:flex;justify-content:space-between;font-size:13px}.nhan b{font-variant-numeric:tabular-nums}
-.log{grid-column:1/-1}.log pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:10px;height:320px;overflow:auto;margin:0;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
+#nk{max-width:1200px;margin:0 auto;padding:0 12px 12px}body.tsv .log pre{height:200px}.log pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:10px;height:320px;overflow:auto;margin:0;font-size:12.5px;line-height:1.45;white-space:pre-wrap}
 .log .lo{color:#3fb950}.log .lc{color:#d29922}.log .ll{color:#f85149}.log .lb{color:#58a6ff;font-weight:600}
 .hang{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 label.sw{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
@@ -62,10 +63,11 @@ label.sw{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
 <section class=o><h3>MPU6050 (cảm biến nghiêng)</h3><div id=mp>Chưa thấy MPU6050.</div></section>
 <section class=o><h3>Thử chân OE (IO17)</h3><p class=meo>Đo bằng đồng hồ giữa IO17 và GND: bấm "Tắt xung" phải ra ≈ 3.3 V, "Bật xung" ra ≈ 0 V. Chưa cắm servo thì an toàn.</p>
 <div class=hang><button onclick="gui('e 0')">Tắt xung (HIGH)</button><button onclick="gui('e 1')">Bật xung (LOW)</button></div><p class=meo id=oe></p></section>
-<section class="o log"><h3 style="display:flex;justify-content:space-between">Nhật ký <span><label class=sw style="display:inline-flex;font-weight:400;font-size:13px"><input type=checkbox id=tu checked>tự cuộn</label>
-<button class=nho style=width:auto;padding:3px 8px onclick="$('#lg').innerHTML=''">Xóa</button> <button class=nho style=width:auto;padding:3px 8px onclick="taiLog()">Tải về</button></span></h3><pre id=lg></pre></section>
+
 </div>
 <main id=m></main>
+<div id=nk><section class="o log" id=khunglog><h3 style="display:flex;justify-content:space-between">Nhật ký <span><label class=sw style="display:inline-flex;font-weight:400;font-size:13px"><input type=checkbox id=tu checked>tự cuộn</label>
+<button class=nho style=width:auto;padding:3px 8px onclick="$('#lg').innerHTML=''">Xóa</button> <button class=nho style=width:auto;padding:3px 8px onclick="taiLog()">Tải về</button></span></h3><pre id=lg></pre></section></div>
 <script>
 const TENK=["Hông","Đùi","Gối"],VT=["Trước trái","Trước phải","Sau phải","Sau trái"],O=["c1","c2","c3","c4"];
 let s={k:[]},so=null,chon=0,cho={},keo={};const $=q=>document.querySelector(q);
@@ -76,35 +78,56 @@ function mo(){so=new WebSocket('ws://'+location.hostname+':81/');
   d.k.forEach((v,i)=>{if(keo[i]&&performance.now()-keo[i]<1500)v[0]=s.k[i][0]});s=d;moi?ve():capNhatHet();kiemTra()}}
 function gui(t){if(so&&so.readyState==1)so.send(t)}
 function datGoc(k,g){const c=s.k[k];g=Math.max(c[3],Math.min(c[4],Math.round(g)));c[0]=g;c[6]=0;keo[k]=performance.now();cho[k]=g;capNhat(k)}
-(function vong(){if(so&&so.readyState==1&&so.bufferedAmount<256)for(const k in cho){so.send('g '+k+' '+cho[k]);delete cho[k]}requestAnimationFrame(vong)})();
+let daGui=0;(function vong(){if(so&&so.readyState==1&&so.bufferedAmount<256)for(const k in cho){so.send('g '+k+' '+cho[k]);daGui++;delete cho[k]}requestAnimationFrame(vong)})();
+setInterval(()=>{if(daGui){themLog('i'+new Date().toLocaleTimeString('vi')+'  ⇢ web gửi ×'+daGui);daGui=0}},1000);
 // ---- vẽ ----
-function ve(){let h=`<section class=than><svg viewBox="0 0 200 200"><rect x=60 y=50 width=80 height=100 rx=16 fill=#eaeef2 stroke=#8c959f />
- <text x=100 y=40 text-anchor=middle font-size=12 fill=#57606a>▲ đầu</text>
- ${[[60,50,20,20],[140,50,180,20],[140,150,180,180],[60,150,20,180]].map((p,i)=>`<line x1=${p[0]} y1=${p[1]} x2=${p[2]} y2=${p[3]} stroke=#0969da stroke-width=6 stroke-linecap=round id=sv${i} /><circle cx=${p[2]} cy=${p[3]} r=13 fill=#fff stroke=#0969da stroke-width=2 onclick="chonK(${i*3})" style=cursor:pointer /><text x=${p[2]} y=${p[3]+4} text-anchor=middle font-size=12 font-weight=700 pointer-events=none>${i+1}</text>`).join('')}</svg>
- <label class=sw><input type=checkbox onchange="document.body.classList.toggle('chinhsua',this.checked)"> Chỉnh trim / giới hạn</label>
- <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng</button>
- <p class=meo>Bấm vào một khớp để chọn, rồi <kbd>←</kbd><kbd>→</kbd> chỉnh 1° (<kbd>Shift</kbd> 5°), <kbd>↑</kbd><kbd>↓</kbd> đổi khớp, <kbd>1</kbd>–<kbd>4</kbd> chọn chân, <kbd>Space</kbd> tư thế đứng, <kbd>Esc</kbd> thả lỏng hết.<br>
- Servo nhận lệnh ngay khi kéo. Nghe rè hoặc chạm khung thì lùi lại, rồi bật "Chỉnh" để đặt giới hạn.</p></section>`;
- for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c*3}–${c*3+2} <button class=nho style=width:auto;padding:2px 8px onclick="gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
+function ve(){let h=`<section class=than>
+ <div class=nhan><b>Nhìn từ trên (hông)</b></div>
+ <svg viewBox="-6 -8 212 186"><rect x=65 y=45 width=70 height=80 rx=14 fill=#eaeef2 stroke=#8c959f />
+ <text x=100 y=38 text-anchor=middle font-size=11 fill=#57606a>▲ đầu</text>
+ ${[[65,45,-1,-1],[135,45,1,-1],[135,125,1,1],[65,125,-1,1]].map((p,i)=>`<line x1=${p[0]} y1=${p[1]} stroke=#0969da stroke-width=6 stroke-linecap=round id=sv${i} />
+  <g onclick="chonK(${i*3}+chon%3)" style=cursor:pointer><circle id=sc${i} r=12 fill=#fff stroke=#0969da stroke-width=2 /><text id=st${i} text-anchor=middle font-size=11 font-weight=700 dy=4>${i+1}</text></g>`).join('')}</svg>
+ <div class=nhan><b id=tnn>Chân 1 nhìn ngang (đùi, gối)</b></div>
+ <svg viewBox="0 0 200 130" id=ngang><line x1=0 y1=118 x2=200 y2=118 stroke=#d0d7de stroke-width=2 />
+  <rect x=8 y=22 width=46 height=26 rx=6 fill=#eaeef2 stroke=#8c959f /><text x=31 y=39 text-anchor=middle font-size=10 fill=#57606a>thân</text>
+  <line id=nd x1=54 y1=35 stroke=#0969da stroke-width=7 stroke-linecap=round /><line id=ng stroke=#8250df stroke-width=6 stroke-linecap=round />
+  <circle cx=54 cy=35 r=5 fill=#0969da /><circle id=nk r=5 fill=#8250df /><text id=tnd font-size=10 fill=#0969da></text><text id=tng font-size=10 fill=#8250df></text></svg>
+ <div class=o2 id=chinh></div>
+ <button onclick="if(confirm('Lưu góc hiện tại của 12 khớp làm tư thế đứng?'))gui('S')">Lưu tư thế đứng (12 khớp)</button>
+ <p class=meo>Bấm một khớp để chọn · <kbd>←</kbd><kbd>→</kbd> 1° (<kbd>Shift</kbd> 5°) · <kbd>↑</kbd><kbd>↓</kbd> đổi khớp · <kbd>1</kbd>–<kbd>4</kbd> chọn chân · <kbd>Space</kbd> đứng · <kbd>Esc</kbd> thả lỏng.<br>Hình là minh họa, chiều quay thật tùy cách lắp.</p></section>`;
+ for(let c=0;c<4;c++){h+=`<section class=chan style="grid-area:${O[c]}"><h2>Chân ${c+1} · ${VT[c]}<small>kênh ${c*3}–${c*3+2} <button class=nho style=width:auto;padding:2px 8px onclick="event.stopPropagation();gui('x '+${c*3});gui('x '+${c*3+1});gui('x '+${c*3+2})">thả</button></small></h2>`;
   for(let j=0;j<3;j++){const k=c*3+j;h+=`<div class=khop id=kh${k} onclick="chonK(${k})"><div class=dong><span class=ten>${TENK[j]}</span><span class=so id=so${k}></span>
    <button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]-5)">−5</button><button class=nho onclick="datGoc(${k},s.k[${k}][0]-1)">−1</button>
-   <input type=range id=tr${k} oninput="datGoc(${k},+this.value)"><button class=nho onclick="datGoc(${k},s.k[${k}][0]+1)">+1</button><button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]+5)">+5</button></div>
-   <div class=cd>Trim <b id=tm${k}></b><button onclick="gui('t ${k} '+(s.k[${k}][1]-1))">−</button><button onclick="gui('t ${k} '+(s.k[${k}][1]+1))">+</button>
-   · Giới hạn <b id=gh${k}></b><button onclick="gui('l ${k} '+s.k[${k}][0]+' '+s.k[${k}][4])">min = đây</button><button onclick="gui('l ${k} '+s.k[${k}][3]+' '+s.k[${k}][0])">max = đây</button><button onclick="gui('l ${k} 0 180')">bỏ</button>
-   · <label class=sw style=font-size:12px><input type=checkbox id=dc${k} onchange="gui('d ${k} '+(this.checked?1:0))">đảo chiều</label> · đứng <b id=du${k}></b></div></div>`}
+   <input type=range id=tr${k} oninput="datGoc(${k},+this.value)"><button class=nho onclick="datGoc(${k},s.k[${k}][0]+1)">+1</button><button class="nho n5" onclick="datGoc(${k},s.k[${k}][0]+5)">+5</button></div></div>`}
   h+='</section>'}
  $('#m').innerHTML=h;capNhatHet();chonK(chon)}
+function cd(t,v){return `<span>${t}</span>`}
+function veChinh(){const k=chon,v=s.k[k];if(!v||!$('#chinh'))return;const c=Math.floor(k/3);
+ $('#chinh').innerHTML=`<div class=nhan style="margin-bottom:6px"><b>Chỉnh: chân ${c+1} · ${TENK[k%3]}</b><span>kênh ${k}</span></div>
+ <div class=hc><span>Bù lệch (trim)</span><button onclick="gui('t ${k} ${v[1]-1}')">−</button><b>${v[1]>0?'+':''}${v[1]}°</b><button onclick="gui('t ${k} ${v[1]+1}')">+</button></div>
+ <div class=hc><span>Nhỏ nhất</span><button onclick="gui('l ${k} ${v[3]-1} ${v[4]}')">−</button><b>${v[3]}°</b><button onclick="gui('l ${k} ${v[3]+1} ${v[4]}')">+</button><button class=dat onclick="gui('l ${k} ${v[0]} ${v[4]}')">đặt ở đây</button></div>
+ <div class=hc><span>Lớn nhất</span><button onclick="gui('l ${k} ${v[3]} ${v[4]-1}')">−</button><b>${v[4]}°</b><button onclick="gui('l ${k} ${v[3]} ${v[4]+1}')">+</button><button class=dat onclick="gui('l ${k} ${v[3]} ${v[0]}')">đặt ở đây</button></div>
+ <div class=hc><label class=sw><input type=checkbox ${v[2]?'checked':''} onchange="gui('d ${k} '+(this.checked?1:0))"> Đảo chiều quay</label><button class=dat onclick="gui('l ${k} 0 180')">Bỏ giới hạn</button></div>
+ <p class=meo style=margin:4px 0 0>Trim: chỉnh khi ở 90° mà chân chưa thẳng. Giới hạn: kéo tới chỗ sắp chạm khung rồi bấm "đặt ở đây".</p>`}
 function capNhat(k){const v=s.k[k],tr=$('#tr'+k);if(!tr)return;tr.min=v[3];tr.max=v[4];tr.value=v[0];
  $('#so'+k).textContent=v[6]?'thả':v[0]+'°';$('#kh'+k).classList.toggle('tha',!!v[6]);
- $('#tm'+k).textContent=(v[1]>0?'+':'')+v[1]+'°';$('#gh'+k).textContent=v[3]+'–'+v[4]+'°';$('#dc'+k).checked=!!v[2];$('#du'+k).textContent=v[5]+'°';
- const c=Math.floor(k/3),hong=s.k[c*3][0],l=$('#sv'+c);if(l){const g=[[-1,-1],[1,-1],[1,1],[-1,1]][c],a=(hong-90)*Math.PI/180*(c%2?-1:1)*(c<2?1:-1);
-  const x0=+l.getAttribute('x1'),y0=+l.getAttribute('y1'),dx=40*g[0],dy=40*g[1];
-  l.setAttribute('x2',x0+dx*Math.cos(a)-dy*Math.sin(a));l.setAttribute('y2',y0+dx*Math.sin(a)+dy*Math.cos(a))}}
+ const c=Math.floor(k/3),l=$('#sv'+c);if(l){const g=[[-1,-1],[1,-1],[1,1],[-1,1]][c],a=(s.k[c*3][0]-90)*Math.PI/180*(c%2?-1:1)*(c<2?1:-1);
+  const x0=+l.getAttribute('x1'),y0=+l.getAttribute('y1'),dx=38*g[0],dy=38*g[1],x=x0+dx*Math.cos(a)-dy*Math.sin(a),y=y0+dx*Math.sin(a)+dy*Math.cos(a);
+  l.setAttribute('x2',x);l.setAttribute('y2',y);$('#sc'+c).setAttribute('cx',x);$('#sc'+c).setAttribute('cy',y);$('#st'+c).setAttribute('x',x);$('#st'+c).setAttribute('y',y);
+  $('#sc'+c).setAttribute('fill',c==Math.floor(chon/3)?'#ddf4ff':'#fff')}
+ if(Math.floor(k/3)==Math.floor(chon/3))veNgang();if(k==chon)veChinh()}
+function veNgang(){const c=Math.floor(chon/3),d=s.k[c*3+1][0],g=s.k[c*3+2][0],r=Math.PI/180;
+ const a1=(d-90)*r,a2=a1-(180-g)*r,x1=54+62*Math.cos(a1),y1=35-62*Math.sin(a1),x2=x1+72*Math.cos(a2),y2=y1-72*Math.sin(a2);
+ $('#nd').setAttribute('x2',x1);$('#nd').setAttribute('y2',y1);$('#ng').setAttribute('x1',x1);$('#ng').setAttribute('y1',y1);$('#ng').setAttribute('x2',x2);$('#ng').setAttribute('y2',y2);
+ $('#nk').setAttribute('cx',x1);$('#nk').setAttribute('cy',y1);
+ $('#tnd').setAttribute('x',(54+x1)/2);$('#tnd').setAttribute('y',(35+y1)/2-8);$('#tnd').textContent='đùi '+d+'°';
+ $('#tng').setAttribute('x',Math.min(x1+6,150));$('#tng').setAttribute('y',(y1+y2)/2);$('#tng').textContent='gối '+g+'°';
+ $('#tnn').textContent='Chân '+(c+1)+' nhìn ngang (đùi, gối)'}
 function capNhatHet(){if(!$('#tr0'))return ve();s.k.forEach((v,k)=>capNhat(k));
  $('#tt').textContent=s.pca?(s.oe?'Servo đang bật':'Servo đang tắt (OE)'):'KHÔNG thấy PCA9685';
  $('#pin').textContent=s.pin>1?s.pin.toFixed(2)+' V':'chưa nối';$('#pin').style.color=s.pin>1&&s.pin<6.6?'#cf222e':'';
  const n=$('#nutOE');n.textContent=s.oe?'Tắt servo':'Bật servo';n.className=s.oe?'':'bat'}
-function chonK(k){chon=k;document.querySelectorAll('.khop').forEach(e=>e.classList.remove('chon'));const e=$('#kh'+k);if(e)e.classList.add('chon')}
+function chonK(k){chon=k;document.querySelectorAll('.khop').forEach(e=>e.classList.remove('chon'));const e=$('#kh'+k);if(e)e.classList.add('chon');if(s.k.length)for(let c=0;c<4;c++)capNhat(c*3);veNgang();veChinh()}
 function thaHet(){cho={};gui('x -1')}
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='range')return;const b=e.shiftKey?5:1;
  if(e.key=='ArrowRight'||e.key=='ArrowLeft'){datGoc(chon,s.k[chon][0]+(e.key=='ArrowRight'?b:-b));e.preventDefault()}
